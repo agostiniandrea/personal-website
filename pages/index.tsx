@@ -8,6 +8,7 @@ import { SiteFooter, SiteHeader } from "@components/cms";
 import { FeedbackNudge } from "@components/molecules";
 import { MobileNav, ModuleRenderer, SectionDots } from "@components/organisms";
 import { MODULES, PAGE_TYPES } from "@constants";
+import { isChristmasForestActive } from "@lib/utils/christmasForest";
 import {
   getPageContent,
   getSiteFooterContent,
@@ -17,6 +18,7 @@ import {
   TSiteHeaderData,
 } from "@lib/utils/cms";
 import { getForestImpactStats } from "@lib/utils/forestStats";
+import { christmasSeasonProps } from "@lib/utils/season";
 import { getForestData } from "@lib/utils/treeNation";
 
 type THomepage = {
@@ -87,12 +89,26 @@ export async function getStaticProps({
     console.error("Failed to fetch forest stats from Supabase:", err);
   }
 
+  /* Christmas Forest 2026 follows the calendar, not the data: it is set outside
+     the try so the campaign still shows if the live stats are unavailable. The
+     page is regenerated hourly, so it turns on and off within the hour. */
+  const christmasForestModule = page.modules.find(
+    (m) => m.type === MODULES.FOREST,
+  );
+  if (christmasForestModule && isChristmasForestActive(new Date())) {
+    christmasForestModule.fields = {
+      ...christmasForestModule.fields,
+      christmasForest: true,
+    };
+  }
+
   return {
     props: {
       page,
       header,
       footer,
       locale,
+      ...christmasSeasonProps(),
     },
     revalidate: 3600,
   };

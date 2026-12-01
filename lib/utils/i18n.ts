@@ -4,6 +4,30 @@ const strings = {
   en: {
     businessKvkLabel: "KVK:",
     businessVatLabel: "VAT ID:",
+    christmasForestAria: "Christmas Forest 2026 progress",
+    christmasForestBody:
+      "This December the Forest grows in two ways: one tree I plant myself every day, and two trees for every meaningful contribution. Together they carry the forest towards the Christmas goal.",
+    christmasForestDreamLabel: "Dream Goal",
+    christmasForestDreamLegend: (goal: number) => `${goal} trees: Dream Goal`,
+    christmasForestDreamNote: (goal: number) => `Dream Goal: ${goal}`,
+    christmasForestDreamReached: "Dream Goal reached. Thank you.",
+    christmasForestGoalsExplain: (goal: number, dream: number) =>
+      `The goal is ${goal} trees by Christmas. Once it is reached, the forest keeps growing towards the ${dream} Dream Goal.`,
+    christmasForestGoalLabel: "Christmas goal",
+    christmasForestGoalLegend: (goal: number) =>
+      `${goal} trees: Christmas goal`,
+    christmasForestGoalReached: "Christmas goal reached",
+    christmasForestLabel: "Christmas Forest 2026",
+    christmasForestNote:
+      "Live count from Tree-Nation: only trees already planted are counted.",
+    christmasForestPeriod: "1–25 December",
+    christmasForestReachedShort: "Reached",
+    christmasForestToGo: (count: number) =>
+      `${count} ${count === 1 ? "tree" : "trees"} to go`,
+    christmasForestToDream: (count: number) =>
+      `${count} ${count === 1 ? "tree" : "trees"} to the Dream Goal`,
+    christmasForestToGoal: (count: number) =>
+      `${count} ${count === 1 ? "tree" : "trees"} to the Christmas goal`,
     closeMenu: "Close menu",
     co2LifetimeSuffix: "lifetime estimate",
     co2TooltipBody:
@@ -35,6 +59,25 @@ const strings = {
     forestEarlierCampaignTrees: (count: number) => `${count} feedback trees`,
     forestHeading:
       "This portfolio grows through feedback, research and iteration.",
+    forestWaysByMe: "Planted by me",
+    forestWaysCommunityBody:
+      "When a contribution is meaningful and qualifies, it grows one tree dedicated to the contributor and one more that I match.",
+    forestWaysCommunityEyebrow: "Community impact",
+    forestWaysCommunityTitle: "Two trees for every meaningful contribution",
+    forestWaysDailyBody:
+      "I plant one tree myself every day, whether or not any feedback comes in. It is a personal commitment, independent of the community.",
+    forestWaysDailyEyebrow: "Daily commitment",
+    forestWaysDailyTitle: "One tree, every day",
+    forestWaysForContributor: "For the contributor",
+    forestWaysMatched: "Matched by me",
+    forestWaysTogether: "Growing a little every day, together.",
+    forestHeroCta: "Leave feedback",
+    forestHeroEyebrow: "The Forest Project",
+    forestHeroHeading: "Your feedback grows real trees.",
+    forestHeroMechanism:
+      "One tree every day. Two trees for every meaningful contribution.",
+    forestHeroNextMilestone: "Next milestone",
+    forestHeroTreesLabel: "Trees planted",
     forestInlineCta: "Explore the Forest",
     forestInlineEyebrow: "Feedback with impact",
     forestInlineHeading: "Thoughtful feedback grows into real trees.",
@@ -86,11 +129,6 @@ const strings = {
     navigationMenu: "Navigation menu",
     openMenu: "Open menu",
     privacyPolicyLink: "Privacy policy",
-    /* The hero badge names the latest milestone, not the live total: it is the
-       achievement being marked, and the Forest section carries the exact count. */
-    heroMilestone: (milestone: number) => `${milestone} trees planted`,
-    heroMilestoneAria: (milestone: number) =>
-      `${milestone} trees planted — see the Forest`,
     scrollDown: "Scroll down",
     scrollToTop: "Scroll to top",
     sectionNavigation: "Section navigation",
@@ -112,6 +150,31 @@ const strings = {
   it: {
     businessKvkLabel: "KVK:",
     businessVatLabel: "Partita IVA:",
+    christmasForestAria: "Avanzamento di Christmas Forest 2026",
+    christmasForestBody:
+      "A dicembre la Forest cresce in due modi: un albero che pianto io ogni giorno e due alberi per ogni contributo significativo. Insieme portano la foresta verso l’obiettivo di Natale.",
+    christmasForestDreamLabel: "Obiettivo sogno",
+    christmasForestDreamLegend: (goal: number) =>
+      `${goal} alberi: obiettivo sogno`,
+    christmasForestDreamNote: (goal: number) => `Obiettivo sogno: ${goal}`,
+    christmasForestDreamReached: "Obiettivo sogno raggiunto. Grazie.",
+    christmasForestGoalsExplain: (goal: number, dream: number) =>
+      `L’obiettivo è ${goal} alberi entro Natale. Una volta raggiunto, la foresta continua a crescere verso l’obiettivo sogno di ${dream}.`,
+    christmasForestGoalLabel: "Obiettivo di Natale",
+    christmasForestGoalLegend: (goal: number) =>
+      `${goal} alberi: obiettivo di Natale`,
+    christmasForestGoalReached: "Obiettivo di Natale raggiunto",
+    christmasForestLabel: "Christmas Forest 2026",
+    christmasForestNote:
+      "Conteggio live da Tree-Nation: contano solo gli alberi già piantati.",
+    christmasForestPeriod: "1–25 dicembre",
+    christmasForestReachedShort: "Raggiunto",
+    christmasForestToGo: (count: number) =>
+      count === 1 ? "Manca 1 albero" : `Mancano ${count} alberi`,
+    christmasForestToDream: (count: number) =>
+      `${count} ${count === 1 ? "albero" : "alberi"} all’obiettivo sogno`,
+    christmasForestToGoal: (count: number) =>
+      `${count} ${count === 1 ? "albero" : "alberi"} all’obiettivo di Natale`,
     closeMenu: "Chiudi menu",
     co2LifetimeSuffix: "stima sul ciclo di vita",
     co2TooltipBody:
@@ -141,6 +204,25 @@ const strings = {
       `${count} alberi da feedback`,
     forestHeading:
       "Questo portfolio cresce grazie a feedback, ricerca e iterazione.",
+    forestWaysByMe: "Piantato da me",
+    forestWaysCommunityBody:
+      "Quando un contributo è significativo e rientra nell’iniziativa, fa crescere un albero dedicato a chi contribuisce e uno in più che aggiungo io.",
+    forestWaysCommunityEyebrow: "Impatto della community",
+    forestWaysCommunityTitle: "Due alberi per ogni contributo significativo",
+    forestWaysDailyBody:
+      "Pianto io stesso un albero ogni giorno, che arrivino feedback o no. È un impegno personale, indipendente dalla community.",
+    forestWaysDailyEyebrow: "Impegno quotidiano",
+    forestWaysDailyTitle: "Un albero, ogni giorno",
+    forestWaysForContributor: "Per chi contribuisce",
+    forestWaysMatched: "Aggiunto da me",
+    forestWaysTogether: "Crescere un po’ ogni giorno, insieme.",
+    forestHeroCta: "Lascia un feedback",
+    forestHeroEyebrow: "Il progetto Forest",
+    forestHeroHeading: "Il tuo feedback fa crescere alberi veri.",
+    forestHeroMechanism:
+      "Un albero ogni giorno. Due alberi per ogni contributo significativo.",
+    forestHeroNextMilestone: "Prossimo traguardo",
+    forestHeroTreesLabel: "Alberi piantati",
     forestInlineCta: "Esplora Forest",
     forestInlineEyebrow: "Feedback che lascia il segno",
     forestInlineHeading: "Ogni feedback fa crescere alberi veri.",
@@ -202,9 +284,6 @@ const strings = {
     navigationMenu: "Menu di navigazione",
     openMenu: "Apri menu",
     privacyPolicyLink: "Informativa sulla privacy",
-    heroMilestone: (milestone: number) => `${milestone} alberi piantati`,
-    heroMilestoneAria: (milestone: number) =>
-      `${milestone} alberi piantati — vai alla Forest`,
     scrollDown: "Scorri in basso",
     scrollToTop: "Torna all'inizio",
     sectionNavigation: "Navigazione sezioni",

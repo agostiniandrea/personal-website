@@ -17,6 +17,7 @@ import {
   TSiteFooterData,
   TSiteHeaderData,
 } from "@lib/utils/cms";
+import { christmasSeasonProps } from "@lib/utils/season";
 
 type TPage = {
   page: TPageFields;
@@ -54,7 +55,7 @@ export async function getStaticProps(
   }
 
   return {
-    props: { page, header, footer, locale },
+    props: { page, header, footer, locale, ...christmasSeasonProps() },
     revalidate: 60,
   };
 }

@@ -298,7 +298,14 @@ exports[`Sustainability renders correctly with all props 1`] = `
 @media (min-width: 900px) {
   .c16 {
     gap: 2rem;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: clamp(14rem, 26%, 18.5rem) minmax(0, 1fr);
+    padding: 1rem 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .c21 {
+    margin-bottom: auto;
   }
 }
 
@@ -887,7 +894,14 @@ exports[`Sustainability renders correctly with minimal props 1`] = `
 @media (min-width: 900px) {
   .c15 {
     gap: 2rem;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: clamp(14rem, 26%, 18.5rem) minmax(0, 1fr);
+    padding: 1rem 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .c18 {
+    margin-bottom: auto;
   }
 }
 

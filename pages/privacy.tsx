@@ -16,6 +16,7 @@ import {
   TSiteHeaderData,
 } from "@lib/utils/cms";
 import { clearConsent } from "@lib/utils/consent";
+import { christmasSeasonProps } from "@lib/utils/season";
 
 type TPrivacy = {
   header: TSiteHeaderData | null;
@@ -142,7 +143,7 @@ export async function getStaticProps({
   ]);
 
   return {
-    props: { header, footer },
+    props: { header, footer, ...christmasSeasonProps() },
     revalidate: 3600,
   };
 }

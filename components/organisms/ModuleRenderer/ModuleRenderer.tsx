@@ -135,9 +135,15 @@ type ModuleMatrixProps = {
   pageOrigin: string;
   /** Live Tree-Nation total, taken from the Forest module's data. */
   treesPlanted?: number;
+  /** Whether the Christmas Forest campaign is live, from the Forest module. */
+  christmasForest?: boolean;
 };
 
-const ModuleMatrix: React.FC<ModuleMatrixProps> = ({ data, treesPlanted }) => {
+const ModuleMatrix: React.FC<ModuleMatrixProps> = ({
+  data,
+  treesPlanted,
+  christmasForest,
+}) => {
   const { type, fields } = data;
 
   const propsComponent = cleanProps(fields);
@@ -157,6 +163,7 @@ const ModuleMatrix: React.FC<ModuleMatrixProps> = ({ data, treesPlanted }) => {
       return (
         <HeroPortfolio
           {...(propsComponent as unknown as HeroPortfolioProps)}
+          christmasForest={christmasForest}
           treesPlanted={treesPlanted}
         />
       );
@@ -193,6 +200,7 @@ const ModuleRenderer: React.FC<ModuleRendererProps> = ({
     forestProps.treesDedicatedCount ?? forestProps.seasonProjectTreesCount ?? 0,
   );
   const totalTrees = Number(forestProps.treeCount ?? 0);
+  const christmasForest = forestProps.christmasForest === true;
   const orderedComponents = components
     .map((component, index) => ({ component, index }))
     .sort(
@@ -211,6 +219,7 @@ const ModuleRenderer: React.FC<ModuleRendererProps> = ({
             <ModuleMatrix
               data={componentData}
               pageOrigin={pageOrigin}
+              christmasForest={christmasForest}
               treesPlanted={totalTrees}
               {...rest}
             />

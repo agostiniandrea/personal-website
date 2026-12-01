@@ -18,6 +18,7 @@ import { useAttributionCapture } from "@lib/utils/attribution";
 import { readConsent } from "@lib/utils/consent";
 import { useI18n } from "@lib/utils/i18n";
 import { useProlificCapture } from "@lib/utils/prolific";
+import { SeasonProvider } from "@lib/utils/season";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
@@ -84,7 +85,9 @@ export default function App({ Component, pageProps, router }: AppProps) {
         <SkipLink href="#main-content">{t.skipToMainContent}</SkipLink>
         <GlobalStyle />
         <Head />
-        <Component {...pageProps} />
+        <SeasonProvider value={pageProps.christmasSeason === true}>
+          <Component {...pageProps} />
+        </SeasonProvider>
         <ScrollToTop />
         {!isAdmin && <CookieBanner />}
         {!isAdmin && (

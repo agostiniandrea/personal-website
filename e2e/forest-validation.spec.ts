@@ -25,7 +25,7 @@ async function reachStep4(page: Page) {
     .click();
   // Step 3: write message → 4
   await feedbackDialog(page)
-    .getByLabel(/your feedback/i)
+    .getByRole("textbox", { name: /your feedback/i })
     .fill("This is a detailed feedback message for validation testing.");
   await feedbackDialog(page)
     .getByRole("button", { name: /continue/i })

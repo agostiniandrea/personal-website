@@ -38,7 +38,7 @@ exports[`Forest renders correctly with all props 1`] = `
   padding: 0;
 }
 
-.c60 {
+.c73 {
   -webkit-tap-highlight-color: transparent;
   background: var(--color-badge-bg);
   border: 1px solid var(--color-highlight);
@@ -60,12 +60,12 @@ exports[`Forest renders correctly with all props 1`] = `
   text-transform: uppercase;
 }
 
-.c56 {
+.c69 {
   display: inline-block;
   position: relative;
 }
 
-.c57 {
+.c70 {
   align-items: center;
   background: none;
   border: none;
@@ -81,14 +81,14 @@ exports[`Forest renders correctly with all props 1`] = `
   width: 44px;
 }
 
-.c57:focus-visible {
+.c70:focus-visible {
   border-radius: 100%;
   opacity: 1;
   outline: 2px solid var(--color-highlight);
   outline-offset: -10px;
 }
 
-.c57 svg {
+.c70 svg {
   display: block;
   transform: translateY(-1px);
 }
@@ -98,12 +98,12 @@ exports[`Forest renders correctly with all props 1`] = `
   padding-top: 3rem;
 }
 
-.c30 {
+.c43 {
   display: inline-block;
   position: relative;
 }
 
-.c31 {
+.c44 {
   align-items: center;
   background: none;
   border: none;
@@ -119,18 +119,117 @@ exports[`Forest renders correctly with all props 1`] = `
   width: 44px;
 }
 
-.c31[aria-expanded="true"] {
+.c44[aria-expanded="true"] {
   opacity: 1;
 }
 
-.c31:focus-visible {
+.c44:focus-visible {
   opacity: 1;
   outline: 2px solid var(--color-highlight);
   outline-offset: -4px;
 }
 
-.c31 svg {
+.c44 svg {
   display: block;
+}
+
+.c21 {
+  display: flex;
+  flex-direction: column;
+}
+
+.c22 {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.c23 {
+  background: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-highlight) 28%, transparent);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.c24 {
+  color: var(--color-highlight);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.c25 {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.c26 {
+  color: var(--color-headline);
+  font-family: var(--font-space-grotesk),sans-serif;
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.c27 {
+  color: var(--color-headline);
+  font-family: var(--font-space-grotesk),sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+}
+
+.c28 {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.c29 {
+  align-items: center;
+  color: var(--color-highlight);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.c32 {
+  align-items: center;
+  color: color-mix(in srgb, var(--color-highlight) 60%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.c30 {
+  color: var(--color-paragraph);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.c31 {
+  color: var(--color-paragraph);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.c33 {
+  color: var(--color-paragraph);
+  font-family: var(--font-space-grotesk),sans-serif;
+  font-size: 1rem;
+  font-style: italic;
+  text-align: center;
+  margin: 1.75rem 0;
 }
 
 .c2 {
@@ -248,7 +347,7 @@ exports[`Forest renders correctly with all props 1`] = `
   color: var(--color-paragraph);
 }
 
-.c21 {
+.c34 {
   background: color-mix(in srgb, var(--color-highlight) 5%, transparent);
   border: 2px solid var(--color-highlight);
   border-radius: 1rem;
@@ -259,27 +358,27 @@ exports[`Forest renders correctly with all props 1`] = `
   padding: 2rem;
 }
 
-.c22 {
+.c35 {
   flex: 1;
 }
 
-.c26 {
+.c39 {
   align-items: flex-start;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 
-.c27 {
+.c40 {
   align-items: flex-start;
   display: flex;
 }
 
-.c29 {
+.c42 {
   margin: 0 -0.75rem 0 -0.5rem;
 }
 
-.c28 {
+.c41 {
   color: var(--color-highlight);
   font-family: var(--font-space-grotesk),sans-serif;
   font-size: 5rem;
@@ -287,7 +386,7 @@ exports[`Forest renders correctly with all props 1`] = `
   line-height: 1;
 }
 
-.c32 {
+.c45 {
   color: var(--color-paragraph);
   font-size: 0.75rem;
   font-weight: 700;
@@ -295,7 +394,7 @@ exports[`Forest renders correctly with all props 1`] = `
   text-transform: uppercase;
 }
 
-.c23 {
+.c36 {
   color: var(--color-headline);
   font-family: var(--font-space-grotesk),sans-serif;
   font-size: 1.5rem;
@@ -303,7 +402,7 @@ exports[`Forest renders correctly with all props 1`] = `
   margin: 0 0 0.625rem;
 }
 
-.c24 {
+.c37 {
   color: var(--color-paragraph);
   font-size: 1rem;
   line-height: 1.6;
@@ -311,7 +410,7 @@ exports[`Forest renders correctly with all props 1`] = `
   max-width: 420px;
 }
 
-.c25 {
+.c38 {
   align-items: center;
   background: var(--color-button);
   border: 2px solid transparent;
@@ -327,45 +426,45 @@ exports[`Forest renders correctly with all props 1`] = `
   transition: all 0.2s ease;
 }
 
-.c25:focus-visible {
+.c38:focus-visible {
   outline: 2px solid var(--color-highlight);
   outline-offset: 3px;
 }
 
-.c33 {
+.c46 {
   border: 1px solid rgba(128, 128, 128, 0.15);
   border-radius: 1rem;
   margin-bottom: 2rem;
   padding: 1.5rem 1.75rem;
 }
 
-.c36 {
+.c49 {
   align-items: baseline;
   display: flex;
   grid-area: phead;
   justify-content: space-between;
 }
 
-.c37 {
+.c50 {
   color: var(--color-headline);
   font-family: var(--font-space-grotesk),sans-serif;
   font-size: 1rem;
   font-weight: 700;
 }
 
-.c38 {
+.c51 {
   color: var(--color-paragraph);
   font-size: 0.875rem;
 }
 
-.c39 {
+.c52 {
   align-items: center;
   display: flex;
   gap: 0.5rem;
   grid-area: pbar;
 }
 
-.c40 {
+.c53 {
   background: color-mix(in srgb, var(--color-highlight) 10%, transparent);
   border-radius: 999px;
   flex: 1;
@@ -374,7 +473,7 @@ exports[`Forest renders correctly with all props 1`] = `
   overflow: hidden;
 }
 
-.c41 {
+.c54 {
   background: linear-gradient(       90deg,       var(--color-highlight),       color-mix(in srgb, var(--color-highlight) 80%, transparent)     );
   border-radius: 999px;
   height: 100%;
@@ -382,24 +481,24 @@ exports[`Forest renders correctly with all props 1`] = `
   width: 2%;
 }
 
-.c42 {
+.c55 {
   align-items: center;
   display: flex;
   grid-area: pmeta;
   justify-content: space-between;
 }
 
-.c43 {
+.c56 {
   color: var(--color-paragraph);
   font-size: 0.75rem;
   letter-spacing: 0.05em;
 }
 
-.c44 {
+.c57 {
   display: contents;
 }
 
-.c45 {
+.c58 {
   border-top: 1px solid rgba(128, 128, 128, 0.12);
   color: var(--color-paragraph);
   grid-area: chead;
@@ -411,7 +510,7 @@ exports[`Forest renders correctly with all props 1`] = `
   text-transform: uppercase;
 }
 
-.c46 {
+.c59 {
   color: var(--color-headline);
   grid-area: ctitle;
   font-family: var(--font-space-grotesk),sans-serif;
@@ -420,25 +519,25 @@ exports[`Forest renders correctly with all props 1`] = `
   line-height: 1;
 }
 
-.c47 {
+.c60 {
   color: var(--color-paragraph);
   font-size: 0.875rem;
   grid-area: cmeta;
   text-wrap: balance;
 }
 
-.c34 {
+.c47 {
   display: grid;
   gap: 1.5rem;
   grid-template-areas: "phead" "pbar" "pmeta" "spread" "chead" "ctitle" "cmeta" "project";
   row-gap: 0.875rem;
 }
 
-.c35 {
+.c48 {
   display: contents;
 }
 
-.c49 {
+.c62 {
   border-top: 1px solid rgba(128, 128, 128, 0.12);
   display: flex;
   flex-direction: column;
@@ -448,7 +547,7 @@ exports[`Forest renders correctly with all props 1`] = `
   padding-top: 1rem;
 }
 
-.c50 {
+.c63 {
   color: var(--color-paragraph);
   font-size: 0.75rem;
   font-weight: 700;
@@ -456,7 +555,7 @@ exports[`Forest renders correctly with all props 1`] = `
   text-transform: uppercase;
 }
 
-.c51 {
+.c64 {
   color: var(--color-headline);
   font-family: var(--font-space-grotesk),sans-serif;
   font-size: 1.25rem;
@@ -464,33 +563,33 @@ exports[`Forest renders correctly with all props 1`] = `
   line-height: 1.2;
 }
 
-.c52 {
+.c65 {
   color: var(--color-paragraph);
   font-size: 0.875rem;
 }
 
-.c53 {
+.c66 {
   color: var(--color-headline);
   margin-top: 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;
 }
 
-.c54 {
+.c67 {
   display: inline-block;
   white-space: nowrap;
 }
 
-.c54 sub {
+.c67 sub {
   font-size: 0.7em;
   line-height: 1;
 }
 
-.c55 {
+.c68 {
   white-space: pre;
 }
 
-.c58 {
+.c71 {
   align-items: flex-start;
   display: flex;
   flex-direction: column;
@@ -498,7 +597,7 @@ exports[`Forest renders correctly with all props 1`] = `
   margin-top: 0.5rem;
 }
 
-.c59 {
+.c72 {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -507,7 +606,7 @@ exports[`Forest renders correctly with all props 1`] = `
   padding: 0;
 }
 
-.c61 {
+.c74 {
   align-items: center;
   color: var(--color-highlight);
   display: inline-flex;
@@ -519,12 +618,12 @@ exports[`Forest renders correctly with all props 1`] = `
   transition: opacity 0.2s ease;
 }
 
-.c61:focus-visible {
+.c74:focus-visible {
   outline: 2px solid var(--color-highlight);
   outline-offset: 3px;
 }
 
-.c62 {
+.c75 {
   align-items: center;
   border: 1px solid color-mix(in srgb, var(--color-highlight) 30%, transparent);
   border-radius: 999px;
@@ -538,17 +637,17 @@ exports[`Forest renders correctly with all props 1`] = `
   width: fit-content;
 }
 
-.c62:focus-visible {
+.c75:focus-visible {
   outline: 2px solid var(--color-highlight);
   outline-offset: 3px;
 }
 
-.c63 {
+.c76 {
   color: var(--color-highlight);
   flex-shrink: 0;
 }
 
-.c64 {
+.c77 {
   color: var(--color-highlight);
   flex-shrink: 0;
 }
@@ -600,7 +699,7 @@ exports[`Forest renders correctly with all props 1`] = `
 }
 
 @media (hover: hover) {
-  .c57:hover {
+  .c70:hover {
     opacity: 1;
   }
 }
@@ -620,8 +719,27 @@ exports[`Forest renders correctly with all props 1`] = `
 }
 
 @media (hover: hover) {
-  .c31:hover {
+  .c44:hover {
     opacity: 1;
+  }
+}
+
+@media (min-width: 900px) {
+  .c22 {
+    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599.99px) {
+  .c23 {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 599.99px) {
+  .c33 {
+    margin: 1.25rem 0;
   }
 }
 
@@ -654,7 +772,7 @@ exports[`Forest renders correctly with all props 1`] = `
 }
 
 @media (max-width: 599.99px) {
-  .c21 {
+  .c34 {
     gap: 1.5rem;
     margin-bottom: 1.5rem;
     padding: 1rem;
@@ -662,7 +780,7 @@ exports[`Forest renders correctly with all props 1`] = `
 }
 
 @media (min-width: 900px) {
-  .c21 {
+  .c34 {
     align-items: center;
     flex-direction: row;
     gap: 3rem;
@@ -672,7 +790,7 @@ exports[`Forest renders correctly with all props 1`] = `
 }
 
 @media (min-width: 900px) {
-  .c26 {
+  .c39 {
     align-items: center;
     flex-shrink: 0;
     text-align: center;
@@ -680,19 +798,19 @@ exports[`Forest renders correctly with all props 1`] = `
 }
 
 @media (min-width: 1200px) {
-  .c28 {
+  .c41 {
     font-size: 6.5rem;
   }
 }
 
 @media (min-width: 1200px) {
-  .c23 {
+  .c36 {
     font-size: 2rem;
   }
 }
 
 @media (hover: hover) {
-  .c25:hover {
+  .c38:hover {
     background: transparent;
     border-color: var(--color-highlight);
     color: var(--color-highlight);
@@ -700,20 +818,20 @@ exports[`Forest renders correctly with all props 1`] = `
 }
 
 @media (max-width: 599.99px) {
-  .c33 {
+  .c46 {
     margin-bottom: 1.5rem;
     padding: 1rem;
   }
 }
 
 @media (min-width: 900px) {
-  .c39 {
+  .c52 {
     align-self: center;
   }
 }
 
 @media (min-width: 900px) {
-  .c45 {
+  .c58 {
     border-top: none;
     margin-top: 0;
     padding-top: 0;
@@ -721,20 +839,20 @@ exports[`Forest renders correctly with all props 1`] = `
 }
 
 @media (max-width: 599.99px) {
-  .c47 {
+  .c60 {
     display: flex;
     flex-direction: column;
   }
 }
 
 @media (max-width: 599.99px) {
-  .c48 {
+  .c61 {
     display: none;
   }
 }
 
 @media (min-width: 900px) {
-  .c34 {
+  .c47 {
     align-items: start;
     column-gap: 2rem;
     grid-template-areas: "phead  chead" "pbar   ctitle" "pmeta  cmeta" "spread project";
@@ -742,7 +860,7 @@ exports[`Forest renders correctly with all props 1`] = `
     position: relative;
   }
 
-  .c34::before {
+  .c47::before {
     background: rgba(128, 128, 128, 0.12);
     bottom: 0;
     content: "";
@@ -754,7 +872,7 @@ exports[`Forest renders correctly with all props 1`] = `
 }
 
 @media (max-width: 599.99px) {
-  .c53 {
+  .c66 {
     align-items: flex-start;
     display: flex;
     flex-direction: column;
@@ -763,19 +881,19 @@ exports[`Forest renders correctly with all props 1`] = `
 }
 
 @media (max-width: 599.99px) {
-  .c55 {
+  .c68 {
     display: none;
   }
 }
 
 @media (hover: hover) {
-  .c61:hover {
+  .c74:hover {
     opacity: 0.75;
   }
 }
 
 @media (hover: hover) {
-  .c62:hover {
+  .c75:hover {
     background: color-mix(in srgb, var(--color-highlight) 6%, transparent);
     border-color: color-mix(in srgb, var(--color-highlight) 60%, transparent);
   }
@@ -1002,23 +1120,194 @@ exports[`Forest renders correctly with all props 1`] = `
       </div>
       <div
         class="c21"
+        data-testid="forest-ways"
       >
-        <div
+        <ul
           class="c22"
         >
-          <h3
+          <li
             class="c23"
+            data-testid="forest-way-daily"
+          >
+            <p
+              class="c24"
+            >
+              Daily commitment
+            </p>
+            <div
+              class="c25"
+            >
+              <span
+                aria-hidden="true"
+                class="c26"
+              >
+                1
+              </span>
+              <p
+                class="c27"
+              >
+                One tree, every day
+              </p>
+            </div>
+            <div
+              aria-hidden="true"
+              class="c28"
+            >
+              <div
+                class="c29"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-tree-pine"
+                  fill="none"
+                  height="32"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  width="32"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"
+                  />
+                  <path
+                    d="M12 22v-3"
+                  />
+                </svg>
+                <span
+                  class="c30"
+                >
+                  Planted by me
+                </span>
+              </div>
+            </div>
+            <p
+              class="c31"
+            >
+              I plant one tree myself every day, whether or not any feedback comes in. It is a personal commitment, independent of the community.
+            </p>
+          </li>
+          <li
+            class="c23"
+            data-testid="forest-way-community"
+          >
+            <p
+              class="c24"
+            >
+              Community impact
+            </p>
+            <div
+              class="c25"
+            >
+              <span
+                aria-hidden="true"
+                class="c26"
+              >
+                2
+              </span>
+              <p
+                class="c27"
+              >
+                Two trees for every meaningful contribution
+              </p>
+            </div>
+            <div
+              aria-hidden="true"
+              class="c28"
+            >
+              <div
+                class="c29"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-tree-pine"
+                  fill="none"
+                  height="32"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  width="32"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"
+                  />
+                  <path
+                    d="M12 22v-3"
+                  />
+                </svg>
+                <span
+                  class="c30"
+                >
+                  For the contributor
+                </span>
+              </div>
+              <div
+                class="c32"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-tree-pine"
+                  fill="none"
+                  height="32"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  width="32"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"
+                  />
+                  <path
+                    d="M12 22v-3"
+                  />
+                </svg>
+                <span
+                  class="c30"
+                >
+                  Matched by me
+                </span>
+              </div>
+            </div>
+            <p
+              class="c31"
+            >
+              When a contribution is meaningful and qualifies, it grows one tree dedicated to the contributor and one more that I match.
+            </p>
+          </li>
+        </ul>
+        <p
+          class="c33"
+        >
+          Growing a little every day, together.
+        </p>
+      </div>
+      <div
+        class="c34"
+      >
+        <div
+          class="c35"
+        >
+          <h3
+            class="c36"
           >
             Help this portfolio grow.
           </h3>
           <p
-            class="c24"
+            class="c37"
           >
             Every meaningful contribution can shape the portfolio. Community feedback grows a pair of real trees — one dedicated to you, one matched by me.
           </p>
           <button
             aria-haspopup="dialog"
-            class="c25"
+            class="c38"
             data-testid="plant-feedback"
           >
             <svg
@@ -1045,27 +1334,27 @@ exports[`Forest renders correctly with all props 1`] = `
           </button>
         </div>
         <div
-          class="c26"
+          class="c39"
         >
           <span
-            class="c27"
+            class="c40"
           >
             <span
-              class="c28"
+              class="c41"
             >
               34
             </span>
             <span
-              class="c29"
+              class="c42"
             >
               <span
-                class="c30"
+                class="c43"
               >
                 <button
                   aria-expanded="false"
                   aria-haspopup="dialog"
                   aria-label="Certified by Tree-Nation: show the official counter"
-                  class="c31"
+                  class="c44"
                   type="button"
                 >
                   <svg
@@ -1093,31 +1382,31 @@ exports[`Forest renders correctly with all props 1`] = `
             </span>
           </span>
           <span
-            class="c32"
+            class="c45"
           >
             Trees planted since May 2026
           </span>
         </div>
       </div>
       <div
-        class="c33"
+        class="c46"
       >
         <div
-          class="c34"
+          class="c47"
         >
           <div
-            class="c35"
+            class="c48"
           >
             <div
-              class="c36"
+              class="c49"
             >
               <span
-                class="c37"
+                class="c50"
               >
                 My forest
               </span>
               <span
-                class="c38"
+                class="c51"
               >
                 34
                  / 
@@ -1127,50 +1416,50 @@ exports[`Forest renders correctly with all props 1`] = `
               </span>
             </div>
             <div
-              class="c39"
+              class="c52"
               data-testid="progress-bar"
             >
               <div
-                class="c40"
+                class="c53"
               >
                 <div
-                  class="c41"
+                  class="c54"
                 />
               </div>
             </div>
             <div
-              class="c42"
+              class="c55"
             >
               <span
-                class="c43"
+                class="c56"
               >
                 68% towards next milestone
               </span>
             </div>
           </div>
           <div
-            class="c44"
+            class="c57"
             data-testid="feedback-impact"
           >
             <span
-              class="c45"
+              class="c58"
             >
               Feedback impact
             </span>
             <span
-              class="c46"
+              class="c59"
             >
               4 trees grown through portfolio feedback
             </span>
             <span
-              class="c47"
+              class="c60"
             >
               <span>
                 2 meaningful contributions
               </span>
               <span
                 aria-hidden="true"
-                class="c48"
+                class="c61"
               >
                  · 
               </span>
@@ -1180,36 +1469,36 @@ exports[`Forest renders correctly with all props 1`] = `
             </span>
           </div>
           <div
-            class="c49"
+            class="c62"
             data-testid="season-project"
           >
             <span
-              class="c50"
+              class="c63"
             >
               Current feedback project
             </span>
             <span
-              class="c51"
+              class="c64"
             >
               Replanting the burnt Mkussu Forest
             </span>
             <span
-              class="c52"
+              class="c65"
             >
               Tanzania · Mangrove restoration
             </span>
             <span
-              class="c53"
+              class="c66"
               data-testid="project-stats"
             >
               <span>
                 10 trees · 2 species
               </span>
               <span
-                class="c54"
+                class="c67"
               >
                 <span
-                  class="c55"
+                  class="c68"
                 >
                    · 
                 </span>
@@ -1219,12 +1508,12 @@ exports[`Forest renders correctly with all props 1`] = `
                 </sub>
                  lifetime estimate
                 <span
-                  class="c56"
+                  class="c69"
                 >
                   <button
                     aria-expanded="false"
                     aria-label="About the CO₂ estimate"
-                    class="c57"
+                    class="c70"
                     type="button"
                   >
                     <svg
@@ -1257,24 +1546,24 @@ exports[`Forest renders correctly with all props 1`] = `
               </span>
             </span>
             <div
-              class="c58"
+              class="c71"
             >
               <ul
-                class="c59"
+                class="c72"
               >
                 <li
-                  class="c60"
+                  class="c73"
                 >
                   Mangrove Cannonball Tree
                 </li>
                 <li
-                  class="c60"
+                  class="c73"
                 >
                   Black Mangrove
                 </li>
               </ul>
               <a
-                class="c61"
+                class="c74"
                 href="https://tree-nation.com/projects/replanting-the-burnt-mkussu-forest"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -1306,14 +1595,14 @@ exports[`Forest renders correctly with all props 1`] = `
         </div>
       </div>
       <a
-        class="c62"
+        class="c75"
         href="https://tree-nation.com/profile/andrea-agostini"
         rel="noopener noreferrer"
         target="_blank"
       >
         <svg
           aria-hidden="true"
-          class="lucide lucide-tree-deciduous c63"
+          class="lucide lucide-tree-deciduous c76"
           fill="none"
           height="15"
           stroke="currentColor"
@@ -1334,7 +1623,7 @@ exports[`Forest renders correctly with all props 1`] = `
         View the forest on Tree-Nation
         <svg
           aria-hidden="true"
-          class="lucide lucide-arrow-up-right c64"
+          class="lucide lucide-arrow-up-right c77"
           fill="none"
           height="13"
           stroke="currentColor"
@@ -1402,12 +1691,12 @@ exports[`Forest renders correctly with minimal props 1`] = `
   padding-top: 3rem;
 }
 
-.c25 {
+.c38 {
   display: inline-block;
   position: relative;
 }
 
-.c26 {
+.c39 {
   align-items: center;
   background: none;
   border: none;
@@ -1423,18 +1712,117 @@ exports[`Forest renders correctly with minimal props 1`] = `
   width: 44px;
 }
 
-.c26[aria-expanded="true"] {
+.c39[aria-expanded="true"] {
   opacity: 1;
 }
 
-.c26:focus-visible {
+.c39:focus-visible {
   opacity: 1;
   outline: 2px solid var(--color-highlight);
   outline-offset: -4px;
 }
 
-.c26 svg {
+.c39 svg {
   display: block;
+}
+
+.c16 {
+  display: flex;
+  flex-direction: column;
+}
+
+.c17 {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.c18 {
+  background: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-highlight) 28%, transparent);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.c19 {
+  color: var(--color-highlight);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.c20 {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.c21 {
+  color: var(--color-headline);
+  font-family: var(--font-space-grotesk),sans-serif;
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.c22 {
+  color: var(--color-headline);
+  font-family: var(--font-space-grotesk),sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+}
+
+.c23 {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.c24 {
+  align-items: center;
+  color: var(--color-highlight);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.c27 {
+  align-items: center;
+  color: color-mix(in srgb, var(--color-highlight) 60%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.c25 {
+  color: var(--color-paragraph);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.c26 {
+  color: var(--color-paragraph);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.c28 {
+  color: var(--color-paragraph);
+  font-family: var(--font-space-grotesk),sans-serif;
+  font-size: 1rem;
+  font-style: italic;
+  text-align: center;
+  margin: 1.75rem 0;
 }
 
 .c2 {
@@ -1524,7 +1912,7 @@ exports[`Forest renders correctly with minimal props 1`] = `
   line-height: 1.2;
 }
 
-.c16 {
+.c29 {
   background: color-mix(in srgb, var(--color-highlight) 5%, transparent);
   border: 2px solid var(--color-highlight);
   border-radius: 1rem;
@@ -1535,27 +1923,27 @@ exports[`Forest renders correctly with minimal props 1`] = `
   padding: 2rem;
 }
 
-.c17 {
+.c30 {
   flex: 1;
 }
 
-.c21 {
+.c34 {
   align-items: flex-start;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
 }
 
-.c22 {
+.c35 {
   align-items: flex-start;
   display: flex;
 }
 
-.c24 {
+.c37 {
   margin: 0 -0.75rem 0 -0.5rem;
 }
 
-.c23 {
+.c36 {
   color: var(--color-highlight);
   font-family: var(--font-space-grotesk),sans-serif;
   font-size: 5rem;
@@ -1563,7 +1951,7 @@ exports[`Forest renders correctly with minimal props 1`] = `
   line-height: 1;
 }
 
-.c27 {
+.c40 {
   color: var(--color-paragraph);
   font-size: 0.75rem;
   font-weight: 700;
@@ -1571,7 +1959,7 @@ exports[`Forest renders correctly with minimal props 1`] = `
   text-transform: uppercase;
 }
 
-.c18 {
+.c31 {
   color: var(--color-headline);
   font-family: var(--font-space-grotesk),sans-serif;
   font-size: 1.5rem;
@@ -1579,7 +1967,7 @@ exports[`Forest renders correctly with minimal props 1`] = `
   margin: 0 0 0.625rem;
 }
 
-.c19 {
+.c32 {
   color: var(--color-paragraph);
   font-size: 1rem;
   line-height: 1.6;
@@ -1587,7 +1975,7 @@ exports[`Forest renders correctly with minimal props 1`] = `
   max-width: 420px;
 }
 
-.c20 {
+.c33 {
   align-items: center;
   background: var(--color-button);
   border: 2px solid transparent;
@@ -1603,45 +1991,45 @@ exports[`Forest renders correctly with minimal props 1`] = `
   transition: all 0.2s ease;
 }
 
-.c20:focus-visible {
+.c33:focus-visible {
   outline: 2px solid var(--color-highlight);
   outline-offset: 3px;
 }
 
-.c28 {
+.c41 {
   border: 1px solid rgba(128, 128, 128, 0.15);
   border-radius: 1rem;
   margin-bottom: 2rem;
   padding: 1.5rem 1.75rem;
 }
 
-.c31 {
+.c44 {
   align-items: baseline;
   display: flex;
   grid-area: phead;
   justify-content: space-between;
 }
 
-.c32 {
+.c45 {
   color: var(--color-headline);
   font-family: var(--font-space-grotesk),sans-serif;
   font-size: 1rem;
   font-weight: 700;
 }
 
-.c33 {
+.c46 {
   color: var(--color-paragraph);
   font-size: 0.875rem;
 }
 
-.c34 {
+.c47 {
   align-items: center;
   display: flex;
   gap: 0.5rem;
   grid-area: pbar;
 }
 
-.c35 {
+.c48 {
   background: color-mix(in srgb, var(--color-highlight) 10%, transparent);
   border-radius: 999px;
   flex: 1;
@@ -1650,7 +2038,7 @@ exports[`Forest renders correctly with minimal props 1`] = `
   overflow: hidden;
 }
 
-.c36 {
+.c49 {
   background: linear-gradient(       90deg,       var(--color-highlight),       color-mix(in srgb, var(--color-highlight) 80%, transparent)     );
   border-radius: 999px;
   height: 100%;
@@ -1658,31 +2046,31 @@ exports[`Forest renders correctly with minimal props 1`] = `
   width: 2%;
 }
 
-.c37 {
+.c50 {
   align-items: center;
   display: flex;
   grid-area: pmeta;
   justify-content: space-between;
 }
 
-.c38 {
+.c51 {
   color: var(--color-paragraph);
   font-size: 0.75rem;
   letter-spacing: 0.05em;
 }
 
-.c29 {
+.c42 {
   display: grid;
   gap: 1.5rem;
   grid-template-areas: "phead" "pbar" "pmeta" "spread" "chead" "ctitle" "cmeta" "project";
   row-gap: 0.875rem;
 }
 
-.c30 {
+.c43 {
   display: contents;
 }
 
-.c39 {
+.c52 {
   align-items: center;
   border: 1px solid color-mix(in srgb, var(--color-highlight) 30%, transparent);
   border-radius: 999px;
@@ -1696,17 +2084,17 @@ exports[`Forest renders correctly with minimal props 1`] = `
   width: fit-content;
 }
 
-.c39:focus-visible {
+.c52:focus-visible {
   outline: 2px solid var(--color-highlight);
   outline-offset: 3px;
 }
 
-.c40 {
+.c53 {
   color: var(--color-highlight);
   flex-shrink: 0;
 }
 
-.c41 {
+.c54 {
   color: var(--color-highlight);
   flex-shrink: 0;
 }
@@ -1772,8 +2160,27 @@ exports[`Forest renders correctly with minimal props 1`] = `
 }
 
 @media (hover: hover) {
-  .c26:hover {
+  .c39:hover {
     opacity: 1;
+  }
+}
+
+@media (min-width: 900px) {
+  .c17 {
+    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599.99px) {
+  .c18 {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 599.99px) {
+  .c28 {
+    margin: 1.25rem 0;
   }
 }
 
@@ -1784,7 +2191,7 @@ exports[`Forest renders correctly with minimal props 1`] = `
 }
 
 @media (max-width: 599.99px) {
-  .c16 {
+  .c29 {
     gap: 1.5rem;
     margin-bottom: 1.5rem;
     padding: 1rem;
@@ -1792,7 +2199,7 @@ exports[`Forest renders correctly with minimal props 1`] = `
 }
 
 @media (min-width: 900px) {
-  .c16 {
+  .c29 {
     align-items: center;
     flex-direction: row;
     gap: 3rem;
@@ -1802,7 +2209,7 @@ exports[`Forest renders correctly with minimal props 1`] = `
 }
 
 @media (min-width: 900px) {
-  .c21 {
+  .c34 {
     align-items: center;
     flex-shrink: 0;
     text-align: center;
@@ -1810,19 +2217,19 @@ exports[`Forest renders correctly with minimal props 1`] = `
 }
 
 @media (min-width: 1200px) {
-  .c23 {
+  .c36 {
     font-size: 6.5rem;
   }
 }
 
 @media (min-width: 1200px) {
-  .c18 {
+  .c31 {
     font-size: 2rem;
   }
 }
 
 @media (hover: hover) {
-  .c20:hover {
+  .c33:hover {
     background: transparent;
     border-color: var(--color-highlight);
     color: var(--color-highlight);
@@ -1830,20 +2237,20 @@ exports[`Forest renders correctly with minimal props 1`] = `
 }
 
 @media (max-width: 599.99px) {
-  .c28 {
+  .c41 {
     margin-bottom: 1.5rem;
     padding: 1rem;
   }
 }
 
 @media (min-width: 900px) {
-  .c34 {
+  .c47 {
     align-self: center;
   }
 }
 
 @media (min-width: 900px) {
-  .c29 {
+  .c42 {
     align-items: start;
     column-gap: 2rem;
     grid-template-areas: "phead  chead" "pbar   ctitle" "pmeta  cmeta" "spread project";
@@ -1851,7 +2258,7 @@ exports[`Forest renders correctly with minimal props 1`] = `
     position: relative;
   }
 
-  .c29::before {
+  .c42::before {
     background: rgba(128, 128, 128, 0.12);
     bottom: 0;
     content: "";
@@ -1863,7 +2270,7 @@ exports[`Forest renders correctly with minimal props 1`] = `
 }
 
 @media (hover: hover) {
-  .c39:hover {
+  .c52:hover {
     background: color-mix(in srgb, var(--color-highlight) 6%, transparent);
     border-color: color-mix(in srgb, var(--color-highlight) 60%, transparent);
   }
@@ -2041,23 +2448,194 @@ exports[`Forest renders correctly with minimal props 1`] = `
       />
       <div
         class="c16"
+        data-testid="forest-ways"
       >
-        <div
+        <ul
           class="c17"
         >
-          <h3
+          <li
             class="c18"
+            data-testid="forest-way-daily"
+          >
+            <p
+              class="c19"
+            >
+              Daily commitment
+            </p>
+            <div
+              class="c20"
+            >
+              <span
+                aria-hidden="true"
+                class="c21"
+              >
+                1
+              </span>
+              <p
+                class="c22"
+              >
+                One tree, every day
+              </p>
+            </div>
+            <div
+              aria-hidden="true"
+              class="c23"
+            >
+              <div
+                class="c24"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-tree-pine"
+                  fill="none"
+                  height="32"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  width="32"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"
+                  />
+                  <path
+                    d="M12 22v-3"
+                  />
+                </svg>
+                <span
+                  class="c25"
+                >
+                  Planted by me
+                </span>
+              </div>
+            </div>
+            <p
+              class="c26"
+            >
+              I plant one tree myself every day, whether or not any feedback comes in. It is a personal commitment, independent of the community.
+            </p>
+          </li>
+          <li
+            class="c18"
+            data-testid="forest-way-community"
+          >
+            <p
+              class="c19"
+            >
+              Community impact
+            </p>
+            <div
+              class="c20"
+            >
+              <span
+                aria-hidden="true"
+                class="c21"
+              >
+                2
+              </span>
+              <p
+                class="c22"
+              >
+                Two trees for every meaningful contribution
+              </p>
+            </div>
+            <div
+              aria-hidden="true"
+              class="c23"
+            >
+              <div
+                class="c24"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-tree-pine"
+                  fill="none"
+                  height="32"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  width="32"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"
+                  />
+                  <path
+                    d="M12 22v-3"
+                  />
+                </svg>
+                <span
+                  class="c25"
+                >
+                  For the contributor
+                </span>
+              </div>
+              <div
+                class="c27"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-tree-pine"
+                  fill="none"
+                  height="32"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  width="32"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"
+                  />
+                  <path
+                    d="M12 22v-3"
+                  />
+                </svg>
+                <span
+                  class="c25"
+                >
+                  Matched by me
+                </span>
+              </div>
+            </div>
+            <p
+              class="c26"
+            >
+              When a contribution is meaningful and qualifies, it grows one tree dedicated to the contributor and one more that I match.
+            </p>
+          </li>
+        </ul>
+        <p
+          class="c28"
+        >
+          Growing a little every day, together.
+        </p>
+      </div>
+      <div
+        class="c29"
+      >
+        <div
+          class="c30"
+        >
+          <h3
+            class="c31"
           >
             Help this portfolio grow.
           </h3>
           <p
-            class="c19"
+            class="c32"
           >
             Every meaningful contribution can shape the portfolio. Community feedback grows a pair of real trees — one dedicated to you, one matched by me.
           </p>
           <button
             aria-haspopup="dialog"
-            class="c20"
+            class="c33"
             data-testid="plant-feedback"
           >
             <svg
@@ -2084,27 +2662,27 @@ exports[`Forest renders correctly with minimal props 1`] = `
           </button>
         </div>
         <div
-          class="c21"
+          class="c34"
         >
           <span
-            class="c22"
+            class="c35"
           >
             <span
-              class="c23"
+              class="c36"
             >
               34
             </span>
             <span
-              class="c24"
+              class="c37"
             >
               <span
-                class="c25"
+                class="c38"
               >
                 <button
                   aria-expanded="false"
                   aria-haspopup="dialog"
                   aria-label="Certified by Tree-Nation: show the official counter"
-                  class="c26"
+                  class="c39"
                   type="button"
                 >
                   <svg
@@ -2132,31 +2710,31 @@ exports[`Forest renders correctly with minimal props 1`] = `
             </span>
           </span>
           <span
-            class="c27"
+            class="c40"
           >
             Trees planted since May 2026
           </span>
         </div>
       </div>
       <div
-        class="c28"
+        class="c41"
       >
         <div
-          class="c29"
+          class="c42"
         >
           <div
-            class="c30"
+            class="c43"
           >
             <div
-              class="c31"
+              class="c44"
             >
               <span
-                class="c32"
+                class="c45"
               >
                 My forest
               </span>
               <span
-                class="c33"
+                class="c46"
               >
                 34
                  / 
@@ -2166,22 +2744,22 @@ exports[`Forest renders correctly with minimal props 1`] = `
               </span>
             </div>
             <div
-              class="c34"
+              class="c47"
               data-testid="progress-bar"
             >
               <div
-                class="c35"
+                class="c48"
               >
                 <div
-                  class="c36"
+                  class="c49"
                 />
               </div>
             </div>
             <div
-              class="c37"
+              class="c50"
             >
               <span
-                class="c38"
+                class="c51"
               >
                 68% towards next milestone
               </span>
@@ -2190,14 +2768,14 @@ exports[`Forest renders correctly with minimal props 1`] = `
         </div>
       </div>
       <a
-        class="c39"
+        class="c52"
         href="https://tree-nation.com/profile/andrea-agostini"
         rel="noopener noreferrer"
         target="_blank"
       >
         <svg
           aria-hidden="true"
-          class="lucide lucide-tree-deciduous c40"
+          class="lucide lucide-tree-deciduous c53"
           fill="none"
           height="15"
           stroke="currentColor"
@@ -2218,7 +2796,7 @@ exports[`Forest renders correctly with minimal props 1`] = `
         View the forest on Tree-Nation
         <svg
           aria-hidden="true"
-          class="lucide lucide-arrow-up-right c41"
+          class="lucide lucide-arrow-up-right c54"
           fill="none"
           height="13"
           stroke="currentColor"
