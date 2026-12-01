@@ -13,6 +13,7 @@ import {
   TSiteFooterData,
   TSiteHeaderData,
 } from "@lib/utils/cms";
+import { christmasSeasonProps } from "@lib/utils/season";
 
 type T404 = {
   header: TSiteHeaderData | null;
@@ -227,7 +228,7 @@ export async function getStaticProps({
   ]);
 
   return {
-    props: { header, footer },
+    props: { header, footer, ...christmasSeasonProps() },
     revalidate: 3600,
   };
 }

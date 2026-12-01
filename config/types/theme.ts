@@ -20,6 +20,8 @@ declare module "styled-components" {
       ringStart: string;
       ringEnd: string;
       milestone: string;
+      seasonGold: string;
+      seasonGreen: string;
       thaiNavy: string;
     };
     fontFamilies: {

@@ -1,5 +1,8 @@
 import { useId } from "react";
 
+import { useChristmasSeason } from "@lib/utils/season";
+
+import SantaHat from "../Season/SantaHat";
 import {
   DISC_FROM,
   DISC_TO,
@@ -44,6 +47,9 @@ const BrandLogo: React.FC<BrandLogoProps> = ({
   const inkId = `logo-shine-${uid}`;
   const discId = `logo-disc-${uid}`;
   const ink = `url(#${inkId})`;
+  /* In December the disc wears a Santa hat; the mark itself is unchanged. The
+     symbol alone (no disc) has nothing to wear it on. */
+  const hat = useChristmasSeason() && variant !== "symbol";
 
   return (
     <svg
@@ -53,6 +59,7 @@ const BrandLogo: React.FC<BrandLogoProps> = ({
       aria-label={label}
       focusable="false"
       className={className}
+      style={hat ? { overflow: "visible" } : undefined}
     >
       <defs>
         <linearGradient id={inkId} x1="0" y1="1" x2="1" y2="0">
@@ -72,6 +79,7 @@ const BrandLogo: React.FC<BrandLogoProps> = ({
           <path fill="#FFFFFF" d={MARK_PATH} />
         </>
       )}
+      {hat && <SantaHat />}
       {variant === "inline" && (
         <path
           data-testid="brand-logo-lettering"

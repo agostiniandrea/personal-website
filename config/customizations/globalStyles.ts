@@ -75,6 +75,8 @@ const GlobalStyle = createGlobalStyle`
     /* The milestone gold: one colour, a value per theme (the bright gold on
        dark, a deeper one on light where it still has to read as small text). */
     --color-milestone: #e9b957;
+    --color-season-gold: #e6b84f;
+    --color-season-green: #3f9b70;
     --color-thai-navy: var(--color-headline);
   }
 
@@ -102,6 +104,8 @@ const GlobalStyle = createGlobalStyle`
       --color-ring-start: #0f766e;
       --color-ring-end: #059669;
       --color-milestone: #8a6000;
+      --color-season-gold: #8a6000;
+      --color-season-green: #2a7552;
       --color-thai-navy: #2d2a4a;
     }
   }
@@ -134,6 +138,8 @@ const GlobalStyle = createGlobalStyle`
     --color-ring-start: #0f766e;
     --color-ring-end: #059669;
     --color-milestone: #8a6000;
+    --color-season-gold: #8a6000;
+    --color-season-green: #2a7552;
     --color-thai-navy: #2d2a4a;
   }
 
@@ -160,6 +166,8 @@ const GlobalStyle = createGlobalStyle`
     --color-ring-start: #2dd4bf;
     --color-ring-end: #34d399;
     --color-milestone: #e9b957;
+    --color-season-gold: #e6b84f;
+    --color-season-green: #3f9b70;
     --color-thai-navy: var(--color-headline);
   }
 

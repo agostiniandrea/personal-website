@@ -72,16 +72,20 @@ test("step 3 Continue is disabled until 20+ characters are typed", async ({
   // Step 3: Continue should be disabled with no text
   const continueBtn = page.getByRole("button", { name: /continue/i });
   await expect(continueBtn).toBeDisabled();
-  await page.getByLabel(/your feedback/i).fill("short");
+  await page.getByRole("textbox", { name: /your feedback/i }).fill("short");
   await expect(continueBtn).toBeDisabled();
   /* 12 characters: the two-word compliment the gate exists to stop. It passed
      under the old 10-character floor, which is what makes this the case that
      actually pins the threshold. */
-  await page.getByLabel(/your feedback/i).fill("good website");
+  await page
+    .getByRole("textbox", { name: /your feedback/i })
+    .fill("good website");
   await expect(continueBtn).toBeDisabled();
   /* 24 characters: a terse but genuinely useful report, the kind a higher floor
      would have turned away. */
-  await page.getByLabel(/your feedback/i).fill("font too small on mobile");
+  await page
+    .getByRole("textbox", { name: /your feedback/i })
+    .fill("font too small on mobile");
   await expect(continueBtn).toBeEnabled();
 });
 
@@ -93,7 +97,7 @@ test("step 4 shows validation error for invalid email on blur", async ({
   await page.getByRole("button", { name: "Design" }).click();
   await page.getByRole("button", { name: /continue/i }).click();
   await page
-    .getByLabel(/your feedback/i)
+    .getByRole("textbox", { name: /your feedback/i })
     .fill("This is a detailed feedback message.");
   await page.getByRole("button", { name: /continue/i }).click();
   // Step 4: type invalid email and blur
@@ -120,7 +124,7 @@ test("full happy path — mocked API — reaches success screen", async ({
   await page.getByRole("button", { name: /continue/i }).click();
   // Step 3: message
   await page
-    .getByLabel(/your feedback/i)
+    .getByRole("textbox", { name: /your feedback/i })
     .fill("Playwright E2E test — happy path smoke check.");
   await page.getByRole("button", { name: /continue/i }).click();
   expect(await capturedEvents(page)).not.toContainEqual([
@@ -155,7 +159,7 @@ test("failed feedback request does not record a submission", async ({
   await page.getByRole("button", { name: "UX" }).click();
   await page.getByRole("button", { name: /continue/i }).click();
   await page
-    .getByLabel(/your feedback/i)
+    .getByRole("textbox", { name: /your feedback/i })
     .fill("A valid message that should fail to submit.");
   await page.getByRole("button", { name: /continue/i }).click();
   await page.getByRole("button", { name: /send/i }).click();

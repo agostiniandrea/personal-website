@@ -31,6 +31,13 @@ export const colors = {
      light one (1.6:1 there against 4.7:1 for the darker value). */
   milestone: "var(--color-milestone)",
 
+  /* The Christmas campaign's two goal colours, a value per theme like the
+     other accents: warm gold for the Christmas goal and evergreen for the Dream
+     Goal. The bright pair suits the dark ground; on the light one both go
+     deeper so they keep their contrast (gold 4.7:1, green 5.3:1 as text). */
+  seasonGold: "var(--color-season-gold)",
+  seasonGreen: "var(--color-season-green)",
+
   /* The deep navy of the Thai flag, for the anniversary title only. On the dark
      ground it falls back to the headline colour, since navy would vanish. */
   thaiNavy: "var(--color-thai-navy)",

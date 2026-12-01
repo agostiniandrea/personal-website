@@ -83,9 +83,14 @@ const VolunteeringItem = styled.li`
     }
   }
 
+  /* Desktop: the name column takes about 18rem (a quarter of the row up to
+     that), enough for a long name like "Stichting Care4Good Foundation" on one
+     line; the description gets everything left. Rows are a little tighter than
+     on a phone. */
   @media (min-width: ${BREAKPOINTS.xTablet}) {
     gap: ${({ theme }) => theme.space["2xl"]};
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: clamp(14rem, 26%, 18.5rem) minmax(0, 1fr);
+    padding: ${({ theme }) => theme.space.lg} 0;
   }
 `;
 
@@ -105,6 +110,14 @@ const Description = styled(Text)`
   font-size: ${({ theme }) => theme.fontSizes.sm};
   line-height: ${({ theme }) => theme.lineHeights.relaxed};
   margin: 0;
+
+  /* On desktop the description starts level with the organisation name and
+     lets the free space fall below it (the auto bottom margin takes it up),
+     so it reads like a table row whatever height the name block has: a long
+     name, a date, a badge. */
+  @media (min-width: ${BREAKPOINTS.xTablet}) {
+    margin-bottom: auto;
+  }
 `;
 
 const Sustainability: React.FC<SustainabilityProps> = ({

@@ -25,6 +25,7 @@ import {
 import { BREAKPOINTS, BREAKPOINTS_BELOW } from "@constants";
 import { trackEvent } from "@lib/utils/analytics";
 import { alpha } from "@lib/utils/color";
+import { OPEN_FEEDBACK_EVENT } from "@lib/utils/feedbackEvents";
 import {
   lastMilestoneReached,
   milestoneProgress,
@@ -33,7 +34,9 @@ import { formatCo2Tonnes } from "@lib/utils/formatCo2";
 import { useI18n } from "@lib/utils/i18n";
 import type { ForestProject, ForestSpecies } from "@lib/utils/treeNation";
 
+import ChristmasForest from "./ChristmasForest";
 import { ForestModal } from "./ForestModal";
+import ForestWays from "./ForestWays";
 
 /* The public Tree-Nation forest, linked from the certification popover. */
 const TREE_NATION_PROFILE_URL =
@@ -86,6 +89,8 @@ export interface ForestProps {
   seasonProjectUrl?: string;
   seasonProjectLinkLabel?: string;
   changelogItems?: ChangelogItem[];
+  /** Shows the Christmas Forest 2026 campaign; set by the page while it runs. */
+  christmasForest?: boolean;
 }
 
 /* Server-renders the real value (SEO, no-JS, session replays); the 0→target
@@ -1168,6 +1173,7 @@ const Forest: React.FC<ForestProps> = ({
   seasonProjectUrl,
   seasonProjectLinkLabel = "View project",
   changelogItems = [],
+  christmasForest = false,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
@@ -1256,6 +1262,16 @@ const Forest: React.FC<ForestProps> = ({
     setModalOpen(true);
   };
 
+  /* The hero's "Leave feedback" asks for this same modal. */
+  useEffect(() => {
+    const onRequest = () => {
+      trackEvent("feedback_modal_opened", { locale: locale ?? "en" });
+      setModalOpen(true);
+    };
+    window.addEventListener(OPEN_FEEDBACK_EVENT, onRequest);
+    return () => window.removeEventListener(OPEN_FEEDBACK_EVENT, onRequest);
+  }, [locale]);
+
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -1316,6 +1332,16 @@ const Forest: React.FC<ForestProps> = ({
               </StatItem>
             ))}
           </StatsGrid>
+        )}
+
+        <ForestWays />
+
+        {christmasForest && (
+          <ChristmasForest
+            inView={inView}
+            locale={locale}
+            treeCount={treeCount}
+          />
         )}
 
         <CtaCard>
