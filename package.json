@@ -127,9 +127,6 @@
   "engines": {
     "node": ">=24.13.0"
   },
-  "resolutions": {
-    "rolldown@npm:~1.2.6": "1.2.13"
-  },
   "packageManager": "yarn@4.13.0",
   "type": "module"
 }
