@@ -38,7 +38,7 @@
     "@types/node": "24.19.1",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "@vinext/cloudflare": "^1.1.0",
+    "@vinext/cloudflare": "^1.5.1",
     "contentful": "11.12.10",
     "dotenv": "18.0.5",
     "lucide-react": "^1.49.0",
@@ -104,7 +104,7 @@
     "ts-node": "^10.9.2",
     "tsc-alias": "1.9.7",
     "typescript-eslint": "8.71.0",
-    "vinext": "^1.1.0",
+    "vinext": "^1.4.9",
     "vite": "8.3.0",
     "wait-on": "^9.5.1"
   },
