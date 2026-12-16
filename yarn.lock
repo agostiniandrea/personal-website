@@ -2089,10 +2089,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/workers-response-store@npm:1.1.0":
-  version: 1.1.0
-  resolution: "@cloudflare/workers-response-store@npm:1.1.0"
-  checksum: 10c0/88325adb976c1d30c9a6684136398c89164b8afc433d090054cc45f9da2c5933ebdc88249d04aae5ef9179322cc30569fd5db4da531d7e8ccbb31aafa15668df
+"@cloudflare/workers-response-store@npm:1.2.1":
+  version: 1.2.1
+  resolution: "@cloudflare/workers-response-store@npm:1.2.1"
+  checksum: 10c0/5bf45d3d0cf36fb2661e4f0dfdfd3e7eb447a468d3d0551eb953428a759fd6c734259d10bd94b32fbb0b376800246cd401e38bb72180b052f170f3f5e6a9c7e2
   languageName: node
   linkType: hard
 
@@ -6246,15 +6246,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vinext/cloudflare@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "@vinext/cloudflare@npm:1.1.0"
+"@vinext/cloudflare@npm:^1.5.1":
+  version: 1.5.1
+  resolution: "@vinext/cloudflare@npm:1.5.1"
   dependencies:
-    "@cloudflare/workers-response-store": "npm:1.1.0"
+    "@cloudflare/workers-response-store": "npm:1.2.1"
   peerDependencies:
     "@cloudflare/vite-plugin": "*"
     cf: "*"
-    vinext: ^1.1.0
+    vinext: ^1.4.8
   peerDependenciesMeta:
     "@cloudflare/vite-plugin":
       optional: true
@@ -6263,14 +6263,14 @@ __metadata:
   bin:
     cloudflare: dist/cli.js
     vinext-cloudflare: dist/cli.js
-  checksum: 10c0/d1f73ea18293351641ad5be424d71ce6d5a74f851aaeea1fcdfe13232d4137a80719a8c4070189b56ea94b8c087cb1ccbba01d306847fcf706b7cd11606191bf
+  checksum: 10c0/fe6ec98fe539df1514954b99c63475cb5a471d680dea04423d677ca5f53002d7301f0fb30efa231ec7d9dec63437779c05cd529dfaa75018ba67ed08a4483599
   languageName: node
   linkType: hard
 
-"@vinext/types@npm:^1.0.1":
-  version: 1.0.1
-  resolution: "@vinext/types@npm:1.0.1"
-  checksum: 10c0/94877d945c94ad01e93a47af2ac45fa274e735d9b8f883d5f696f6f51bc7b1f515a0e25fb921f58f545bf5e7603e3c797e8d3ea6906090f34b4a691f9a4fe89c
+"@vinext/types@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "@vinext/types@npm:1.0.2"
+  checksum: 10c0/90c7badc1e8c43c95b936e629a876e43c63def3bed8cd9e627fa23e7a94a7d5867be3c86e0e24275757fa0f0c0e2c1eb1e1fba6f09500375b0a37338f8ce8004
   languageName: node
   linkType: hard
 
@@ -6736,7 +6736,7 @@ __metadata:
     "@types/styled-components": "npm:5.1.36"
     "@typescript-eslint/eslint-plugin": "npm:8.71.0"
     "@typescript-eslint/parser": "npm:8.71.0"
-    "@vinext/cloudflare": "npm:^1.1.0"
+    "@vinext/cloudflare": "npm:^1.5.1"
     "@vitejs/plugin-react": "npm:^6.1.2"
     cf: "npm:^1.0.0-beta.14"
     chromatic: "npm:18.10.1"
@@ -6779,8 +6779,8 @@ __metadata:
     tsc-alias: "npm:1.9.7"
     typescript: "npm:6.0.3"
     typescript-eslint: "npm:8.71.0"
-    vinext: "npm:^1.1.0"
-    vite: "npm:8.3.3"
+    vinext: "npm:^1.4.9"
+    vite: "npm:8.3.0"
     wait-on: "npm:^9.5.1"
   languageName: unknown
   linkType: soft
@@ -15533,7 +15533,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rolldown@npm:~1.2.11":
+"rolldown@npm:~1.2.6":
   version: 1.2.19
   resolution: "rolldown@npm:1.2.19"
   dependencies:
@@ -17879,13 +17879,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vinext@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "vinext@npm:1.1.0"
+"vinext@npm:^1.4.9":
+  version: 1.4.9
+  resolution: "vinext@npm:1.4.9"
   dependencies:
     "@unpic/react": "npm:^1.0.2"
     "@vercel/og": "npm:1.0.3"
-    "@vinext/types": "npm:^1.0.1"
+    "@vinext/types": "npm:^1.0.2"
     ipaddr.js: "npm:^2.1.0"
     magic-string: "npm:^0.30.21"
     vite-plugin-commonjs: "npm:^0.10.4"
@@ -17893,10 +17893,10 @@ __metadata:
   peerDependencies:
     "@mdx-js/rollup": ^3.0.0
     "@vitejs/plugin-react": ^5.1.4 || ^6.0.0
-    "@vitejs/plugin-rsc": ^0.5.34
-    react: ^19.2.6
-    react-dom: ^19.2.6
-    react-server-dom-webpack: ^19.2.6
+    "@vitejs/plugin-rsc": ^0.5.37
+    react: ^19.3.1
+    react-dom: ^19.3.1
+    react-server-dom-webpack: ^19.3.1
     vite: ^8.0.0
   peerDependenciesMeta:
     "@mdx-js/rollup":
@@ -17907,7 +17907,7 @@ __metadata:
       optional: true
   bin:
     vinext: dist/cli.js
-  checksum: 10c0/405fff2a9c3bdcfcb1bde2b4caddb45ffdad1edf5325a828b21e7591627308f9ea05b9f174645ed6d9b67a193da6fd6c82aa0a0298de720c280267914edb6481
+  checksum: 10c0/d71d2b27f7bf45cf2dded355caa0e0777ef8a717b9dadad2c0fa89c8b7f4cbae356e11c3465dfd34327442e52efef50a12926d50ca3e6a4a792f2161228e02e5
   languageName: node
   linkType: hard
 
@@ -17934,15 +17934,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:8.3.3":
-  version: 8.3.3
-  resolution: "vite@npm:8.3.3"
+"vite@npm:8.3.0":
+  version: 8.3.0
+  resolution: "vite@npm:8.3.0"
   dependencies:
     fsevents: "npm:~2.3.3"
     lightningcss: "npm:^1.33.0"
     picomatch: "npm:^4.0.7"
     postcss: "npm:^8.5.28"
-    rolldown: "npm:~1.2.11"
+    rolldown: "npm:~1.2.6"
     tinyglobby: "npm:^0.2.17"
   peerDependencies:
     "@types/node": ^20.19.0 || >=22.12.0
@@ -17987,7 +17987,7 @@ __metadata:
       optional: true
   bin:
     vite: bin/vite.js
-  checksum: 10c0/a1fa945ad1dd98d43e45d491eee11505083b19e00f8c5549cd0771273717f7bdb431eef71ef3568d1effa6ba63719811e5151f3fbec84be5a017d4975470a0d9
+  checksum: 10c0/28d9a1c8b5018a865b8d8b2330859b11b035c3c578349d6ef0fc4a69b7a99460fc65aff75926d2ac18a7b217cd9a847901e2f7bcb32875f37319ccd81cd9064a
   languageName: node
   linkType: hard
 

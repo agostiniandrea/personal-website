@@ -1,0 +1,38 @@
+# Dependabot opens its version-update PRs against `dev`, never `main`: every
+# change goes through `dev` and staging first, then ships with a release PR.
+# (Dependabot reads this file from the default branch, so it takes effect once
+# it has been released to `main`. Security updates always target the default
+# branch, whatever `target-branch` says; `dev` is realigned after those.)
+version: 2
+
+updates:
+  # `npm` is Dependabot's name for the whole JavaScript ecosystem: it reads
+  # `yarn.lock` and works with this project's Yarn 4.
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      dev-and-tooling:
+        dependency-type: development
+      production:
+        dependency-type: production
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
