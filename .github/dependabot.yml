@@ -6,7 +6,8 @@
 version: 2
 
 updates:
-  # Yarn projects are handled by the `npm` ecosystem.
+  # `npm` is Dependabot's name for the whole JavaScript ecosystem: it reads
+  # `yarn.lock` and works with this project's Yarn 4.
   - package-ecosystem: npm
     directory: /
     target-branch: dev
