@@ -105,7 +105,7 @@
     "tsc-alias": "1.9.7",
     "typescript-eslint": "8.71.0",
     "vinext": "^1.1.0",
-    "vite": "8.3.3",
+    "vite": "8.3.0",
     "wait-on": "^9.5.1"
   },
   "lint-staged": {
@@ -126,6 +126,9 @@
   },
   "engines": {
     "node": ">=24.13.0"
+  },
+  "resolutions": {
+    "rolldown@npm:~1.2.6": "1.2.13"
   },
   "packageManager": "yarn@4.13.0",
   "type": "module"
