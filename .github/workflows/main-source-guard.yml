@@ -1,0 +1,36 @@
+name: Main Source Guard
+
+# Only `dev` may be merged into `main` (the release PR). Any other PR opened
+# against `main` fails this check, so a feature or dependency branch that was
+# pointed at `main` by mistake shows up as red instead of reaching production.
+# Make "Only dev can merge into main" a required status check on `main` to also
+# block the merge button.
+#
+# It is a workflow of its own, not a job of pull-request-test-lint.yml, so that
+# it can also run when a PR's base branch is changed (`edited`) without
+# restarting the tests and the auto-merge of that workflow.
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  source-is-dev:
+    name: Only dev can merge into main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the source branch
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REPO" = "$BASE_REPO" ] && [ "$HEAD_REF" = "dev" ]; then
+            echo "OK: dev -> main (release PR)."
+            exit 0
+          fi
+          echo "::error title=Wrong base branch::This PR targets main from '$HEAD_REF'. Only the release PR (dev -> main) may target main. Change the base branch to dev."
+          exit 1
