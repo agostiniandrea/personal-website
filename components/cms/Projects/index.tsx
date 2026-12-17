@@ -9,6 +9,7 @@ import { BREAKPOINTS_BELOW } from "@constants";
 import { trackEvent } from "@lib/utils/analytics";
 import { useI18n } from "@lib/utils/i18n";
 import { contentfulImageUrl } from "@utils/contentfulImage";
+import { useNearViewport } from "@utils/useNearViewport";
 
 const STATUS_LABELS: Record<string, Record<string, string>> = {
   internal: { en: "Internal", it: "Interno" },
@@ -159,6 +160,37 @@ const CardLink = styled(Link)`
   }
 `;
 
+/* The card images are about 2/3 of what the section weighs, and most readers
+   never scroll that far, so each one is mounted only when its slot is about to
+   come into view. The slot keeps its 16:9 box, so nothing shifts when the
+   image arrives. */
+const ProjectImage: React.FC<{ item: ProjectItem }> = ({ item }) => {
+  const [slotRef, isNear] = useNearViewport<HTMLDivElement>();
+
+  return (
+    <ImageSlot ref={slotRef}>
+      {item.image ? (
+        isNear && (
+          <Image
+            src={contentfulImageUrl(item.image.url, {
+              width: 1200,
+              height: 675,
+            })}
+            alt={item.image.alt || item.title}
+            width={1200}
+            height={675}
+            sizes="(max-width: 899px) 100vw, (max-width: 1535px) 50vw, 33vw"
+          />
+        )
+      ) : (
+        <Placeholder>
+          <PlaceholderText>{item.title}</PlaceholderText>
+        </Placeholder>
+      )}
+    </ImageSlot>
+  );
+};
+
 const Projects: React.FC<ProjectsProps> = ({
   sectionLabel,
   heading,
@@ -171,24 +203,7 @@ const Projects: React.FC<ProjectsProps> = ({
       <ProjectsGrid columns={[1, undefined, 2, undefined, 3]} gap="xl">
           {items.map((item) => (
             <Card key={item.title}>
-              <ImageSlot>
-                {item.image ? (
-                  <Image
-                    src={contentfulImageUrl(item.image.url, {
-                      width: 1200,
-                      height: 675,
-                    })}
-                    alt={item.image.alt || item.title}
-                    width={1200}
-                    height={675}
-                    sizes="(max-width: 899px) 100vw, (max-width: 1535px) 50vw, 33vw"
-                  />
-                ) : (
-                  <Placeholder>
-                    <PlaceholderText>{item.title}</PlaceholderText>
-                  </Placeholder>
-                )}
-              </ImageSlot>
+              <ProjectImage item={item} />
               <CardBody>
                 <CardTitle>{item.title}</CardTitle>
                 <CardDescription variant="small">

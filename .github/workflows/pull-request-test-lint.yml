@@ -23,13 +23,13 @@ jobs:
 
     steps:
       - name: Checkout PR branch
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.ref }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: "yarn"
@@ -75,11 +75,11 @@ jobs:
     # Azure Ubuntu mirror is unreachable, apt retries each index on a long
     # timeout before falling back to the public archive. One run spent 36
     # minutes in that loop. Keep this tag in step with @playwright/test.
-    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
 
     steps:
       - name: Checkout PR branch
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.ref }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
@@ -87,7 +87,7 @@ jobs:
       # The image carries an older Node than this project's engines field
       # allows, so the toolchain still comes from setup-node.
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: "yarn"

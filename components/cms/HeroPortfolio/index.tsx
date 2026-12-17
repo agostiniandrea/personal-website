@@ -466,9 +466,16 @@ const HeroPortfolio: React.FC<HeroPortfolioProps> = ({
                     width: 800,
                     height: 800,
                     focus: "face",
+                    quality: 75,
                   })}
                   alt={image.alt || personName}
-                  priority
+                  /* Not `priority`: for a remote image that adds a <link
+                     rel="preload"> to the full-size `src`, while the <img>
+                     picks a different srcset width, so the portrait was
+                     downloaded twice. `eager` + `fetchPriority="high"` on an
+                     <img> that is in the server HTML is discovered just as
+                     early, without the second download. */
+                  loading="eager"
                   fetchPriority="high"
                   width={800}
                   height={800}

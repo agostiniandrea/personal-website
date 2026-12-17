@@ -23,13 +23,13 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Enable Corepack
         run: corepack enable
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: "yarn"
@@ -37,12 +37,34 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
 
-      - name: Measure production homepage with Lighthouse
+      # Diagnostic only (never fails the job). The Lighthouse step below has
+      # failed with CHROME_INTERSTITIAL_ERROR on every run, which means Chrome
+      # got a network error page instead of the homepage. This prints what the
+      # runner itself receives, with the default and a Chrome user agent, so a
+      # block or challenge (status 403, a `cf-mitigated` header) shows up in
+      # the log instead of being guessed at.
+      - name: Check the production site answers the runner
+        continue-on-error: true
         run: |
-          yarn lhci collect \
-            --url=https://agostiniandrea.dev \
-            --numberOfRuns=1 \
-            --settings.chromeFlags="--no-sandbox --disable-dev-shm-usage"
+          url=https://agostiniandrea.dev/
+          probe() {
+            echo "::group::$1"
+            curl -sS -o /dev/null -D - --max-time 30 \
+              -w "http_code=%{http_code} http_version=%{http_version} ssl_verify=%{ssl_verify_result} remote_ip=%{remote_ip} redirect=%{redirect_url}\n" \
+              "${@:2}" "$url" || echo "curl failed with exit code $?"
+            echo "::endgroup::"
+          }
+          probe "default user agent"
+          probe "Chrome user agent" \
+            -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+
+      # `yarn exec`, not `yarn lhci`: package.json has a script named "lhci"
+      # ("lhci autorun"), and Yarn runs the script before the binary. That made
+      # this step an autorun (collect + assert + upload) on the localhost URL
+      # from .lighthouserc.json, with our flags ignored. This step must only
+      # collect, against production, using its own config.
+      - name: Measure production homepage with Lighthouse
+        run: yarn exec lhci collect --config=.lighthouserc.carbon.json
 
       - name: Compare against stored baseline
         id: drift
