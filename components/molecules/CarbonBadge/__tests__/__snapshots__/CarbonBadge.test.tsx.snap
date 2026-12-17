@@ -41,11 +41,11 @@ exports[`CarbonBadge renders the stored emissions value statically 1`] = `
   <span
     class="c1 c2"
   >
-    0.05
+    0.26
     g of CO₂/view
   </span>
   <a
-    aria-label="Website Carbon result: 0.05 grams of CO₂ per page view, tested 2026-07-12"
+    aria-label="Website Carbon result: 0.26 grams of CO₂ per page view, tested 2026-12-17"
     class="c1 c3"
     href="https://www.websitecarbon.com/website/agostiniandrea-dev/"
     rel="noopener noreferrer"
