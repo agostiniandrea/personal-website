@@ -1,6 +1,7 @@
 import React, { useId, useState } from "react";
 
-import styled from "styled-components";
+import { Check } from "lucide-react";
+import styled, { keyframes } from "styled-components";
 
 import {
   type ChristmasForestProgress,
@@ -75,18 +76,87 @@ const Track = styled.div`
   border-radius: 999px;
   height: 8px;
   overflow: hidden;
+  position: relative;
 `;
 
-const Fill = styled.div<{ $pct: number; $animate: boolean }>`
-  background: ${({ theme }) =>
-    `linear-gradient(90deg, ${EVERGREEN}, ${theme.colors.highlight})`};
+/* Once the Christmas goal is behind the forest, the fill ends in the goal's
+   gold, so the bar reads as a finished first stage. */
+const Fill = styled.div<{
+  $pct: number;
+  $animate: boolean;
+  $goalDone: boolean;
+}>`
+  background: ${({ $goalDone, theme }) =>
+    $goalDone
+      ? `linear-gradient(90deg, ${EVERGREEN}, ${theme.colors.highlight} 72%, ${theme.colors.seasonGold})`
+      : `linear-gradient(90deg, ${EVERGREEN}, ${theme.colors.highlight})`};
   border-radius: 999px;
   height: 100%;
+  position: relative;
   transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
   width: ${({ $animate, $pct }) => ($animate ? `${$pct}%` : "0%")};
+  z-index: 1;
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+  }
+`;
+
+const stripes = keyframes`
+  to {
+    background-position: 1rem 0;
+  }
+`;
+
+const pop = keyframes`
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+`;
+
+const ringPulse = keyframes`
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-season-green) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+`;
+
+/* The last stretch, from the Christmas goal to the Dream Goal: a soft green
+   band with slow diagonal stripes, so the 50 trees that are left read as the
+   one thing still to do. The fill runs over it as the forest grows. */
+const FinalStretch = styled.span<{ $from: number }>`
+  animation: ${stripes} 1.4s linear infinite;
+  background-color: ${({ theme }) => alpha(theme.colors.seasonGreen, 24)};
+  background-image: linear-gradient(
+    45deg,
+    ${({ theme }) => alpha(theme.colors.seasonGreen, 45)} 25%,
+    transparent 25%,
+    transparent 50%,
+    ${({ theme }) => alpha(theme.colors.seasonGreen, 45)} 50%,
+    ${({ theme }) => alpha(theme.colors.seasonGreen, 45)} 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+  bottom: 0;
+  left: ${({ $from }) => $from}%;
+  position: absolute;
+  right: 0;
+  top: 0;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 `;
 
@@ -100,17 +170,28 @@ const markerReset = `
   padding: 0;
 `;
 
-/* A gold tick across the track at the Christmas goal. */
-const GoalTick = styled.button<{ $pct: number }>`
+/* A gold tick across the track at the Christmas goal; once the goal is
+   reached it becomes a gold badge with a check, the first stage done. */
+const GoalTick = styled.button<{ $pct: number; $done: boolean }>`
   ${markerReset}
+  align-items: center;
+  animation: ${({ $done }) => ($done ? pop : "none")} 0.6s ease-out 1.4s both;
   background: ${({ theme }) => theme.colors.seasonGold};
-  border-radius: 2px;
-  height: 18px;
+  border-radius: ${({ $done }) => ($done ? "50%" : "2px")};
+  color: ${({ theme }) => theme.colors.background};
+  display: ${({ $done }) => ($done ? "inline-flex" : "block")};
+  height: ${({ $done }) => ($done ? "20px" : "18px")};
+  justify-content: center;
   left: ${({ $pct }) => $pct}%;
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 3px;
+  width: ${({ $done }) => ($done ? "20px" : "3px")};
+  z-index: 2;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 
   &::after {
     content: "";
@@ -124,19 +205,28 @@ const GoalTick = styled.button<{ $pct: number }>`
   }
 `;
 
-/* The Dream Goal is where the track ends: a gold ring on the right edge. */
-const DreamRing = styled.button`
+/* The Dream Goal is where the track ends: a green ring on the right edge. When
+   it is the next stop it grows and gives off a slow pulse. */
+const DreamRing = styled.button<{ $focus?: boolean }>`
   ${markerReset}
-  background: ${({ theme }) => theme.colors.background};
+  animation: ${({ $focus }) => ($focus ? ringPulse : "none")} 2.4s ease-out
+    infinite;
+  background: ${({ $focus, theme }) =>
+    $focus ? theme.colors.seasonGreen : theme.colors.background};
   border: 2px solid ${({ theme }) => theme.colors.seasonGreen};
   box-shadow: 0 0 0 1px ${({ theme }) => alpha(theme.colors.seasonGreen, 35)};
   border-radius: 50%;
-  height: 12px;
+  height: ${({ $focus }) => ($focus ? "16px" : "12px")};
   position: absolute;
-  right: -2px;
+  right: ${({ $focus }) => ($focus ? "-4px" : "-2px")};
   top: 50%;
   transform: translateY(-50%);
-  width: 12px;
+  width: ${({ $focus }) => ($focus ? "16px" : "12px")};
+  z-index: 2;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 
   &::after {
     content: "";
@@ -233,6 +323,10 @@ export const ChristmasProgressBar: React.FC<ChristmasProgressBarProps> = ({
   const id = useId();
   const [active, setActive] = useState<MarkerKey | null>(null);
   const interactive = Boolean(tooltips) && !decorative;
+  /* The first stage is behind the forest once the status moves past
+     "building"; the Dream Goal is the next stop only until it is reached too. */
+  const goalDone = progress.status !== "building";
+  const dreamNext = progress.status === "goal-reached";
 
   /* The same four hooks for both markers: hover and focus show the tip, leaving
      or blurring hides it, Escape dismisses it, and a tap shows it on touch. */
@@ -268,17 +362,26 @@ export const ChristmasProgressBar: React.FC<ChristmasProgressBarProps> = ({
             })}
       >
         <Track>
-          <Fill $animate={inView} $pct={progress.fillPct} />
+          {dreamNext && <FinalStretch $from={progress.goalPct} />}
+          <Fill
+            $animate={inView}
+            $goalDone={goalDone}
+            $pct={progress.fillPct}
+          />
         </Track>
       </div>
       {interactive && tooltips ? (
         <>
           <GoalTick
+            $done={goalDone}
             $pct={progress.goalPct}
             aria-label={`${tooltips.goal.title}, ${tooltips.goal.detail}`}
             {...markerProps("goal")}
-          />
+          >
+            {goalDone && <Check aria-hidden="true" size={12} strokeWidth={3} />}
+          </GoalTick>
           <DreamRing
+            $focus={dreamNext}
             aria-label={`${tooltips.dream.title}, ${tooltips.dream.detail}`}
             {...markerProps("dream")}
           />
@@ -304,12 +407,20 @@ export const ChristmasProgressBar: React.FC<ChristmasProgressBarProps> = ({
       ) : (
         <>
           <GoalTick
+            $done={goalDone}
             $pct={progress.goalPct}
             aria-hidden="true"
             as="span"
             tabIndex={-1}
+          >
+            {goalDone && <Check aria-hidden="true" size={12} strokeWidth={3} />}
+          </GoalTick>
+          <DreamRing
+            $focus={dreamNext}
+            aria-hidden="true"
+            as="span"
+            tabIndex={-1}
           />
-          <DreamRing aria-hidden="true" as="span" tabIndex={-1} />
         </>
       )}
     </Bar>

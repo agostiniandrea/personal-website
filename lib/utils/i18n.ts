@@ -7,10 +7,18 @@ const strings = {
     christmasForestAria: "Christmas Forest 2026 progress",
     christmasForestBody:
       "This December the Forest grows in two ways: one tree I plant myself every day, and two trees for every meaningful contribution. Together they carry the forest towards the Christmas goal.",
+    christmasForestBodyReached:
+      "This December the Forest grows in two ways: one tree I plant myself every day, and two trees for every meaningful contribution. Together they carried the forest past the Christmas goal, and now they carry it towards the Christmas Dream.",
+    christmasForestCelebrateTitle: (goal: number) =>
+      `${goal} trees. Christmas goal achieved!`,
     christmasForestDreamLabel: "Dream Goal",
     christmasForestDreamLegend: (goal: number) => `${goal} trees: Dream Goal`,
     christmasForestDreamNote: (goal: number) => `Dream Goal: ${goal}`,
     christmasForestDreamReached: "Dream Goal reached. Thank you.",
+    christmasForestFinalPush: (count: number) =>
+      count === 1
+        ? "Let’s make that final tree happen!"
+        : `Let’s make those final ${count} trees happen!`,
     christmasForestGoalsExplain: (goal: number, dream: number) =>
       `The goal is ${goal} trees by Christmas. Once it is reached, the forest keeps growing towards the ${dream} Dream Goal.`,
     christmasForestGoalLabel: "Christmas goal",
@@ -18,6 +26,8 @@ const strings = {
       `${goal} trees: Christmas goal`,
     christmasForestGoalReached: "Christmas goal reached",
     christmasForestLabel: "Christmas Forest 2026",
+    christmasForestNextStop: (dream: number) =>
+      `Next stop: ${dream} – Christmas Dream.`,
     christmasForestNote:
       "Live count from Tree-Nation: only trees already planted are counted.",
     christmasForestPeriod: "1–25 December",
@@ -153,11 +163,19 @@ const strings = {
     christmasForestAria: "Avanzamento di Christmas Forest 2026",
     christmasForestBody:
       "A dicembre la Forest cresce in due modi: un albero che pianto io ogni giorno e due alberi per ogni contributo significativo. Insieme portano la foresta verso l’obiettivo di Natale.",
+    christmasForestBodyReached:
+      "A dicembre la Forest cresce in due modi: un albero che pianto io ogni giorno e due alberi per ogni contributo significativo. Insieme hanno portato la foresta oltre l’obiettivo di Natale, e ora la portano verso il Sogno di Natale.",
+    christmasForestCelebrateTitle: (goal: number) =>
+      `${goal} alberi. Obiettivo di Natale raggiunto!`,
     christmasForestDreamLabel: "Obiettivo sogno",
     christmasForestDreamLegend: (goal: number) =>
       `${goal} alberi: obiettivo sogno`,
     christmasForestDreamNote: (goal: number) => `Obiettivo sogno: ${goal}`,
     christmasForestDreamReached: "Obiettivo sogno raggiunto. Grazie.",
+    christmasForestFinalPush: (count: number) =>
+      count === 1
+        ? "Facciamo succedere quest’ultimo albero!"
+        : `Facciamo succedere questi ultimi ${count} alberi!`,
     christmasForestGoalsExplain: (goal: number, dream: number) =>
       `L’obiettivo è ${goal} alberi entro Natale. Una volta raggiunto, la foresta continua a crescere verso l’obiettivo sogno di ${dream}.`,
     christmasForestGoalLabel: "Obiettivo di Natale",
@@ -165,6 +183,8 @@ const strings = {
       `${goal} alberi: obiettivo di Natale`,
     christmasForestGoalReached: "Obiettivo di Natale raggiunto",
     christmasForestLabel: "Christmas Forest 2026",
+    christmasForestNextStop: (dream: number) =>
+      `Prossima tappa: ${dream} – Sogno di Natale.`,
     christmasForestNote:
       "Conteggio live da Tree-Nation: contano solo gli alberi già piantati.",
     christmasForestPeriod: "1–25 dicembre",

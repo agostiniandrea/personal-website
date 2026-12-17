@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 
 import { useRouter } from "next/router";
 
-import { ArrowRight, Sparkle } from "lucide-react";
+import { ArrowRight, Check, Sparkle } from "lucide-react";
 import styled from "styled-components";
 
 import { LeafIcon } from "@components/molecules";
@@ -144,9 +144,13 @@ const Figure = styled.div<{ $end?: boolean }>`
   text-align: ${({ $end }) => ($end ? "right" : "left")};
 `;
 
-const FigureNumber = styled.span<{ $gold?: boolean }>`
-  color: ${({ $gold, theme }) =>
-    $gold ? theme.colors.seasonGold : theme.colors.headline};
+const FigureNumber = styled.span<{ $gold?: boolean; $green?: boolean }>`
+  color: ${({ $gold, $green, theme }) =>
+    $gold
+      ? theme.colors.seasonGold
+      : $green
+        ? theme.colors.seasonGreen
+        : theme.colors.headline};
   font-family: ${({ theme }) => theme.fontFamilies.heading};
   font-size: ${({ theme }) => theme.fontSizes.xl};
   font-weight: ${({ theme }) => theme.fontWeights.bold};
@@ -195,6 +199,26 @@ const Status = styled.p`
   font-size: ${({ theme }) => theme.fontSizes.sm};
   margin: 0;
   margin-top: ${({ theme }) => theme.space.xs};
+`;
+
+/* Once the Christmas goal is reached, the line under the bar becomes the news
+   (gold, the achievement) and the next stop (green, the Dream Goal). */
+const Achieved = styled.span`
+  align-items: center;
+  color: ${({ theme }) => theme.colors.seasonGold};
+  display: flex;
+  font-weight: ${({ theme }) => theme.fontWeights.bold};
+  gap: 0.375rem;
+
+  svg {
+    flex-shrink: 0;
+  }
+`;
+
+const NextStop = styled.span`
+  color: ${({ theme }) => theme.colors.seasonGreen};
+  display: block;
+  font-weight: ${({ theme }) => theme.fontWeights.semiBold};
 `;
 
 const Actions = styled.div`
@@ -265,6 +289,10 @@ const HeroForest: React.FC<HeroForestProps> = ({
   const campaign = useChristmasForestStatus(treeCount, locale);
   const milestone = milestoneProgress(treeCount);
   const lastMilestone = lastMilestoneReached(treeCount);
+  /* Between 350 and 400 the strip is about the Dream Goal: the Christmas goal
+     is shown as done and the next stop takes the figure. */
+  const goalReached =
+    christmasForest && campaign.progress.status === "goal-reached";
   /* The panel sits in the hero, above the fold, so the bar fills once on
      arrival rather than waiting for a scroll. */
   const [filled, setFilled] = useState(false);
@@ -328,7 +356,12 @@ const HeroForest: React.FC<HeroForestProps> = ({
             </FigureNumber>
             <FigureLabel>{t.forestHeroTreesLabel}</FigureLabel>
           </Figure>
-          {christmasForest ? (
+          {goalReached ? (
+            <Figure $end data-testid="hero-forest-goal">
+              <FigureNumber $green>{CHRISTMAS_FOREST.dreamGoal}</FigureNumber>
+              <FigureLabel>{t.christmasForestDreamLabel}</FigureLabel>
+            </Figure>
+          ) : christmasForest ? (
             <Figure $end data-testid="hero-forest-goal">
               <FigureNumber $gold>{CHRISTMAS_FOREST.goal}</FigureNumber>
               <FigureLabel>{t.christmasForestGoalLabel}</FigureLabel>
@@ -367,11 +400,26 @@ const HeroForest: React.FC<HeroForestProps> = ({
           </Meter>
         )}
         <Status data-testid="hero-forest-status">
-          {status}
-          {christmasForest && campaign.progress.status === "building" && (
-            <DreamNote data-testid="hero-forest-dream">
-              · {t.christmasForestDreamNote(CHRISTMAS_FOREST.dreamGoal)}
-            </DreamNote>
+          {goalReached ? (
+            <>
+              <Achieved>
+                <Check aria-hidden="true" size={14} strokeWidth={3} />
+                {t.christmasForestCelebrateTitle(CHRISTMAS_FOREST.goal)}
+              </Achieved>
+              <NextStop>
+                {t.christmasForestNextStop(CHRISTMAS_FOREST.dreamGoal)}{" "}
+                {t.christmasForestToGo(campaign.progress.remainingToDream)}
+              </NextStop>
+            </>
+          ) : (
+            <>
+              {status}
+              {christmasForest && campaign.progress.status === "building" && (
+                <DreamNote data-testid="hero-forest-dream">
+                  · {t.christmasForestDreamNote(CHRISTMAS_FOREST.dreamGoal)}
+                </DreamNote>
+              )}
+            </>
           )}
         </Status>
       </div>

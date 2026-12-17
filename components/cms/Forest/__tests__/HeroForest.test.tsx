@@ -116,12 +116,46 @@ describe("HeroForest", () => {
       );
     });
 
-    it("celebrates the goal and drops the Dream mention once 350 is reached", () => {
+    it("celebrates the goal and points at the next stop once 350 is reached", () => {
       renderWithTheme(<HeroForest christmasForest treeCount={352} />);
-      expect(screen.getByTestId("hero-forest-status")).toHaveTextContent(
+      const status = screen.getByTestId("hero-forest-status");
+      expect(status).toHaveTextContent("350 trees. Christmas goal achieved!");
+      expect(status).toHaveTextContent("Next stop: 400 – Christmas Dream.");
+      expect(status).toHaveTextContent("48 trees to go");
+      expect(screen.queryByTestId("hero-forest-dream")).not.toBeInTheDocument();
+    });
+
+    it("makes the Dream Goal the primary figure once 350 is reached", () => {
+      renderWithTheme(<HeroForest christmasForest treeCount={352} />);
+      expect(screen.getByTestId("hero-forest-goal")).toHaveTextContent("400");
+      expect(screen.getByTestId("hero-forest-goal")).toHaveTextContent(
+        "Dream Goal",
+      );
+      expect(screen.getByTestId("hero-forest-goal")).not.toHaveTextContent(
+        "350",
+      );
+    });
+
+    it("keeps the bar's accessible reading unchanged once 350 is reached", () => {
+      renderWithTheme(<HeroForest christmasForest treeCount={352} />);
+      const bar = screen.getByRole("progressbar");
+      expect(bar).toHaveAttribute("aria-valuenow", "352");
+      expect(bar).toHaveAttribute(
+        "aria-valuetext",
         "Christmas goal reached · 48 trees to the Dream Goal",
       );
-      expect(screen.queryByTestId("hero-forest-dream")).not.toBeInTheDocument();
+    });
+
+    it("celebrates in Italian too", () => {
+      mockUseRouter.mockReturnValue({ locale: "it" });
+      renderWithTheme(<HeroForest christmasForest treeCount={352} />);
+      const status = screen.getByTestId("hero-forest-status");
+      expect(status).toHaveTextContent(
+        "350 alberi. Obiettivo di Natale raggiunto!",
+      );
+      expect(status).toHaveTextContent(
+        "Prossima tappa: 400 – Sogno di Natale.",
+      );
     });
 
     it("keeps the permanent panel whole: only the seasonal parts change", () => {
