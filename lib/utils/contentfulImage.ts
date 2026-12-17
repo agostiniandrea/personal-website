@@ -18,11 +18,17 @@ export function contentfulImageUrl(
   { width, height, focus = "center" }: ContentfulImageOptions,
 ): string {
   const base = url.split("?")[0];
+  /* Contentful serves the original format unless `fm` is set: the uploads
+     here are PNG, which made the portrait and the project cards ~2.6 MB of
+     the homepage. WebP at q75 is visually the same at these sizes and an
+     order of magnitude smaller. */
   const params = new URLSearchParams({
     w: String(width),
     h: String(height),
     fit: "crop",
     f: focus,
+    fm: "webp",
+    q: "75",
   });
   return `${base}?${params}`;
 }
