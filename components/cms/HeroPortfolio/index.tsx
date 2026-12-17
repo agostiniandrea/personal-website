@@ -466,6 +466,7 @@ const HeroPortfolio: React.FC<HeroPortfolioProps> = ({
                     width: 800,
                     height: 800,
                     focus: "face",
+                    quality: 75,
                   })}
                   alt={image.alt || personName}
                   /* Not `priority`: for a remote image that adds a <link
