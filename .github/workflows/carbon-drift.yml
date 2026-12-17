@@ -37,6 +37,27 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
 
+      # Diagnostic only (never fails the job). The Lighthouse step below has
+      # failed with CHROME_INTERSTITIAL_ERROR on every run, which means Chrome
+      # got a network error page instead of the homepage. This prints what the
+      # runner itself receives, with the default and a Chrome user agent, so a
+      # block or challenge (status 403, a `cf-mitigated` header) shows up in
+      # the log instead of being guessed at.
+      - name: Check the production site answers the runner
+        continue-on-error: true
+        run: |
+          url=https://agostiniandrea.dev/
+          probe() {
+            echo "::group::$1"
+            curl -sS -o /dev/null -D - --max-time 30 \
+              -w "http_code=%{http_code} http_version=%{http_version} ssl_verify=%{ssl_verify_result} remote_ip=%{remote_ip} redirect=%{redirect_url}\n" \
+              "${@:2}" "$url" || echo "curl failed with exit code $?"
+            echo "::endgroup::"
+          }
+          probe "default user agent"
+          probe "Chrome user agent" \
+            -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+
       - name: Measure production homepage with Lighthouse
         run: |
           yarn lhci collect \
