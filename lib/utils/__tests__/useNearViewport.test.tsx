@@ -13,8 +13,8 @@ const Probe = ({ margin }: { margin?: string }) => {
 
 describe("useNearViewport", () => {
   const originalObserver = global.IntersectionObserver;
-  let callback: IntersectionObserverCallback;
-  let options: IntersectionObserverInit | undefined;
+  let callback: ConstructorParameters<typeof IntersectionObserver>[0];
+  let options: ConstructorParameters<typeof IntersectionObserver>[1];
   const observe = jest.fn();
   const disconnect = jest.fn();
 
