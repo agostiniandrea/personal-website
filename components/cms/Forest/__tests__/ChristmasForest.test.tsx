@@ -73,6 +73,86 @@ describe("ChristmasForest", () => {
     );
   });
 
+  describe("once the Christmas goal is reached", () => {
+    it("celebrates 350 and names the next stop", () => {
+      renderWithTheme(<ChristmasForest locale="en" treeCount={352} />);
+      const celebration = screen.getByTestId("christmas-forest-celebration");
+      expect(celebration).toHaveTextContent(
+        "350 trees. Christmas goal achieved!",
+      );
+      expect(celebration).toHaveTextContent(
+        "Next stop: 400 – Christmas Dream.",
+      );
+      expect(
+        screen.getByRole("heading", {
+          name: "350 trees. Christmas goal achieved!",
+        }),
+      ).toBeInTheDocument();
+    });
+
+    it("makes the final push from the live count, never a fixed number", () => {
+      const { rerender } = renderWithTheme(
+        <ChristmasForest locale="en" treeCount={351} />,
+      );
+      expect(screen.getByTestId("christmas-forest-push")).toHaveTextContent(
+        "Let’s make those final 49 trees happen!",
+      );
+
+      rerender(<ChristmasForest locale="en" treeCount={399} />);
+      expect(screen.getByTestId("christmas-forest-push")).toHaveTextContent(
+        "Let’s make that final tree happen!",
+      );
+    });
+
+    it("replaces the explanation of the goals and the body that points at 350", () => {
+      renderWithTheme(<ChristmasForest locale="en" treeCount={352} />);
+      expect(
+        screen.queryByTestId("christmas-forest-goals"),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.getByText(/carried the forest past the Christmas goal/),
+      ).toBeInTheDocument();
+    });
+
+    it("does not celebrate before 350, nor after the Dream Goal", () => {
+      const { rerender } = renderWithTheme(
+        <ChristmasForest locale="en" treeCount={349} />,
+      );
+      expect(
+        screen.queryByTestId("christmas-forest-celebration"),
+      ).not.toBeInTheDocument();
+
+      rerender(<ChristmasForest locale="en" treeCount={400} />);
+      expect(
+        screen.queryByTestId("christmas-forest-celebration"),
+      ).not.toBeInTheDocument();
+    });
+
+    it("keeps the progress bar's reading as it was", () => {
+      renderWithTheme(<ChristmasForest locale="en" treeCount={352} />);
+      const bar = screen.getByRole("progressbar");
+      expect(bar).toHaveAttribute("aria-valuenow", "352");
+      expect(bar).toHaveAttribute(
+        "aria-valuetext",
+        "Christmas goal reached · 48 trees to the Dream Goal",
+      );
+    });
+
+    it("celebrates in Italian", () => {
+      renderWithTheme(<ChristmasForest locale="it" treeCount={352} />);
+      const celebration = screen.getByTestId("christmas-forest-celebration");
+      expect(celebration).toHaveTextContent(
+        "350 alberi. Obiettivo di Natale raggiunto!",
+      );
+      expect(celebration).toHaveTextContent(
+        "Prossima tappa: 400 – Sogno di Natale.",
+      );
+      expect(screen.getByTestId("christmas-forest-push")).toHaveTextContent(
+        "Facciamo succedere questi ultimi 48 alberi!",
+      );
+    });
+  });
+
   it("thanks the community once the Dream Goal is reached", () => {
     renderWithTheme(<ChristmasForest locale="en" treeCount={401} />);
     expect(screen.getByTestId("christmas-forest-status")).toHaveTextContent(
