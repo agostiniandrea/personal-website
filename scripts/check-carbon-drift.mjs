@@ -46,6 +46,28 @@ console.log(
     : "Within threshold — stored Website Carbon result is still representative.",
 );
 
+// Breakdown of what makes up the measured weight, so a drift can be traced
+// to specific files (images, scripts, fonts) rather than just a total.
+const kib = (bytes) => `${(bytes / 1024).toFixed(0)} KiB`;
+const byType = lhr.audits["resource-summary"]?.details?.items ?? [];
+if (byType.length > 0) {
+  console.log("\nTransfer size by resource type:");
+  for (const item of byType) {
+    console.log(
+      `  ${item.label.padEnd(12)} ${String(item.requestCount).padStart(3)} requests  ${kib(item.transferSize)}`,
+    );
+  }
+}
+const heaviest = [...(lhr.audits["total-byte-weight"].details?.items ?? [])]
+  .sort((a, b) => b.totalBytes - a.totalBytes)
+  .slice(0, 10);
+if (heaviest.length > 0) {
+  console.log("\nHeaviest requests:");
+  for (const item of heaviest) {
+    console.log(`  ${kib(item.totalBytes).padStart(9)}  ${item.url}`);
+  }
+}
+
 if (process.env.GITHUB_OUTPUT) {
   appendFileSync(
     process.env.GITHUB_OUTPUT,
