@@ -4,7 +4,7 @@ Personal portfolio and sustainability initiative built with Next.js and Contentf
 
 Live at **[agostiniandrea.dev](https://agostiniandrea.dev)**
 
-**Verified quality** — Lighthouse 100 in all four categories, desktop and mobile, EN and IT · [Website Carbon](https://www.websitecarbon.com/website/agostiniandrea-dev/) rating **D**, 0.26 g CO₂/view, dirtier than 58% of pages tested (17 December 2026) · full details in [Quality Standards](#quality-standards).
+**Verified quality** — Lighthouse 100 in all four categories, desktop and mobile, EN and IT · [Website Carbon](https://www.websitecarbon.com/website/agostiniandrea-dev-it/) rating **A+**, 0.04 g CO₂/view, cleaner than 92% of pages tested (17 December 2026, Italian homepage) · full details in [Quality Standards](#quality-standards).
 
 ## Tech Stack
 
@@ -241,7 +241,7 @@ Latest audit — **12 July 2026**, production ([agostiniandrea.dev](https://agos
 
 Lighthouse thresholds are enforced in CI on every PR (`.lighthouserc.json` + mobile config), alongside 48 Jest suites and 78 E2E tests.
 
-**Carbon** — official [Website Carbon result](https://www.websitecarbon.com/website/agostiniandrea-dev/): **0.26 g CO₂ per page view, rating D**, dirtier than 58% of pages tested (17 December 2026; the previous test, on 12 July 2026, gave 0.05 g and rating A). Treated as an estimate, not an exact emissions measurement; re-tested after substantial design, asset, hosting or performance changes. The `CarbonBadge` component can render this stored value statically (no third-party script per visit), but it is not shown on the site at the moment; the monthly Carbon Drift Check keeps the baseline current.
+**Carbon** — official [Website Carbon result](https://www.websitecarbon.com/website/agostiniandrea-dev-it/) for the Italian homepage (same assets as the English one): **0.04 g CO₂ per page view, rating A+**, cleaner than 92% of pages tested (17 December 2026; a test earlier the same day, before the image and teaser optimisations, gave 0.26 g and rating D, and the one on 12 July 2026 gave 0.05 g and rating A). Treated as an estimate, not an exact emissions measurement; re-tested after substantial design, asset, hosting or performance changes. The `CarbonBadge` component can render this stored value statically (no third-party script per visit), but it is not shown on the site at the moment; the monthly Carbon Drift Check keeps the baseline current.
 
 **Hosting** — verified as green hosting by [The Green Web Foundation](https://www.thegreenwebfoundation.org/green-web-check/?url=agostiniandrea.dev) (live check). The footer shows their official badge, saved as a static image in `public/assets/` so no third-party request is made on page view; re-save it if the hosting provider ever changes.
 

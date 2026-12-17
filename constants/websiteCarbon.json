@@ -1,10 +1,10 @@
 {
-  "emissions": 0.26,
+  "emissions": 0.04,
   "unit": "g of CO₂/view",
-  "rating": "D",
-  "cleanerThan": 42,
+  "rating": "A+",
+  "cleanerThan": 92,
   "testedAt": "2026-12-17",
   "source": "Website Carbon",
-  "resultUrl": "https://www.websitecarbon.com/website/agostiniandrea-dev/",
-  "pageWeightKb": 3079
+  "resultUrl": "https://www.websitecarbon.com/website/agostiniandrea-dev-it/",
+  "pageWeightKb": 492
 }
