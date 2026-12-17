@@ -58,12 +58,12 @@ jobs:
           probe "Chrome user agent" \
             -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
 
+      # Uses its own config on purpose: the default .lighthouserc.json points
+      # at http://localhost:3000/ (the CI preview server) and its URL won out
+      # over --url, so Chrome was sent to a port with nothing listening.
       - name: Measure production homepage with Lighthouse
         run: |
-          yarn lhci collect \
-            --url=https://agostiniandrea.dev \
-            --numberOfRuns=1 \
-            --settings.chromeFlags="--no-sandbox --disable-dev-shm-usage"
+          yarn lhci collect --config=.lighthouserc.carbon.json
 
       - name: Compare against stored baseline
         id: drift
