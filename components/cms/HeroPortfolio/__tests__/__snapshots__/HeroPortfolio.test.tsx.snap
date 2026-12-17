@@ -510,8 +510,9 @@ exports[`HeroPortfolio renders correctly with all props 1`] = `
                 alt="Andrea Agostini"
                 fetchpriority="high"
                 height="800"
+                loading="eager"
                 sizes="(max-width: 767px) 56vw, (max-width: 1199px) 148px, 380px"
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=800&fit=crop&f=face"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=800&fit=crop&f=face&fm=webp&q=75"
                 style="max-width: 100%; height: auto; display: block; object-fit: cover;"
                 width="800"
               />
@@ -1085,8 +1086,9 @@ exports[`HeroPortfolio renders correctly without secondary CTA 1`] = `
                 alt="Andrea Agostini"
                 fetchpriority="high"
                 height="800"
+                loading="eager"
                 sizes="(max-width: 767px) 56vw, (max-width: 1199px) 148px, 380px"
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=800&fit=crop&f=face"
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=800&fit=crop&f=face&fm=webp&q=75"
                 style="max-width: 100%; height: auto; display: block; object-fit: cover;"
                 width="800"
               />
