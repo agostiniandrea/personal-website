@@ -174,3 +174,189 @@ jobs:
               echo "Base branch $BASE_REF has no deploy."
               ;;
           esac
+
+  dependabot-test-and-lint:
+    name: Tests & Lint (Dependabot)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+      actions: write
+    # Dependabot PRs are opened from a branch in this same repo, but GitHub
+    # still forces a read-only GITHUB_TOKEN for a plain `pull_request` run
+    # whenever the actor is dependabot[bot], regardless of the workflow-level
+    # `permissions:` above. Declaring permissions again at the job level is
+    # GitHub's documented way to raise it back to write for this one job.
+    # `pull_request_target` is deliberately not used instead: it would run the
+    # workflow file from the base branch rather than the PR's, adding a
+    # base/head mismatch to reason about for no benefit here, since these
+    # branches already live in this repo and not in a fork.
+    if: ${{ startsWith(github.actor, 'dependabot') }}
+
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "yarn"
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install
+
+      - name: Type-check TypeScript
+        run: yarn build:config
+
+      - name: Run tests
+        run: yarn test
+
+      - name: Run lint
+        run: yarn lint
+
+      - name: Build for Lighthouse
+        run: yarn build:compile
+        env:
+          NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN: ${{ secrets.CONTENTFUL_ACCESS_TOKEN }}
+          NEXT_PUBLIC_CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
+
+      - name: Run Lighthouse CI (desktop)
+        run: |
+          yarn start &
+          npx wait-on http://localhost:3000 --timeout 30000
+          yarn lhci
+
+      - name: Run Lighthouse CI (mobile)
+        run: npx lhci autorun --config=.lighthouserc.mobile.json
+
+  dependabot-e2e:
+    name: E2E (Dependabot)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+      actions: write
+    if: ${{ startsWith(github.actor, 'dependabot') }}
+    container: mcr.microsoft.com/playwright:v1.66.0-noble
+
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "yarn"
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install
+
+      - name: Build
+        run: yarn build:compile
+        env:
+          NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN: ${{ secrets.CONTENTFUL_ACCESS_TOKEN }}
+          NEXT_PUBLIC_CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
+
+      - name: Run E2E tests
+        run: |
+          yarn start &
+          npx wait-on http://localhost:3000 --timeout 60000
+          yarn e2e
+        env:
+          CI: true
+
+  dependabot-auto-merge:
+    name: Auto-merge (Dependabot)
+    runs-on: ubuntu-latest
+    needs: [dependabot-test-and-lint, dependabot-e2e]
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+      actions: write
+    if: ${{ startsWith(github.actor, 'dependabot') }}
+
+    steps:
+      - name: Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: "${{ secrets.GITHUB_TOKEN }}"
+
+      # Only patch/minor bumps auto-merge. Majors always wait for a human
+      # look (see the comment step below).
+      - name: Auto-merge PR (patch/minor only)
+        if: ${{ success() && (steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REF" = "dev" ]; then
+            gh pr merge --squash --auto "$PR_NUMBER" --repo "$REPO"
+          else
+            gh pr merge --squash --delete-branch --auto "$PR_NUMBER" --repo "$REPO"
+          fi
+
+      - name: Flag major bump for manual review
+        if: ${{ success() && steps.metadata.outputs.update-type == 'version-update:semver-major' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" \
+            --body "Tutti i test sono passati, ma questo è un aggiornamento **major** (${{ steps.metadata.outputs.update-type }}): non viene auto-mergiato, serve revisione manuale."
+
+      # A merge made with GITHUB_TOKEN does not fire `push` workflows (GitHub
+      # blocks it to avoid loops), so the deploy that normally follows a merge
+      # into `dev` or `main` would never start. `workflow_dispatch` is the one
+      # event GITHUB_TOKEN is allowed to trigger, so start the deploy here.
+      - name: Deploy after the merge
+        if: ${{ success() && (steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          REPO: ${{ github.repository }}
+        run: |
+          state=""
+          for _ in $(seq 1 36); do
+            state=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json state --jq .state)
+            [ "$state" = "MERGED" ] && break
+            sleep 10
+          done
+
+          if [ "$state" != "MERGED" ]; then
+            echo "PR #$PR_NUMBER is not merged yet: no deploy started. Run it by hand if needed."
+            exit 0
+          fi
+
+          case "$BASE_REF" in
+            dev)
+              gh workflow run cloudflare-staging-deploy.yml --ref dev --repo "$REPO"
+              ;;
+            main)
+              gh workflow run cloudflare-deploy.yml --ref main --repo "$REPO"
+              ;;
+            *)
+              echo "Base branch $BASE_REF has no deploy."
+              ;;
+          esac
