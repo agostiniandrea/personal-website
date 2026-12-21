@@ -3,6 +3,14 @@
 # (Dependabot reads this file from the default branch, so it takes effect once
 # it has been released to `main`. Security updates always target the default
 # branch, whatever `target-branch` says; `dev` is realigned after those.)
+#
+# Every ecosystem below also ignores major-version updates: a major bump (e.g.
+# next-seo 6.x -> 7.x in #705) is far more likely to break the build than a
+# minor/patch one, and the auto-merge CI job already only auto-merges
+# minor/patch anyway, so a major-version PR just sits open, often red, until
+# someone looks at it by hand. Better not to open it at all; a dependency that
+# genuinely needs a major bump should be upgraded deliberately, not via
+# Dependabot.
 version: 2
 
 updates:
@@ -16,14 +24,15 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
     groups:
       dev-and-tooling:
         dependency-type: development
       production:
         dependency-type: production
-        update-types:
-          - minor
-          - patch
 
   - package-ecosystem: github-actions
     directory: /
@@ -32,6 +41,10 @@ updates:
       interval: weekly
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
     groups:
       github-actions:
         patterns:
