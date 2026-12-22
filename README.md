@@ -4,7 +4,7 @@ Personal portfolio and sustainability initiative built with Next.js and Contentf
 
 Live at **[agostiniandrea.dev](https://agostiniandrea.dev)**
 
-**Verified quality** — Lighthouse 100 in all four categories, desktop and mobile, EN and IT · [Website Carbon](https://www.websitecarbon.com/website/agostiniandrea-dev-it/) rating **A+**, 0.04 g CO₂/view, cleaner than 92% of pages tested (17 December 2026, Italian homepage) · full details in [Quality Standards](#quality-standards).
+**Verified quality** — Lighthouse 98–100 in all four categories (Performance 98–99, the other three 100), desktop and mobile, EN and IT · [Website Carbon](https://www.websitecarbon.com/website/agostiniandrea-dev-it/) rating **A+**, 0.04 g CO₂/view, cleaner than 92% of pages tested (17 December 2026, Italian homepage) · full details in [Quality Standards](#quality-standards).
 
 ## Tech Stack
 
@@ -230,11 +230,11 @@ A `Carbon Drift Check` workflow runs on the 1st of every month and opens a remin
 
 Every production release is verified against a fixed quality bar: Lighthouse (performance, accessibility, best practices, SEO), responsive behaviour, production build, linting, type checking and a website carbon estimate.
 
-Latest audit — **12 July 2026**, production ([agostiniandrea.dev](https://agostiniandrea.dev), v1.11.0), EN and IT locales:
+Latest audit — **17 December 2026**, production ([agostiniandrea.dev](https://agostiniandrea.dev), v1.37.2), run on PageSpeed Insights, EN and IT locales (Performance is 98 on EN and 99 on IT, for both desktop and mobile):
 
 | Lighthouse     | Desktop | Mobile |
 | -------------- | ------- | ------ |
-| Performance    | 100     | 100    |
+| Performance    | 98–99   | 98–99  |
 | Accessibility  | 100     | 100    |
 | Best Practices | 100     | 100    |
 | SEO            | 100     | 100    |
