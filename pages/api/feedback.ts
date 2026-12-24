@@ -11,6 +11,11 @@ import {
   FEEDBACK_URL_MAX_LENGTH,
 } from "@constants";
 import { sanitizeAttribution } from "@lib/utils/attribution";
+import {
+  classifyEnvironment,
+  ClientEnvironment,
+  sanitizeClientEnvironment,
+} from "@lib/utils/clientEnvironment";
 import { moderateFeedback } from "@lib/utils/feedbackModeration";
 import { isValidProlificId, ProlificSession } from "@lib/utils/prolific";
 
@@ -76,6 +81,39 @@ function readProlificSession(body: unknown): ProlificSession | null {
     prolificPid: raw.prolificPid,
     ...(isValidProlificId(raw.studyId) && { studyId: raw.studyId }),
     ...(isValidProlificId(raw.sessionId) && { sessionId: raw.sessionId }),
+  };
+}
+
+/* Device type, browser and operating system, as three coarse labels. The
+   browser classifies itself at submission (it can tell an iPad from a Mac,
+   which the request headers cannot) and each label it sends is kept only if it
+   is on the allowlist. Whatever is missing or invalid is read from the request
+   headers instead, with the same classifier, and stays null if even that has
+   nothing to go on. The raw user agent is never stored. */
+function readEnvironment(
+  req: NextApiRequest,
+  body: unknown,
+): ClientEnvironment {
+  const sent = sanitizeClientEnvironment(
+    (body as { environment?: unknown } | null)?.environment,
+  );
+  if (sent.deviceType && sent.browser && sent.os) return sent;
+
+  const header = (name: string): string | null => {
+    const value = req.headers[name];
+    return typeof value === "string" ? value : null;
+  };
+  const mobileHint = header("sec-ch-ua-mobile");
+  const fromHeaders = classifyEnvironment({
+    userAgent: header("user-agent"),
+    uaMobile: mobileHint === "?1" ? true : mobileHint === "?0" ? false : null,
+    uaPlatform: header("sec-ch-ua-platform"),
+  });
+
+  return {
+    deviceType: sent.deviceType ?? fromHeaders?.deviceType ?? null,
+    browser: sent.browser ?? fromHeaders?.browser ?? null,
+    os: sent.os ?? fromHeaders?.os ?? null,
   };
 }
 
@@ -206,6 +244,7 @@ export default async function handler(
   const supabase = createClient(supabaseUrl, supabaseKey);
   const ip = getIp(req);
   const prolific = readProlificSession(req.body);
+  const environment = readEnvironment(req, req.body);
   /* Campaign metadata, nothing more: it is re-validated here because the body
      is public input, it never feeds `source` or any counter, and a study
      participant never carries one — a paid, recruited submission must not
@@ -297,6 +336,11 @@ export default async function handler(
     attribution_campaign: attribution?.campaign ?? null,
     attribution_content: attribution?.content ?? null,
     attribution_term: attribution?.term ?? null,
+    /* Metadata for reading the feedback, for every submission including a
+       study participant's: it never decides `source` or any counter. */
+    device_type: environment.deviceType,
+    browser: environment.browser,
+    os: environment.os,
     ip,
   });
 

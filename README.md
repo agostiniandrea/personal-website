@@ -4,7 +4,7 @@ Personal portfolio and sustainability initiative built with Next.js and Contentf
 
 Live at **[agostiniandrea.dev](https://agostiniandrea.dev)**
 
-**Verified quality** — Lighthouse 100 in all four categories, desktop and mobile, EN and IT · [Website Carbon](https://www.websitecarbon.com/website/agostiniandrea-dev-it/) rating **A+**, 0.04 g CO₂/view, cleaner than 92% of pages tested (17 December 2026, Italian homepage) · full details in [Quality Standards](#quality-standards).
+**Verified quality** — Lighthouse 98–100 in all four categories (Performance 98–99, the other three 100), desktop and mobile, EN and IT · [Website Carbon](https://www.websitecarbon.com/website/agostiniandrea-dev-it/) rating **A+**, 0.04 g CO₂/view, cleaner than 92% of pages tested (17 December 2026, Italian homepage) · full details in [Quality Standards](#quality-standards).
 
 ## Tech Stack
 
@@ -112,6 +112,7 @@ lib/
   utils/feedbackModeration.ts  # Content rules for the feedback form (EN + IT), see "Content moderation"
   utils/prolific.ts            # Study parameters + completion link for Prolific participants
   utils/attribution.ts         # First-touch campaign attribution, re-validated on the server
+  utils/clientEnvironment.ts   # Device type, browser and OS as three coarse labels (browser + server fallback)
   utils/treeNation.ts          # Tree-Nation forest counters
 pages/
   api/
@@ -178,7 +179,13 @@ Accepts Forest modal submissions. Pipeline:
 4. Optional field validation — name length, email format, LinkedIn/GitHub URL prefix, website URL protocol
 5. Content moderation (see below) — a refused message gets a generic `400` with code `content_rejected`; nothing is stored, no cooldown is spent and no page is revalidated
 6. IP-based cooldown — one submission per IP per 24 hours (`429`, checked via Supabase). Study participants carrying valid Prolific ids are de-duplicated by their Prolific submission instead, with a ceiling of 10 per IP
-7. Insert to `public.feedback` (community submissions also carry sanitised campaign attribution), then on-demand revalidation of both homepage locales — not done for study participants
+7. Insert to `public.feedback` (community submissions also carry sanitised campaign attribution; every submission carries `device_type`, `browser` and `os`, see below), then on-demand revalidation of both homepage locales — not done for study participants
+
+#### Device, browser and OS
+
+Each feedback row records three coarse labels so a comment can be read against what the visitor was using: `device_type` (`desktop`, `mobile`, `tablet`), `browser` (`Chrome`, `Safari`, `Firefox`, `Edge`, `other`) and `os` (`macOS`, `Windows`, `iOS`, `Android`, `Linux`, `other`). All three are nullable: older rows, and visitors nothing could be read from, stay empty.
+
+They are detected by one pure function, `classifyEnvironment` in `lib/utils/clientEnvironment.ts`. The browser runs it when the form is sent (it can tell an iPad in desktop mode from a Mac through `maxTouchPoints`, which headers cannot) and sends the three labels. The server keeps each label only if it is on the allowlist, and fills any missing or invalid one by running the same function over the request headers (`User-Agent`, `Sec-CH-UA-Mobile`, `Sec-CH-UA-Platform`). The raw user agent and the screen size are never stored. The admin feedback page shows them on each card, filters by device, and summarises the split. The privacy policy lists them under "Device details with feedback".
 
 #### Content moderation
 
@@ -230,11 +237,11 @@ A `Carbon Drift Check` workflow runs on the 1st of every month and opens a remin
 
 Every production release is verified against a fixed quality bar: Lighthouse (performance, accessibility, best practices, SEO), responsive behaviour, production build, linting, type checking and a website carbon estimate.
 
-Latest audit — **12 July 2026**, production ([agostiniandrea.dev](https://agostiniandrea.dev), v1.11.0), EN and IT locales:
+Latest audit — **17 December 2026**, production ([agostiniandrea.dev](https://agostiniandrea.dev), v1.37.2), run on PageSpeed Insights, EN and IT locales (Performance is 98 on EN and 99 on IT, for both desktop and mobile):
 
 | Lighthouse     | Desktop | Mobile |
 | -------------- | ------- | ------ |
-| Performance    | 100     | 100    |
+| Performance    | 98–99   | 98–99  |
 | Accessibility  | 100     | 100    |
 | Best Practices | 100     | 100    |
 | SEO            | 100     | 100    |

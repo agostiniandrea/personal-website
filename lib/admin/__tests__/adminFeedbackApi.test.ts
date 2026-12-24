@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 
 import handler from "../../../pages/api/admin/feedback";
+import { ADMIN_FEEDBACK_COLUMNS } from "../feedbackAdmin";
 
 /* The handler runs against a fake Supabase client and a mocked admin check:
    what matters here is who gets in, what is written and which columns can be
@@ -194,7 +195,24 @@ describe("admin feedback API", () => {
       total: 1,
       page: 1,
       counts: { pending: 3, accepted: 3, rejected: 3, implemented: 3 },
+      devices: { desktop: 3, mobile: 3, tablet: 3 },
     });
+  });
+
+  it("filters by device type, and only by a valid one", async () => {
+    await call({ query: { device: "mobile" } });
+    expect(
+      listCalls.filter((c) => c.method === "eq").map((c) => c.args),
+    ).toEqual([["device_type", "mobile"]]);
+
+    listCalls.length = 0;
+    await call({ query: { device: "'; drop" } });
+    expect(listCalls.filter((c) => c.method === "eq")).toEqual([]);
+  });
+
+  it("includes the device, browser and OS among the columns it reads, and still no IP", () => {
+    expect(ADMIN_FEEDBACK_COLUMNS).toContain("device_type,browser,os");
+    expect(ADMIN_FEEDBACK_COLUMNS).not.toMatch(/\bip\b|prolific/);
   });
 
   it("applies only filters that are valid values", async () => {

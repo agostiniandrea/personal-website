@@ -49,7 +49,7 @@ const COPY: Record<PolicyLocale, PrivacyPolicyCopy> = {
       "What personal data this website collects, why, who handles it and what rights you have.",
     title: "Privacy policy",
     updatedLabel: "Last updated",
-    updated: "13 November 2026",
+    updated: "24 December 2026",
     intro:
       "This page explains what personal data this website collects, why, who handles it and what rights you have. I have tried to keep it short and plain. If something is unclear, write to me.",
     sections: [
@@ -81,6 +81,10 @@ const COPY: Record<PolicyLocale, PrivacyPolicyCopy> = {
           {
             label: "Campaign links.",
             text: "If you arrive through a link with campaign tags (UTM source, medium, campaign), they are kept in your browser for the visit and, if you send feedback, saved with it, so I can see which campaigns bring useful feedback. Basis: my legitimate interest.",
+          },
+          {
+            label: "Device details with feedback.",
+            text: "If you send feedback, I also save three general labels about what you were using: the type of device (desktop, mobile or tablet), the browser (for example Chrome or Safari) and the operating system (for example iOS or Windows). They are read from your browser at the moment you send, so I can tell whether a comment is about the phone or the computer version of the site. I do not store your full browser details or your screen size. Basis: my legitimate interest in understanding and improving the site.",
           },
           {
             label: "Usability studies.",
@@ -192,7 +196,7 @@ const COPY: Record<PolicyLocale, PrivacyPolicyCopy> = {
       "Quali dati personali raccoglie questo sito, perché, chi li tratta e quali diritti hai.",
     title: "Informativa sulla privacy",
     updatedLabel: "Ultimo aggiornamento",
-    updated: "13 novembre 2026",
+    updated: "24 dicembre 2026",
     intro:
       "Questa pagina spiega quali dati personali raccoglie questo sito, perché, chi li tratta e quali diritti hai. Ho cercato di scriverla breve e chiara. Se qualcosa non ti è chiaro, scrivimi.",
     sections: [
@@ -224,6 +228,10 @@ const COPY: Record<PolicyLocale, PrivacyPolicyCopy> = {
           {
             label: "Link di campagna.",
             text: "Se arrivi da un link con tag di campagna (UTM: fonte, mezzo, campagna), restano nel tuo browser per la visita e, se invii un feedback, vengono salvati insieme, così vedo quali campagne portano feedback utili. Base giuridica: il mio legittimo interesse.",
+          },
+          {
+            label: "Dettagli del dispositivo nel feedback.",
+            text: "Se invii un feedback, salvo anche tre etichette generiche su ciò che stavi usando: il tipo di dispositivo (computer, telefono o tablet), il browser (ad esempio Chrome o Safari) e il sistema operativo (ad esempio iOS o Windows). Vengono lette dal tuo browser nel momento dell'invio, così posso capire se un commento riguarda la versione del sito per telefono o per computer. Non salvo i dettagli completi del tuo browser né la dimensione del tuo schermo. Base giuridica: il mio legittimo interesse a capire e migliorare il sito.",
           },
           {
             label: "Studi di usabilità.",

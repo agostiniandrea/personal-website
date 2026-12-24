@@ -18,6 +18,7 @@ import {
 } from "@constants";
 import { trackEvent } from "@lib/utils/analytics";
 import { getAttribution } from "@lib/utils/attribution";
+import { detectClientEnvironment } from "@lib/utils/clientEnvironment";
 import {
   getProlificCompletionUrl,
   getProlificSession,
@@ -762,16 +763,18 @@ export const ForestModal: React.FC<ForestModalProps> = ({
          participant: those submissions stay out of any campaign report, and
          the server drops it for them as well. */
       const attribution = prolific ? null : getAttribution();
+      /* Device type, browser and operating system, as three coarse labels read
+         from the visitor's own browser at the moment of sending. Never stored
+         in the browser; the server only accepts known labels. */
+      const environment = detectClientEnvironment();
       const res = await fetch("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(
-          prolific
-            ? { ...data, prolific }
-            : attribution
-              ? { ...data, attribution }
-              : data,
-        ),
+        body: JSON.stringify({
+          ...data,
+          ...(environment && { environment }),
+          ...(prolific ? { prolific } : attribution ? { attribution } : {}),
+        }),
       });
       if (!res.ok) {
         setError(await classifyFailure(res));

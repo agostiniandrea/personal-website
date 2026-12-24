@@ -34,11 +34,21 @@ create table if not exists public.feedback (
   attribution_campaign text,
   attribution_content  text,
   attribution_term     text,
+  -- What the visitor was using, as three coarse labels (never the raw user
+  -- agent). Null for older rows and when nothing could be classified.
+  device_type          text,
+  browser              text,
+  os                   text,
   ip                   text,
   created_at           timestamptz not null default now(),
 
   constraint feedback_category_check check (
     category in ('UX', 'Accessibility', 'Performance', 'Design', 'Content', 'Bug', 'General thoughts')
+  ),
+  constraint feedback_client_environment_check check (
+    device_type in ('desktop', 'mobile', 'tablet') and
+    browser     in ('Chrome', 'Safari', 'Firefox', 'Edge', 'other') and
+    os          in ('macOS', 'Windows', 'iOS', 'Android', 'Linux', 'other')
   ),
   constraint feedback_status_check check (
     status in ('pending', 'accepted', 'rejected', 'implemented')
