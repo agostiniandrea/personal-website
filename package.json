@@ -58,7 +58,7 @@
     "@jest/types": "^30.5.1",
     "@lhci/cli": "^0.18.0",
     "@next/eslint-plugin-next": "16.5.3",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@storybook/addon-docs": "11.0.7",
     "@storybook/addon-links": "11.0.7",
     "@storybook/addon-onboarding": "11.0.7",
