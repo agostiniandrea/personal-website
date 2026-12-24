@@ -20,6 +20,9 @@ const ROW = {
   trees_planted: 0,
   attribution_source: "reddit",
   attribution_campaign: "forest200",
+  device_type: "mobile",
+  browser: "Safari",
+  os: "iOS",
   created_at: "2026-10-01T09:00:00.000Z",
 };
 
@@ -29,6 +32,7 @@ const LIST = {
   page: 1,
   pageSize: 20,
   counts: { pending: 4, accepted: 2, rejected: 1, implemented: 3 },
+  devices: { desktop: 5, mobile: 3, tablet: 1 },
 };
 
 const mockFetch = jest.fn();
@@ -70,6 +74,68 @@ describe("AdminFeedbackBoard", () => {
     expect(screen.getByRole("button", { name: "Pending (4)" })).toBeVisible();
     expect(screen.getByRole("button", { name: "All (10)" })).toBeVisible();
     expect(screen.getByText(/via reddit \/ forest200/)).toBeVisible();
+  });
+
+  it("shows what each visitor was using, and nothing for older feedback", async () => {
+    mockFetch.mockImplementation(() =>
+      respond(200, {
+        ...LIST,
+        items: [
+          ROW,
+          {
+            ...ROW,
+            id: "6a3b2c1d-5e4f-4a2b-9c0d-9e8f71e6a9b3",
+            message: "Sent before devices were recorded.",
+            device_type: null,
+            browser: null,
+            os: null,
+          },
+        ],
+      }),
+    );
+    renderWithTheme(<AdminFeedbackBoard />);
+    await screen.findByText("Sent before devices were recorded.");
+
+    const lines = screen.getAllByTestId("feedback-environment");
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toHaveTextContent("Mobile · Safari · iOS");
+  });
+
+  it("summarises the feedback per device, counting the rest as not recorded", async () => {
+    renderWithTheme(<AdminFeedbackBoard />);
+    const split = await screen.findByTestId("feedback-device-split");
+
+    expect(split).toHaveTextContent("Desktop 5");
+    expect(split).toHaveTextContent("Mobile 3");
+    expect(split).toHaveTextContent("Tablet 1");
+    /* 10 in total, 9 with a device. */
+    expect(split).toHaveTextContent("Not recorded 1");
+  });
+
+  it("does not break against an answer without device totals", async () => {
+    const { devices: _devices, ...withoutDevices } = LIST;
+    mockFetch.mockImplementation(() => respond(200, withoutDevices));
+    renderWithTheme(<AdminFeedbackBoard />);
+
+    await screen.findByText("The Forest counter is easy to find.");
+    expect(screen.queryByTestId("feedback-device-split")).toBeNull();
+  });
+
+  it("loads only one kind of device when the device filter is used", async () => {
+    const user = userEvent.setup();
+    renderWithTheme(<AdminFeedbackBoard />);
+    await screen.findByText("The Forest counter is easy to find.");
+
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Filter by device" }),
+      "tablet",
+    );
+
+    await waitFor(() =>
+      expect(urls().some((url) => url.includes("device=tablet"))).toBe(true),
+    );
+    await screen.findByText("The Forest counter is easy to find.");
+    await settle();
   });
 
   it("shows the trees a feedback earned, and nothing for one that earned none", async () => {

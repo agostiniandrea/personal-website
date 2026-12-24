@@ -9,8 +9,11 @@ import {
   AdminFeedbackList,
   AdminFeedbackRow,
   canEarnTrees,
+  DEVICE_TYPES,
+  DeviceType,
   FEEDBACK_STATUSES,
   FeedbackStatus,
+  isDeviceType,
   isFeedbackCategory,
   isFeedbackSource,
   isFeedbackStatus,
@@ -51,6 +54,7 @@ async function listFeedback(
   const status = first(req.query.status);
   const source = first(req.query.source);
   const category = first(req.query.category);
+  const device = first(req.query.device);
   const page = Math.max(
     1,
     Number.parseInt(first(req.query.page) ?? "1", 10) || 1,
@@ -65,8 +69,9 @@ async function listFeedback(
   if (isFeedbackStatus(status)) query = query.eq("status", status);
   if (isFeedbackSource(source)) query = query.eq("source", source);
   if (isFeedbackCategory(category)) query = query.eq("category", category);
+  if (isDeviceType(device)) query = query.eq("device_type", device);
 
-  const [listResult, ...countResults] = await Promise.all([
+  const [listResult, ...allCounts] = await Promise.all([
     query,
     ...FEEDBACK_STATUSES.map((value) =>
       supabase
@@ -74,9 +79,17 @@ async function listFeedback(
         .select("id", { count: "exact", head: true })
         .eq("status", value),
     ),
+    ...DEVICE_TYPES.map((value) =>
+      supabase
+        .from("feedback")
+        .select("id", { count: "exact", head: true })
+        .eq("device_type", value),
+    ),
   ]);
+  const countResults = allCounts.slice(0, FEEDBACK_STATUSES.length);
+  const deviceResults = allCounts.slice(FEEDBACK_STATUSES.length);
 
-  const failure = [listResult, ...countResults].find((result) => result.error);
+  const failure = [listResult, ...allCounts].find((result) => result.error);
   if (failure?.error) throw new Error(failure.error.message);
 
   const counts = Object.fromEntries(
@@ -85,6 +98,12 @@ async function listFeedback(
       countResults[index].count ?? 0,
     ]),
   ) as Record<FeedbackStatus, number>;
+  const devices = Object.fromEntries(
+    DEVICE_TYPES.map((value, index) => [
+      value,
+      deviceResults[index].count ?? 0,
+    ]),
+  ) as Record<DeviceType, number>;
 
   return {
     items: (listResult.data ?? []) as unknown as AdminFeedbackRow[],
@@ -92,6 +111,7 @@ async function listFeedback(
     page,
     pageSize: ADMIN_PAGE_SIZE,
     counts,
+    devices,
   };
 }
 

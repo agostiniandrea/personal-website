@@ -270,6 +270,164 @@ describe("/api/feedback — Prolific", () => {
   });
 });
 
+const IPHONE_UA =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
+const WINDOWS_FIREFOX_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:127.0) Gecko/20100101 Firefox/127.0";
+
+describe("/api/feedback — device, browser and OS", () => {
+  const environment = { deviceType: "tablet", browser: "Safari", os: "iOS" };
+
+  it("stores the three labels the browser sent", async () => {
+    await post({ environment });
+
+    expect(lastRow()).toMatchObject({
+      device_type: "tablet",
+      browser: "Safari",
+      os: "iOS",
+    });
+  });
+
+  it("prefers what the browser sent to what the headers say", async () => {
+    await post(
+      { environment },
+      {
+        headers: {
+          "x-forwarded-for": "203.0.113.7",
+          "user-agent": WINDOWS_FIREFOX_UA,
+        },
+      },
+    );
+
+    expect(lastRow()).toMatchObject({
+      device_type: "tablet",
+      browser: "Safari",
+      os: "iOS",
+    });
+  });
+
+  it("falls back to the request headers when the browser sent nothing", async () => {
+    await post(
+      {},
+      {
+        headers: {
+          "x-forwarded-for": "203.0.113.7",
+          "user-agent": IPHONE_UA,
+        },
+      },
+    );
+
+    expect(lastRow()).toMatchObject({
+      device_type: "mobile",
+      browser: "Safari",
+      os: "iOS",
+    });
+  });
+
+  it("uses the client hint headers when they are present", async () => {
+    await post(
+      {},
+      {
+        headers: {
+          "x-forwarded-for": "203.0.113.7",
+          "user-agent": WINDOWS_FIREFOX_UA,
+          "sec-ch-ua-mobile": "?1",
+          "sec-ch-ua-platform": '"Android"',
+        },
+      },
+    );
+
+    expect(lastRow()).toMatchObject({
+      device_type: "mobile",
+      os: "Android",
+    });
+  });
+
+  it("replaces only the invalid labels, field by field", async () => {
+    await post(
+      { environment: { deviceType: "fridge", browser: "Edge", os: "<b>" } },
+      {
+        headers: {
+          "x-forwarded-for": "203.0.113.7",
+          "user-agent": IPHONE_UA,
+        },
+      },
+    );
+
+    expect(lastRow()).toMatchObject({
+      device_type: "mobile",
+      browser: "Edge",
+      os: "iOS",
+    });
+  });
+
+  it("stores null, not a guess, when neither the browser nor the headers say anything", async () => {
+    const res = await post({});
+
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(lastRow()).toMatchObject({
+      device_type: null,
+      browser: null,
+      os: null,
+    });
+  });
+
+  it.each([["a string"], [42], [[]], [null]])(
+    "still accepts the feedback when environment is %p",
+    async (bad) => {
+      const res = await post({ environment: bad });
+
+      expect(res.status).toHaveBeenCalledWith(200);
+      expect(lastRow().device_type).toBeNull();
+    },
+  );
+
+  it("never stores the raw user agent anywhere in the row", async () => {
+    await post(
+      { environment: { ...environment, userAgent: IPHONE_UA } },
+      {
+        headers: {
+          "x-forwarded-for": "203.0.113.7",
+          "user-agent": IPHONE_UA,
+        },
+      },
+    );
+
+    expect(JSON.stringify(lastRow())).not.toContain("iPhone");
+    expect(lastRow()).not.toHaveProperty("user_agent");
+  });
+
+  it("is saved for a study participant too, without changing what makes them one", async () => {
+    await post({ prolific: PROLIFIC, environment });
+
+    expect(lastRow()).toMatchObject({
+      source: "usability_study",
+      prolific_pid: PROLIFIC.prolificPid,
+      prolific_study_id: PROLIFIC.studyId,
+      device_type: "tablet",
+      browser: "Safari",
+      os: "iOS",
+    });
+  });
+
+  it("does not disturb the UTM attribution of a community visitor", async () => {
+    await post({ attribution: REDDIT, environment });
+
+    expect(lastRow()).toMatchObject({
+      source: "community",
+      attribution_source: "reddit",
+      attribution_campaign: "forest200",
+      device_type: "tablet",
+    });
+  });
+
+  it("does not revalidate for a study participant, as before", async () => {
+    const res = await post({ prolific: PROLIFIC, environment });
+
+    expect(res.revalidate).not.toHaveBeenCalled();
+  });
+});
+
 describe("/api/feedback — existing behaviour", () => {
   it("rejects anything but POST", async () => {
     const res = {

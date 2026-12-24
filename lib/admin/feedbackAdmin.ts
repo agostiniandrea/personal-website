@@ -1,6 +1,17 @@
+import {
+  Browser,
+  DEVICE_TYPES,
+  DeviceType,
+  isDeviceType,
+  OperatingSystem,
+} from "@lib/utils/clientEnvironment";
+
 /* Shared by the admin feedback API and the admin page: the values the
    database allows, so the two can never disagree about them. They mirror the
    check constraints in supabase/schema.sql. */
+
+export { DEVICE_TYPES, isDeviceType };
+export type { DeviceType };
 
 export const FEEDBACK_STATUSES = [
   "pending",
@@ -48,7 +59,7 @@ export const ADMIN_PAGE_SIZE = 20;
 /* Columns the admin list reads. Deliberately not `*`: the visitor's IP and the
    Prolific identifiers stay in the database and never reach the browser. */
 export const ADMIN_FEEDBACK_COLUMNS =
-  "id,category,message,name,email,linkedin,github,website,public_acknowledgment,status,source,trees_planted,attribution_source,attribution_campaign,created_at";
+  "id,category,message,name,email,linkedin,github,website,public_acknowledgment,status,source,trees_planted,attribution_source,attribution_campaign,device_type,browser,os,created_at";
 
 export interface AdminFeedbackRow {
   id: string;
@@ -65,6 +76,11 @@ export interface AdminFeedbackRow {
   trees_planted: number;
   attribution_source: string | null;
   attribution_campaign: string | null;
+  /* What the visitor was using. Null for feedback sent before these were
+     recorded, and when nothing could be classified. */
+  device_type: DeviceType | null;
+  browser: Browser | null;
+  os: OperatingSystem | null;
   created_at: string;
 }
 
@@ -76,6 +92,9 @@ export interface AdminFeedbackList {
   /* Whole-table totals per status, independent of the active filters, so the
      tabs always show how much is waiting. */
   counts: Record<FeedbackStatus, number>;
+  /* Whole-table totals per device type, independent of the active filters,
+     like `counts`. Feedback with no device recorded is in none of them. */
+  devices: Record<DeviceType, number>;
 }
 
 export const isFeedbackStatus = (value: unknown): value is FeedbackStatus =>

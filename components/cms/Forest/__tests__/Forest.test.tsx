@@ -925,6 +925,97 @@ describe("Forest", () => {
     });
   });
 
+  describe("device, browser and OS", () => {
+    const IPHONE_UA =
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
+    const ATTRIBUTION = { source: "reddit", campaign: "forest200" };
+    const PROLIFIC_SESSION = {
+      prolificPid: "5f2a1b9c4d3e2f1a0b9c8d7e",
+      studyId: "60d5f8a2b1c3d4e5f6a7b8c9",
+      sessionId: "70e6a9b3c2d4e5f6a7b8c9d0",
+    };
+    const originalUserAgent = Object.getOwnPropertyDescriptor(
+      window.navigator,
+      "userAgent",
+    );
+    let fetchMock: jest.Mock;
+
+    const submitFeedback = async () => {
+      const user = userEvent.setup();
+      renderWithTheme(<Forest {...defaultForest} />);
+      await user.click(
+        screen.getByRole("button", { name: defaultForest.ctaButtonLabel }),
+      );
+      await user.click(screen.getByRole("button", { name: /continue/i }));
+      await user.click(screen.getByRole("button", { name: "UX" }));
+      await user.click(screen.getByRole("button", { name: /continue/i }));
+      await user.type(
+        screen.getByLabelText("Your feedback"),
+        "The navigation was clear enough to follow.",
+      );
+      await user.click(screen.getByRole("button", { name: /continue/i }));
+      await user.click(screen.getByRole("button", { name: "Send" }));
+    };
+
+    const submittedBody = () =>
+      JSON.parse(fetchMock.mock.calls[0][1].body as string);
+
+    beforeEach(() => {
+      sessionStorage.clear();
+      localStorage.clear();
+      fetchMock = jest.fn().mockResolvedValue({ ok: true });
+      global.fetch = fetchMock as unknown as typeof fetch;
+      Object.defineProperty(window.navigator, "userAgent", {
+        value: IPHONE_UA,
+        configurable: true,
+      });
+    });
+
+    afterEach(() => {
+      if (originalUserAgent) {
+        Object.defineProperty(window.navigator, "userAgent", originalUserAgent);
+      }
+    });
+
+    it("sends the three labels read from the visitor's browser", async () => {
+      await submitFeedback();
+
+      expect(submittedBody().environment).toEqual({
+        deviceType: "mobile",
+        browser: "Safari",
+        os: "iOS",
+      });
+    });
+
+    it("never sends the raw user agent", async () => {
+      await submitFeedback();
+
+      expect(fetchMock.mock.calls[0][1].body).not.toContain("iPhone");
+    });
+
+    it("sends them alongside the UTM attribution, which is unchanged", async () => {
+      sessionStorage.setItem(
+        "marketing-attribution",
+        JSON.stringify(ATTRIBUTION),
+      );
+      await submitFeedback();
+
+      expect(submittedBody().attribution).toEqual(ATTRIBUTION);
+      expect(submittedBody().environment).toMatchObject({ os: "iOS" });
+    });
+
+    it("sends them alongside the Prolific identifiers, which are unchanged", async () => {
+      sessionStorage.setItem(
+        "prolific-session",
+        JSON.stringify(PROLIFIC_SESSION),
+      );
+      await submitFeedback();
+
+      expect(submittedBody().prolific).toEqual(PROLIFIC_SESSION);
+      expect(submittedBody().environment).toMatchObject({ os: "iOS" });
+    });
+  });
+
   describe("stats section visibility", () => {
     const getStatItems = (container: HTMLElement) =>
       container.querySelectorAll("[data-testid='stat-item']");
