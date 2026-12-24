@@ -7,6 +7,8 @@ import {
   AdminFeedbackList,
   AdminFeedbackRow,
   canEarnTrees,
+  DEVICE_TYPES,
+  DeviceType,
   FEEDBACK_CATEGORIES,
   FEEDBACK_SOURCES,
   FEEDBACK_STATUSES,
@@ -28,6 +30,19 @@ const STATUS_LABEL: Record<FeedbackStatus, string> = {
   rejected: "Rejected",
   implemented: "Implemented",
 };
+
+const DEVICE_LABEL: Record<DeviceType, string> = {
+  desktop: "Desktop",
+  mobile: "Mobile",
+  tablet: "Tablet",
+};
+
+/* "Mobile · Safari · iOS": what the visitor was using, from whatever was
+   recorded. Empty for feedback sent before this was captured. */
+const describeEnvironment = (row: AdminFeedbackRow): string =>
+  [row.device_type ? DEVICE_LABEL[row.device_type] : null, row.browser, row.os]
+    .filter(Boolean)
+    .join(" · ");
 
 const SOURCE_LABEL: Record<string, string> = {
   community: "Community",
@@ -445,6 +460,7 @@ const AdminFeedbackBoard: React.FC = () => {
   const [status, setStatus] = useState<Filter<FeedbackStatus>>("pending");
   const [source, setSource] = useState("");
   const [category, setCategory] = useState("");
+  const [device, setDevice] = useState("");
   const [page, setPage] = useState(1);
   const [data, setData] = useState<AdminFeedbackList | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -461,6 +477,7 @@ const AdminFeedbackBoard: React.FC = () => {
     if (status) params.set("status", status);
     if (source) params.set("source", source);
     if (category) params.set("category", category);
+    if (device) params.set("device", device);
 
     setLoading(true);
     fetch(`${ENDPOINT}?${params.toString()}`, { signal: controller.signal })
@@ -490,7 +507,7 @@ const AdminFeedbackBoard: React.FC = () => {
       });
 
     return () => controller.abort();
-  }, [status, source, category, page, reloadKey]);
+  }, [status, source, category, device, page, reloadKey]);
 
   const changeStatus = useCallback(
     async (row: AdminFeedbackRow, next: FeedbackStatus) => {
@@ -625,7 +642,43 @@ const AdminFeedbackBoard: React.FC = () => {
             ))}
           </Select>
         </SelectWrap>
+        <SelectWrap>
+          <Select
+            aria-label="Filter by device"
+            value={device}
+            onChange={(event) => {
+              setDevice(event.target.value);
+              resetPage();
+            }}
+          >
+            <option value="">All devices</option>
+            {DEVICE_TYPES.map((value) => (
+              <option key={value} value={value}>
+                {DEVICE_LABEL[value]}
+              </option>
+            ))}
+          </Select>
+        </SelectWrap>
       </Filters>
+
+      {data?.devices && (
+        <Meta data-testid="feedback-device-split">
+          <strong>By device</strong>
+          {DEVICE_TYPES.map((value) => (
+            <span key={value}>
+              {DEVICE_LABEL[value]} {data.devices[value]}
+            </span>
+          ))}
+          <span>
+            Not recorded{" "}
+            {Math.max(
+              0,
+              Object.values(data.counts).reduce((sum, n) => sum + n, 0) -
+                Object.values(data.devices).reduce((sum, n) => sum + n, 0),
+            )}
+          </span>
+        </Meta>
+      )}
 
       {error && (
         <Notice $error role="alert">
@@ -656,6 +709,11 @@ const AdminFeedbackBoard: React.FC = () => {
                     {row.attribution_campaign
                       ? ` / ${row.attribution_campaign}`
                       : ""}
+                  </span>
+                )}
+                {describeEnvironment(row) && (
+                  <span data-testid="feedback-environment">
+                    {describeEnvironment(row)}
                   </span>
                 )}
               </Meta>
