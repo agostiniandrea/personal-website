@@ -158,6 +158,48 @@ describe("HeroForest", () => {
       );
     });
 
+    describe("once the Dream Goal is passed", () => {
+      it("thanks the community instead of naming a next stop", () => {
+        renderWithTheme(<HeroForest christmasForest treeCount={411} />);
+        const status = screen.getByTestId("hero-forest-status");
+        expect(status).toHaveTextContent("400 Trees. One Growing Community.");
+        expect(status).toHaveTextContent(
+          "Together, we’ve grown beyond our 400-tree dream goal. And we’re just getting started.",
+        );
+        expect(status).not.toHaveTextContent("Next stop");
+        expect(status).not.toHaveTextContent("to go");
+        expect(
+          screen.queryByTestId("hero-forest-dream"),
+        ).not.toBeInTheDocument();
+      });
+
+      it("keeps the Dream Goal as the figure, never the 350 that is long behind", () => {
+        renderWithTheme(<HeroForest christmasForest treeCount={411} />);
+        expect(screen.getByTestId("hero-forest-count")).toHaveTextContent(
+          "411",
+        );
+        expect(screen.getByTestId("hero-forest-goal")).toHaveTextContent("400");
+        expect(screen.getByTestId("hero-forest-goal")).toHaveTextContent(
+          "Dream Goal",
+        );
+        expect(screen.getByTestId("hero-forest-goal")).not.toHaveTextContent(
+          "350",
+        );
+      });
+
+      it("says it in Italian too", () => {
+        mockUseRouter.mockReturnValue({ locale: "it" });
+        renderWithTheme(<HeroForest christmasForest treeCount={411} />);
+        const status = screen.getByTestId("hero-forest-status");
+        expect(status).toHaveTextContent(
+          "400 alberi. Una comunità che cresce.",
+        );
+        expect(status).toHaveTextContent(
+          "Insieme siamo andati oltre il nostro sogno di 400 alberi. E siamo solo all’inizio.",
+        );
+      });
+    });
+
     it("keeps the permanent panel whole: only the seasonal parts change", () => {
       renderWithTheme(<HeroForest christmasForest treeCount={314} />);
       expect(screen.getByText("The Forest Project")).toBeInTheDocument();

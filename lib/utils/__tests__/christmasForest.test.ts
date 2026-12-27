@@ -24,10 +24,40 @@ describe("isChristmasForestActive", () => {
     );
   });
 
-  it("turns off at the first moment of 26 December in Bangkok", () => {
+  it("carries on past Christmas, through 26 December and the new year", () => {
     expect(isChristmasForestActive(new Date("2026-12-25T17:00:00Z"))).toBe(
+      true,
+    );
+    expect(isChristmasForestActive(new Date("2026-12-31T17:00:00Z"))).toBe(
+      true,
+    );
+  });
+
+  it("stays on through the whole of 6 January (Epiphany) in Bangkok", () => {
+    /* 00:00 on 6 January in Bangkok is 17:00 UTC on the 5th. */
+    expect(isChristmasForestActive(new Date("2027-01-05T17:00:00Z"))).toBe(
+      true,
+    );
+    expect(isChristmasForestActive(new Date("2027-01-06T16:59:59Z"))).toBe(
+      true,
+    );
+  });
+
+  it("is still on in the early hours of 7 January and ends at 09:00 Bangkok", () => {
+    /* 09:00 in Bangkok (UTC+7) is 02:00 UTC. */
+    expect(isChristmasForestActive(new Date("2027-01-07T01:59:59Z"))).toBe(
+      true,
+    );
+    expect(isChristmasForestActive(new Date("2027-01-07T02:00:00Z"))).toBe(
       false,
     );
+  });
+
+  it("ends at a fixed instant, whatever timezone the visitor or the server is in", () => {
+    expect(Date.parse(CHRISTMAS_FOREST.endsBefore)).toBe(
+      Date.UTC(2027, 0, 7, 2, 0, 0),
+    );
+    expect(CHRISTMAS_FOREST.endsBefore).toMatch(/\+07:00$/);
   });
 
   it("is off the following year", () => {

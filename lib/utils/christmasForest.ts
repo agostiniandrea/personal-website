@@ -11,11 +11,13 @@
 
 export const CHRISTMAS_FOREST = {
   year: 2026,
-  /* Bangkok is UTC+7 all year (no daylight saving), so the offset is fixed.
-     The campaign runs from the first moment of 1 December to the end of
-     25 December, so the end is the first moment of 26 December. */
+  /* Both ends are fixed instants written in Bangkok time (UTC+7, no daylight
+     saving), so the window never depends on the visitor's timezone or on UTC.
+     The campaign starts at the first moment of 1 December and was extended
+     past Christmas into a year-end celebration: it stays on through the whole
+     of 6 January (Epiphany) and ends at 09:00 on 7 January 2027, Bangkok. */
   startsAt: "2026-12-01T00:00:00+07:00",
-  endsBefore: "2026-12-26T00:00:00+07:00",
+  endsBefore: "2027-01-07T09:00:00+07:00",
   /** The main Christmas goal: total trees in the forest. */
   goal: 350,
   /** The Dream Goal, only once the Christmas goal is reached. */
