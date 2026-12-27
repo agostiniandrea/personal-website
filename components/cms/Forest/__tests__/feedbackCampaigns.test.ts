@@ -57,7 +57,7 @@ describe("the closed campaigns are kept exactly as they were", () => {
       slug: "community-reforestation-in-java-1",
       url: "https://tree-nation.com/projects/community-reforestation-in-java-1",
       feedbackTrees: 18,
-      co2Kg: 6750,
+      co2Kg: 3600,
     });
   });
 

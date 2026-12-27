@@ -1655,7 +1655,7 @@ const Forest: React.FC<ForestProps> = ({
                     </EarlierCampaignLink>
                     {" · "}
                     {t.forestEarlierCampaignTrees(JAVA_CAMPAIGN.feedbackTrees)}
-                    {` · ${formatCo2Tonnes(JAVA_CAMPAIGN.co2Kg, locale, 2)} CO\u2082.`}
+                    {` · ${formatCo2Tonnes(JAVA_CAMPAIGN.co2Kg, locale)} CO\u2082.`}
                   </EarlierCampaign>
                 )}
               </ProjectPanel>
