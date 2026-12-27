@@ -33,6 +33,9 @@ export const JAVA_CAMPAIGN = {
      that was not planted for feedback, and nothing in the data separates the
      two. */
   feedbackTrees: 18,
+  /* Lifetime CO₂ of those 18 trees: Sengon and Kadamba, registered at 200 kg
+     each on their Tree-Nation certificates, so 18 × 200 kg = 3.6 t. */
+  co2Kg: 3600,
 } as const;
 
 /* Campaign 2: the project the card named until the third campaign began.
@@ -43,8 +46,8 @@ export const MKUSSU_CAMPAIGN = {
   url: `${TREE_NATION_PROJECTS}/${MKUSSU_SLUG}`,
   name: "Replanting the burnt Mkussu Forest",
   meta: "Tanzania · Mangrove restoration",
-  trees: 10,
-  co2Kg: 1000,
+  trees: 12,
+  co2Kg: 1200,
   species: ["Mangrove Cannonball Tree", "Black Mangrove"],
 } as const;
 
