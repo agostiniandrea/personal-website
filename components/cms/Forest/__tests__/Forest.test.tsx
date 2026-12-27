@@ -285,14 +285,6 @@ describe("Forest", () => {
         co2Kg: 100,
       },
     ];
-    const indonesia = {
-      id: 692,
-      name: "Community Reforestation in Indonesia",
-      slug: "community-reforestation-in-java-1",
-      country: "ID",
-      trees: 19,
-    };
-
     it("says whose tree is whose when a card has the two species of a pair", () => {
       renderWithTheme(<Forest {...defaultForest} forestSpecies={twoSpecies} />);
       const rows = screen.getByTestId("species-detail").querySelectorAll("li");
@@ -330,19 +322,27 @@ describe("Forest", () => {
       );
     });
 
-    it("recalls the earlier campaign from the project list, with the feedback tree count it earned", () => {
+    it("lists the earlier campaigns in one format, each with its month", () => {
       renderWithTheme(
-        <Forest {...defaultForest} forestProjects={[indonesia]} />,
+        <Forest
+          {...defaultForest}
+          seasonProjectName="Plant to Stop Poverty"
+          seasonProjectUrl="https://tree-nation.com/projects/plant-to-stop-poverty"
+        />,
       );
-      const note = screen.getByTestId("earlier-campaign");
-      expect(note).toHaveTextContent(
-        "Earlier campaign: supported through Community Reforestation in Indonesia · 18 feedback trees · 3.6 t CO₂.",
+      const list = screen.getByTestId("earlier-campaigns");
+      expect(list).toHaveTextContent("Earlier campaigns");
+      const java = screen.getByTestId(
+        "earlier-campaign-community-reforestation-in-java-1",
+      );
+      expect(java).toHaveTextContent(
+        "August 2026 · Community Reforestation in Indonesia · Indonesia · Tropical community reforestation · 18 trees · 3.6 t CO₂",
       );
       // Tree-Nation's own count for the project (19) is not what is shown: it
       // includes a tree that was not planted for feedback.
-      expect(note).not.toHaveTextContent("19");
-      // Only the project name is the link, not the whole sentence.
-      const link = screen.getByRole("link", {
+      expect(java).not.toHaveTextContent("19");
+      // Only the project name is the link, not the whole line.
+      const link = within(java).getByRole("link", {
         name: "Community Reforestation in Indonesia",
       });
       expect(link).toHaveAttribute(
@@ -353,35 +353,51 @@ describe("Forest", () => {
       expect(link).toHaveAttribute("rel", "noopener noreferrer");
       expect(link).toHaveStyleRule("text-decoration", "underline");
       expect(link).toHaveTextContent(/^Community Reforestation in Indonesia$/);
-      // The card itself stays on the current project.
+    });
+
+    it("lists them without needing Tree-Nation's project list", () => {
+      renderWithTheme(
+        <Forest
+          {...defaultForest}
+          seasonProjectName="Plant to Stop Poverty"
+          forestProjects={[]}
+        />,
+      );
       expect(
-        screen.getByText(defaultForest.seasonProjectName!),
+        screen.getByTestId(
+          "earlier-campaign-community-reforestation-in-java-1",
+        ),
       ).toBeInTheDocument();
     });
 
-    it("says nothing about an earlier campaign Tree-Nation did not list", () => {
-      renderWithTheme(<Forest {...defaultForest} forestProjects={[]} />);
-      expect(screen.queryByTestId("earlier-campaign")).not.toBeInTheDocument();
-    });
-
-    it("does not call a card the earlier campaign while it still shows that project", () => {
+    it("does not list a campaign while the card still shows that project", () => {
       renderWithTheme(
         <Forest
           {...defaultForest}
           seasonProjectName="Community Reforestation in Indonesia"
-          forestProjects={[indonesia]}
         />,
       );
-      expect(screen.queryByTestId("earlier-campaign")).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId(
+          "earlier-campaign-community-reforestation-in-java-1",
+        ),
+      ).not.toBeInTheDocument();
     });
 
-    it("localizes the earlier campaign line", () => {
+    it("localizes the earlier campaigns", () => {
       mockUseRouter.mockReturnValue({ locale: "it" });
       renderWithTheme(
-        <Forest {...defaultForest} forestProjects={[indonesia]} />,
+        <Forest {...defaultForest} seasonProjectName="Plant to Stop Poverty" />,
       );
-      expect(screen.getByTestId("earlier-campaign")).toHaveTextContent(
-        "Campagna precedente: sostenuta attraverso Community Reforestation in Indonesia · 18 alberi da feedback · 3,6 t CO₂.",
+      expect(screen.getByTestId("earlier-campaigns")).toHaveTextContent(
+        "Campagne precedenti",
+      );
+      expect(
+        screen.getByTestId(
+          "earlier-campaign-community-reforestation-in-java-1",
+        ),
+      ).toHaveTextContent(
+        "Agosto 2026 · Community Reforestation in Indonesia · Indonesia · Riforestazione tropicale di comunità · 18 alberi · 3,6 t CO₂",
       );
     });
   });
@@ -1026,14 +1042,6 @@ describe("Forest", () => {
       seasonProjectUrl: UPDATES_URL,
       seasonProjectSpecies: ["Trichilia emetica", "Artocarpus heterophyllus"],
     };
-    const indonesia = {
-      id: 692,
-      name: "Community Reforestation in Indonesia",
-      slug: "community-reforestation-in-java-1",
-      country: "ID",
-      trees: 19,
-    };
-
     it("sends the campaign link to the Tree-Nation updates page, still clickable", () => {
       renderWithTheme(<Forest {...current} />);
       const link = within(screen.getByTestId("season-project")).getByRole(
@@ -1099,12 +1107,17 @@ describe("Forest", () => {
       expect(screen.getByText("Current feedback project")).toBeInTheDocument();
     });
 
-    it("keeps campaigns 1 and 2 as history under the current one", () => {
-      renderWithTheme(<Forest {...current} forestProjects={[indonesia]} />);
+    it("keeps campaigns 1 and 2 as history under the current one, newest first", () => {
+      renderWithTheme(<Forest {...current} />);
 
-      const mkussu = screen.getByTestId("previous-campaign");
+      const list = screen.getByTestId("earlier-campaigns");
+      expect(list).toHaveTextContent("Earlier campaigns");
+      const items = within(list).getAllByRole("listitem");
+      expect(items).toHaveLength(2);
+
+      const mkussu = items[0];
       expect(mkussu).toHaveTextContent(
-        "Earlier campaign: Replanting the burnt Mkussu Forest · Tanzania · Mangrove restoration · 12 trees · 1.2 t CO₂",
+        "October 2026 · Replanting the burnt Mkussu Forest · Tanzania · Mangrove restoration · 12 trees · 1.2 t CO₂",
       );
       expect(
         within(mkussu).getByRole("link", {
@@ -1115,9 +1128,9 @@ describe("Forest", () => {
         "https://tree-nation.com/projects/replanting-the-burnt-mkussu-forest",
       );
 
-      const java = screen.getByTestId("earlier-campaign");
+      const java = items[1];
       expect(java).toHaveTextContent(
-        "Earlier campaign: supported through Community Reforestation in Indonesia · 18 feedback trees · 3.6 t CO₂.",
+        "August 2026 · Community Reforestation in Indonesia · Indonesia · Tropical community reforestation · 18 trees · 3.6 t CO₂",
       );
       expect(
         within(java).getByRole("link", {
@@ -1130,11 +1143,8 @@ describe("Forest", () => {
     });
 
     it("keeps the history apart from the current campaign: the gifts are not in it", () => {
-      renderWithTheme(<Forest {...current} forestProjects={[indonesia]} />);
-      expect(screen.getByTestId("previous-campaign")).not.toHaveTextContent(
-        "certificate",
-      );
-      expect(screen.getByTestId("earlier-campaign")).not.toHaveTextContent(
+      renderWithTheme(<Forest {...current} />);
+      expect(screen.getByTestId("earlier-campaigns")).not.toHaveTextContent(
         "certificate",
       );
       expect(screen.getByTestId("season-project")).toContainElement(
@@ -1144,7 +1154,11 @@ describe("Forest", () => {
 
     it("does not list Mkussu as history while the card is still on it", () => {
       renderWithTheme(<Forest {...defaultForest} />);
-      expect(screen.queryByTestId("previous-campaign")).not.toBeInTheDocument();
+      expect(
+        screen.queryByTestId(
+          "earlier-campaign-replanting-the-burnt-mkussu-forest",
+        ),
+      ).not.toBeInTheDocument();
       expect(screen.queryByTestId("campaign-gifts")).not.toBeInTheDocument();
       expect(
         screen.getByText("Replanting the burnt Mkussu Forest"),
@@ -1164,7 +1178,7 @@ describe("Forest", () => {
 
     it("says it all in Italian too", () => {
       mockUseRouter.mockReturnValue({ locale: "it" });
-      renderWithTheme(<Forest {...current} forestProjects={[indonesia]} />);
+      renderWithTheme(<Forest {...current} />);
 
       expect(screen.getByTestId("campaign-gifts-intro")).toHaveTextContent(
         "Il tuo feedback fa crescere una foresta.",
@@ -1181,8 +1195,15 @@ describe("Forest", () => {
       expect(screen.getByTestId("gift-matching")).toHaveTextContent(
         "Certificato Tree-Nation 10069510",
       );
-      expect(screen.getByTestId("previous-campaign")).toHaveTextContent(
-        "Campagna precedente: Replanting the burnt Mkussu Forest",
+      expect(screen.getByTestId("earlier-campaigns")).toHaveTextContent(
+        "Campagne precedenti",
+      );
+      expect(
+        screen.getByTestId(
+          "earlier-campaign-replanting-the-burnt-mkussu-forest",
+        ),
+      ).toHaveTextContent(
+        "Ottobre 2026 · Replanting the burnt Mkussu Forest · Tanzania · Ripristino delle mangrovie · 12 alberi · 1,2 t CO₂",
       );
     });
   });

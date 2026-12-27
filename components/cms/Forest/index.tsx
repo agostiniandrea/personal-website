@@ -36,9 +36,8 @@ import type { ForestProject, ForestSpecies } from "@lib/utils/treeNation";
 
 import ChristmasForest from "./ChristmasForest";
 import {
+  EARLIER_CAMPAIGNS,
   giftsForProject,
-  JAVA_CAMPAIGN,
-  MKUSSU_CAMPAIGN,
   projectSlugFromUrl,
 } from "./feedbackCampaigns";
 import { ForestModal } from "./ForestModal";
@@ -127,6 +126,18 @@ function useAnimatedCounter(target: number, inView: boolean) {
    strip it rather than render both. Harmless once the copy is emoji-free. */
 function withoutLeadingEmoji(label: string): string {
   return label.replace(/^[\p{Extended_Pictographic}️\s]+/u, "");
+}
+
+/* "2026-10" → "October 2026" / "Ottobre 2026". Pinned to UTC so the month never
+   slips with the visitor's time zone. */
+function campaignMonth(month: string, locale?: string): string {
+  const [year, monthIndex] = month.split("-").map(Number);
+  const text = new Intl.DateTimeFormat(locale === "it" ? "it-IT" : "en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year, monthIndex - 1, 1)));
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 /* Intl.DisplayNames is not free to construct, and the list re-renders on every
@@ -876,11 +887,27 @@ const ProjectMeta = styled.span`
 /* A quiet footnote under the current project: history, not a second card. It
    sits one action-gap below "View project", the same step that link keeps from
    the species above it, so two links never read as a single cluster. */
-const EarlierCampaign = styled.span<{ $follows?: boolean }>`
+const EarlierCampaigns = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: ${ACTION_GAP};
   color: ${({ theme }) => theme.colors.paragraph};
   font-size: ${({ theme }) => theme.fontSizes.xs};
-  /* A second closed campaign sits right under the first, as one list. */
-  margin-top: ${({ $follows }) => ($follows ? 0 : ACTION_GAP)};
+`;
+
+const EarlierCampaignsLead = styled.p`
+  margin: 0;
+  font-weight: 600;
+`;
+
+const EarlierCampaignList = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 `;
 
 /* Only the project name is the link, underlined so it reads as one inside a
@@ -1219,25 +1246,15 @@ const Forest: React.FC<ForestProps> = ({
      season number, so nothing here has to change when that project does. */
   const resolvedProjectLabel =
     seasonProjectLabel ?? t.forestCurrentProjectLabel;
-  /* The earlier campaign is read from the project list Tree-Nation already
-     gave us, so its name is never typed here and the line disappears if the
-     list is unavailable. It is also left out while the card itself still shows
-     that same project, so the two can never contradict each other. */
-  const earlierProject = forestProjects.find(
-    (project) => project.slug === JAVA_CAMPAIGN.slug,
+  /* The closed campaigns are fixed records, so they need nothing from
+     Tree-Nation. Each one appears once the card has moved on to a later
+     project, and never while the card is still on it. */
+  const earlierCampaigns = EARLIER_CAMPAIGNS.filter(
+    (campaign) =>
+      Boolean(seasonProjectName) &&
+      activeProjectSlug !== campaign.slug &&
+      (seasonProjectName ?? "").toLowerCase() !== campaign.name.toLowerCase(),
   );
-  const showEarlierCampaign =
-    earlierProject !== undefined &&
-    earlierProject.name.toLowerCase() !==
-      (seasonProjectName ?? "").toLowerCase();
-  /* The campaign before that one is a fixed record, so unlike the line above it
-     needs nothing from Tree-Nation. It appears once the card has moved on to a
-     later project, and never while the card is still on it. */
-  const showMkussuCampaign =
-    Boolean(seasonProjectName) &&
-    activeProjectSlug !== MKUSSU_CAMPAIGN.slug &&
-    (seasonProjectName ?? "").toLowerCase() !==
-      MKUSSU_CAMPAIGN.name.toLowerCase();
   const resolvedTreeCountLabel = treeCountLabel ?? t.forestTreeCountLabel;
 
   const animInsights = useAnimatedCounter(insightsCollectedCount, inView);
@@ -1627,36 +1644,30 @@ const Forest: React.FC<ForestProps> = ({
                     )}
                   </ProjectFooter>
                 )}
-                {showMkussuCampaign && (
-                  <EarlierCampaign data-testid="previous-campaign">
-                    {t.forestPreviousCampaignLead}{" "}
-                    <EarlierCampaignLink
-                      href={MKUSSU_CAMPAIGN.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {MKUSSU_CAMPAIGN.name}
-                    </EarlierCampaignLink>
-                    {` · ${MKUSSU_CAMPAIGN.meta} · ${MKUSSU_CAMPAIGN.trees} ${resolvedTreesLabel} · ${formatCo2Tonnes(MKUSSU_CAMPAIGN.co2Kg, locale)} CO\u2082`}
-                  </EarlierCampaign>
-                )}
-                {showEarlierCampaign && (
-                  <EarlierCampaign
-                    $follows={showMkussuCampaign}
-                    data-testid="earlier-campaign"
-                  >
-                    {t.forestEarlierCampaignLead}{" "}
-                    <EarlierCampaignLink
-                      href={JAVA_CAMPAIGN.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {earlierProject.name}
-                    </EarlierCampaignLink>
-                    {" · "}
-                    {t.forestEarlierCampaignTrees(JAVA_CAMPAIGN.feedbackTrees)}
-                    {` · ${formatCo2Tonnes(JAVA_CAMPAIGN.co2Kg, locale)} CO\u2082.`}
-                  </EarlierCampaign>
+                {earlierCampaigns.length > 0 && (
+                  <EarlierCampaigns data-testid="earlier-campaigns">
+                    <EarlierCampaignsLead>
+                      {t.forestEarlierCampaignsLead}
+                    </EarlierCampaignsLead>
+                    <EarlierCampaignList>
+                      {earlierCampaigns.map((campaign) => (
+                        <li
+                          key={campaign.slug}
+                          data-testid={`earlier-campaign-${campaign.slug}`}
+                        >
+                          {`${campaignMonth(campaign.month, locale)} · `}
+                          <EarlierCampaignLink
+                            href={campaign.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {campaign.name}
+                          </EarlierCampaignLink>
+                          {` · ${locale === "it" ? campaign.metaIt : campaign.meta} · ${campaign.trees} ${resolvedTreesLabel} · ${formatCo2Tonnes(campaign.co2Kg, locale)} CO\u2082`}
+                        </li>
+                      ))}
+                    </EarlierCampaignList>
+                  </EarlierCampaigns>
                 )}
               </ProjectPanel>
             )}
