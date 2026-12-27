@@ -568,6 +568,41 @@ exports[`Forest renders correctly with all props 1`] = `
   font-size: 0.875rem;
 }
 
+.c75 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  color: var(--color-paragraph);
+  font-size: 0.75rem;
+}
+
+.c76 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.c77 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c78 {
+  color: var(--color-highlight);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.c78:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 2px;
+}
+
 .c66 {
   color: var(--color-headline);
   margin-top: 0.5rem;
@@ -623,7 +658,7 @@ exports[`Forest renders correctly with all props 1`] = `
   outline-offset: 3px;
 }
 
-.c75 {
+.c79 {
   align-items: center;
   border: 1px solid color-mix(in srgb, var(--color-highlight) 30%, transparent);
   border-radius: 999px;
@@ -637,17 +672,17 @@ exports[`Forest renders correctly with all props 1`] = `
   width: fit-content;
 }
 
-.c75:focus-visible {
+.c79:focus-visible {
   outline: 2px solid var(--color-highlight);
   outline-offset: 3px;
 }
 
-.c76 {
+.c80 {
   color: var(--color-highlight);
   flex-shrink: 0;
 }
 
-.c77 {
+.c81 {
   color: var(--color-highlight);
   flex-shrink: 0;
 }
@@ -871,6 +906,12 @@ exports[`Forest renders correctly with all props 1`] = `
   }
 }
 
+@media (hover: hover) {
+  .c78:hover {
+    opacity: 0.75;
+  }
+}
+
 @media (max-width: 599.99px) {
   .c66 {
     align-items: flex-start;
@@ -893,7 +934,7 @@ exports[`Forest renders correctly with all props 1`] = `
 }
 
 @media (hover: hover) {
-  .c75:hover {
+  .c79:hover {
     background: color-mix(in srgb, var(--color-highlight) 6%, transparent);
     border-color: color-mix(in srgb, var(--color-highlight) 60%, transparent);
   }
@@ -1591,18 +1632,46 @@ exports[`Forest renders correctly with all props 1`] = `
                 </svg>
               </a>
             </div>
+            <div
+              class="c75"
+              data-testid="earlier-campaigns"
+            >
+              <p
+                class="c76"
+              >
+                Earlier campaigns
+              </p>
+              <ul
+                class="c77"
+              >
+                <li
+                  data-testid="earlier-campaign-community-reforestation-in-java-1"
+                >
+                  August 2026 · 
+                  <a
+                    class="c78"
+                    href="https://tree-nation.com/projects/community-reforestation-in-java-1"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    Community Reforestation in Indonesia
+                  </a>
+                   · Indonesia · Tropical community reforestation · 18 trees · 3.6 t CO₂
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
       <a
-        class="c75"
+        class="c79"
         href="https://tree-nation.com/profile/andrea-agostini"
         rel="noopener noreferrer"
         target="_blank"
       >
         <svg
           aria-hidden="true"
-          class="lucide lucide-tree-deciduous c76"
+          class="lucide lucide-tree-deciduous c80"
           fill="none"
           height="15"
           stroke="currentColor"
@@ -1623,7 +1692,7 @@ exports[`Forest renders correctly with all props 1`] = `
         View the forest on Tree-Nation
         <svg
           aria-hidden="true"
-          class="lucide lucide-arrow-up-right c77"
+          class="lucide lucide-arrow-up-right c81"
           fill="none"
           height="13"
           stroke="currentColor"

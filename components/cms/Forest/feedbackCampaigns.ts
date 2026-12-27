@@ -17,39 +17,48 @@
 
 const TREE_NATION_PROJECTS = "https://tree-nation.com/projects";
 
-/* Campaign 1: the project feedback trees went to before Mkussu, as
-   Tree-Nation names it in the forest's project list ("Community Reforestation
-   in Indonesia"). The slug identifies it; the name comes from the API. */
+/* Campaign 1 (August 2026): the project feedback trees went to before Mkussu.
+   Kept as it was shown (name, place, figures); `month` is when it ran. */
 const JAVA_SLUG = "community-reforestation-in-java-1";
 export const JAVA_CAMPAIGN = {
   slug: JAVA_SLUG,
   /* The page the site's own project card linked that project to
      (Tree-Nation's API does not return project URLs): the URL is the slug. */
   url: `${TREE_NATION_PROJECTS}/${JAVA_SLUG}`,
+  name: "Community Reforestation in Indonesia",
+  meta: "Indonesia · Tropical community reforestation",
+  metaIt: "Indonesia · Riforestazione tropicale di comunità",
+  month: "2026-08",
   /* Feedback trees planted in that campaign, as stated by the maintainer
      (9 contributions, a pair each). The campaign is closed, so the figure no
      longer moves. It is typed rather than read from Tree-Nation on purpose:
      Tree-Nation's count for the project is 19, because it also includes a tree
      that was not planted for feedback, and nothing in the data separates the
      two. */
-  feedbackTrees: 18,
+  trees: 18,
   /* Lifetime CO₂ of those 18 trees: Sengon and Kadamba, registered at 200 kg
      each on their Tree-Nation certificates, so 18 × 200 kg = 3.6 t. */
   co2Kg: 3600,
 } as const;
 
-/* Campaign 2: the project the card named until the third campaign began.
-   Kept as it was shown (name, place, figures, species). */
+/* Campaign 2 (October 2026): the project the card named until the third
+   campaign began. Kept as it was shown (name, place, figures, species). */
 const MKUSSU_SLUG = "replanting-the-burnt-mkussu-forest";
 export const MKUSSU_CAMPAIGN = {
   slug: MKUSSU_SLUG,
   url: `${TREE_NATION_PROJECTS}/${MKUSSU_SLUG}`,
   name: "Replanting the burnt Mkussu Forest",
   meta: "Tanzania · Mangrove restoration",
+  metaIt: "Tanzania · Ripristino delle mangrovie",
+  month: "2026-10",
   trees: 12,
   co2Kg: 1200,
   species: ["Mangrove Cannonball Tree", "Black Mangrove"],
 } as const;
+
+/* The closed campaigns, newest first: the "Earlier campaigns" list under the
+   current project. A new closed campaign goes at the top. */
+export const EARLIER_CAMPAIGNS = [MKUSSU_CAMPAIGN, JAVA_CAMPAIGN] as const;
 
 /* Campaign 3: two separate plantings for each contribution. */
 export interface TreeGift {
