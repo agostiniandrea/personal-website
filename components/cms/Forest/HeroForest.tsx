@@ -293,6 +293,10 @@ const HeroForest: React.FC<HeroForestProps> = ({
      is shown as done and the next stop takes the figure. */
   const goalReached =
     christmasForest && campaign.progress.status === "goal-reached";
+  /* Past 400 the strip keeps the Dream Goal as its figure and thanks the
+     community instead of pointing at a next stop. */
+  const dreamReached =
+    christmasForest && campaign.progress.status === "dream-reached";
   /* The panel sits in the hero, above the fold, so the bar fills once on
      arrival rather than waiting for a scroll. */
   const [filled, setFilled] = useState(false);
@@ -356,7 +360,7 @@ const HeroForest: React.FC<HeroForestProps> = ({
             </FigureNumber>
             <FigureLabel>{t.forestHeroTreesLabel}</FigureLabel>
           </Figure>
-          {goalReached ? (
+          {goalReached || dreamReached ? (
             <Figure $end data-testid="hero-forest-goal">
               <FigureNumber $green>{CHRISTMAS_FOREST.dreamGoal}</FigureNumber>
               <FigureLabel>{t.christmasForestDreamLabel}</FigureLabel>
@@ -400,7 +404,17 @@ const HeroForest: React.FC<HeroForestProps> = ({
           </Meter>
         )}
         <Status data-testid="hero-forest-status">
-          {goalReached ? (
+          {dreamReached ? (
+            <>
+              <Achieved>
+                <Check aria-hidden="true" size={14} strokeWidth={3} />
+                {t.christmasForestDreamTitle(CHRISTMAS_FOREST.dreamGoal)}
+              </Achieved>
+              <NextStop>
+                {t.christmasForestDreamSupport(CHRISTMAS_FOREST.dreamGoal)}
+              </NextStop>
+            </>
+          ) : goalReached ? (
             <>
               <Achieved>
                 <Check aria-hidden="true" size={14} strokeWidth={3} />
