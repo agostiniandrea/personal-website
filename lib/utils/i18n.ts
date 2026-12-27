@@ -73,6 +73,20 @@ const strings = {
        project list does. */
     forestEarlierCampaignLead: "Earlier campaign: supported through",
     forestEarlierCampaignTrees: (count: number) => `${count} feedback trees`,
+    /* The two plantings of the current campaign. The owner's is a gift made
+       for them, not something they paid for; the second is mine. */
+    forestGiftCertificate: (id: string) => `Tree-Nation certificate ${id}`,
+    forestGiftIntro:
+      "Your feedback grows a forest. For every contribution, I also plant trees myself to make the impact grow further.",
+    forestGiftMatchingLabel: "Personal matching gift",
+    forestGiftMatchingNote:
+      "My own additional planting, matching the feedback owner’s gift.",
+    forestGiftOwnerLabel: "Feedback owner gift",
+    forestGiftOwnerNote:
+      "Planted as a thank-you, dedicated to the person who sent the feedback.",
+    /* A closed campaign, named for what it was. Its name is fixed text, so it
+       reads the same as the day it ended. */
+    forestPreviousCampaignLead: "Earlier campaign:",
     forestHeading:
       "This portfolio grows through feedback, research and iteration.",
     forestWaysByMe: "Planted by me",
@@ -234,6 +248,20 @@ const strings = {
     forestEarlierCampaignLead: "Campagna precedente: sostenuta attraverso",
     forestEarlierCampaignTrees: (count: number) =>
       `${count} alberi da feedback`,
+    /* The two plantings of the current campaign. The owner's is a gift made
+       for them, not something they paid for; the second is mine. */
+    forestGiftCertificate: (id: string) => `Certificato Tree-Nation ${id}`,
+    forestGiftIntro:
+      "Il tuo feedback fa crescere una foresta. Per ogni contributo pianto anch’io degli alberi, per far crescere ancora di più l’impatto.",
+    forestGiftMatchingLabel: "Il mio regalo di abbinamento",
+    forestGiftMatchingNote:
+      "Una mia piantumazione in più, che abbina il regalo per chi ha lasciato il feedback.",
+    forestGiftOwnerLabel: "Regalo per chi lascia il feedback",
+    forestGiftOwnerNote:
+      "Piantati come ringraziamento, dedicati a chi ha inviato il feedback.",
+    /* A closed campaign, named for what it was. Its name is fixed text, so it
+       reads the same as the day it ended. */
+    forestPreviousCampaignLead: "Campagna precedente:",
     forestHeading:
       "Questo portfolio cresce grazie a feedback, ricerca e iterazione.",
     forestWaysByMe: "Piantato da me",

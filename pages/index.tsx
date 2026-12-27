@@ -5,6 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 
 import { Seo } from "@components/atoms";
 import { SiteFooter, SiteHeader } from "@components/cms";
+import { projectSlugFromUrl } from "@components/cms/Forest/feedbackCampaigns";
 import { FeedbackNudge } from "@components/molecules";
 import { MobileNav, ModuleRenderer, SectionDots } from "@components/organisms";
 import { MODULES, PAGE_TYPES } from "@constants";
@@ -61,7 +62,7 @@ export async function getStaticProps({
        slug in its URL is what ties them to Tree-Nation's own records. */
     const featuredUrl = String(forestModule?.fields?.seasonProjectUrl ?? "");
     const featured = {
-      projectSlug: featuredUrl.split("/").filter(Boolean).pop(),
+      projectSlug: projectSlugFromUrl(featuredUrl),
       speciesNames: (forestModule?.fields?.seasonProjectSpecies ??
         []) as string[],
     };
