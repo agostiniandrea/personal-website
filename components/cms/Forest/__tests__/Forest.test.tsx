@@ -1104,7 +1104,7 @@ describe("Forest", () => {
 
       const mkussu = screen.getByTestId("previous-campaign");
       expect(mkussu).toHaveTextContent(
-        "Earlier campaign: Replanting the burnt Mkussu Forest · Tanzania · Mangrove restoration · 10 trees · 1 t CO₂",
+        "Earlier campaign: Replanting the burnt Mkussu Forest · Tanzania · Mangrove restoration · 12 trees · 1.2 t CO₂",
       );
       expect(
         within(mkussu).getByRole("link", {

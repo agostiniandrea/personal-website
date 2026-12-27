@@ -43,8 +43,8 @@ export const MKUSSU_CAMPAIGN = {
   url: `${TREE_NATION_PROJECTS}/${MKUSSU_SLUG}`,
   name: "Replanting the burnt Mkussu Forest",
   meta: "Tanzania · Mangrove restoration",
-  trees: 10,
-  co2Kg: 1000,
+  trees: 12,
+  co2Kg: 1200,
   species: ["Mangrove Cannonball Tree", "Black Mangrove"],
 } as const;
 

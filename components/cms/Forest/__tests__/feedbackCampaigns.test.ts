@@ -66,8 +66,8 @@ describe("the closed campaigns are kept exactly as they were", () => {
       url: "https://tree-nation.com/projects/replanting-the-burnt-mkussu-forest",
       name: "Replanting the burnt Mkussu Forest",
       meta: "Tanzania · Mangrove restoration",
-      trees: 10,
-      co2Kg: 1000,
+      trees: 12,
+      co2Kg: 1200,
       species: ["Mangrove Cannonball Tree", "Black Mangrove"],
     });
   });
