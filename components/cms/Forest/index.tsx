@@ -35,6 +35,12 @@ import { useI18n } from "@lib/utils/i18n";
 import type { ForestProject, ForestSpecies } from "@lib/utils/treeNation";
 
 import ChristmasForest from "./ChristmasForest";
+import {
+  giftsForProject,
+  JAVA_CAMPAIGN,
+  MKUSSU_CAMPAIGN,
+  projectSlugFromUrl,
+} from "./feedbackCampaigns";
 import { ForestModal } from "./ForestModal";
 import ForestWays from "./ForestWays";
 
@@ -870,10 +876,11 @@ const ProjectMeta = styled.span`
 /* A quiet footnote under the current project: history, not a second card. It
    sits one action-gap below "View project", the same step that link keeps from
    the species above it, so two links never read as a single cluster. */
-const EarlierCampaign = styled.span`
+const EarlierCampaign = styled.span<{ $follows?: boolean }>`
   color: ${({ theme }) => theme.colors.paragraph};
   font-size: ${({ theme }) => theme.fontSizes.xs};
-  margin-top: ${ACTION_GAP};
+  /* A second closed campaign sits right under the first, as one list. */
+  margin-top: ${({ $follows }) => ($follows ? 0 : ACTION_GAP)};
 `;
 
 /* Only the project name is the link, underlined so it reads as one inside a
@@ -986,6 +993,21 @@ const SpeciesLabel = styled.span`
 
 const SpeciesLatin = styled.span`
   font-style: italic;
+`;
+
+/* The campaign's own line above its two tree gifts: same size and colour as the
+   rows beneath it, so it reads as their introduction rather than a new block. */
+const GiftIntro = styled.p`
+  color: ${({ theme }) => theme.colors.paragraph};
+  font-size: ${({ theme }) => theme.fontSizes.xs};
+  line-height: ${({ theme }) => theme.lineHeights.normal};
+  margin: 0;
+  text-wrap: pretty;
+`;
+
+/* Each gift has a name, what it is for and what was planted, one per line. */
+const GiftLine = styled.span`
+  display: block;
 `;
 
 const ProjectLink = styled.a`
@@ -1127,20 +1149,9 @@ const DEFAULT_ORIGIN_ITEMS: OriginItem[] = [
   },
 ];
 
-/* The project feedback trees went to before the current one, as Tree-Nation
-   names it in the forest's project list ("Community Reforestation in
-   Indonesia"). The slug identifies it; the name comes from the API. */
-const EARLIER_CAMPAIGN_PROJECT_SLUG = "community-reforestation-in-java-1";
-/* Feedback trees planted in that earlier campaign, as stated by the maintainer
-   (9 contributions, a pair each). The campaign is closed, so the figure no
-   longer moves. It is typed rather than read from Tree-Nation on purpose:
-   Tree-Nation's count for the project is 19, because it also includes a tree
-   that was not planted for feedback, and nothing in the data separates the
-   two. */
-const EARLIER_CAMPAIGN_FEEDBACK_TREES = 18;
-/* The page the site's own project card linked that project to (Tree-Nation's
-   API does not return project URLs): the project URL is its slug. */
-const EARLIER_CAMPAIGN_PROJECT_URL = `https://tree-nation.com/projects/${EARLIER_CAMPAIGN_PROJECT_SLUG}`;
+/* The closed campaigns (and the facts of the current one's tree gifts) are
+   records in feedbackCampaigns.ts, so changing the campaign in Contentful
+   never overwrites them. */
 
 /* ── Component ── */
 
@@ -1180,8 +1191,12 @@ const Forest: React.FC<ForestProps> = ({
   const [modalOpen, setModalOpen] = useState(false);
   const { locale } = useRouter();
   const t = useI18n(locale);
-  const projectId =
-    seasonProjectUrl?.split("/").filter(Boolean).pop() ?? "unknown";
+  /* Either page of a Tree-Nation project (its main page or its /updates) names
+     the same project. */
+  const activeProjectSlug = projectSlugFromUrl(seasonProjectUrl);
+  const projectId = activeProjectSlug ?? "unknown";
+  /* The two tree gifts of the current campaign, when the card is on it. */
+  const gifts = giftsForProject(activeProjectSlug);
   const hasStructuredStats =
     seasonProjectTreesCount != null && seasonProjectCo2Kg != null;
 
@@ -1209,12 +1224,20 @@ const Forest: React.FC<ForestProps> = ({
      list is unavailable. It is also left out while the card itself still shows
      that same project, so the two can never contradict each other. */
   const earlierProject = forestProjects.find(
-    (project) => project.slug === EARLIER_CAMPAIGN_PROJECT_SLUG,
+    (project) => project.slug === JAVA_CAMPAIGN.slug,
   );
   const showEarlierCampaign =
     earlierProject !== undefined &&
     earlierProject.name.toLowerCase() !==
       (seasonProjectName ?? "").toLowerCase();
+  /* The campaign before that one is a fixed record, so unlike the line above it
+     needs nothing from Tree-Nation. It appears once the card has moved on to a
+     later project, and never while the card is still on it. */
+  const showMkussuCampaign =
+    Boolean(seasonProjectName) &&
+    activeProjectSlug !== MKUSSU_CAMPAIGN.slug &&
+    (seasonProjectName ?? "").toLowerCase() !==
+      MKUSSU_CAMPAIGN.name.toLowerCase();
   const resolvedTreeCountLabel = treeCountLabel ?? t.forestTreeCountLabel;
 
   const animInsights = useAnimatedCounter(insightsCollectedCount, inView);
@@ -1521,9 +1544,41 @@ const Forest: React.FC<ForestProps> = ({
                     </ProjectStats>
                   )
                 )}
-                {(seasonProjectSpecies.length > 0 || seasonProjectUrl) && (
+                {(gifts ||
+                  seasonProjectSpecies.length > 0 ||
+                  seasonProjectUrl) && (
                   <ProjectFooter>
-                    {forestSpecies.length > 0 ? (
+                    {gifts ? (
+                      <>
+                        <GiftIntro data-testid="campaign-gifts-intro">
+                          {t.forestGiftIntro}
+                        </GiftIntro>
+                        <SpeciesDetailList data-testid="campaign-gifts">
+                          {gifts.map((gift) => (
+                            <SpeciesRow
+                              data-testid={`gift-${gift.kind}`}
+                              key={gift.kind}
+                            >
+                              <SpeciesLabel>
+                                {gift.kind === "owner"
+                                  ? t.forestGiftOwnerLabel
+                                  : t.forestGiftMatchingLabel}
+                              </SpeciesLabel>
+                              <GiftLine>
+                                {gift.kind === "owner"
+                                  ? t.forestGiftOwnerNote
+                                  : t.forestGiftMatchingNote}
+                              </GiftLine>
+                              <GiftLine>
+                                {`${gift.trees} × `}
+                                <SpeciesLatin>{gift.species}</SpeciesLatin>
+                                {` · ${gift.country} · ${gift.co2Kg} kg CO\u2082 ${t.co2LifetimeSuffix} · ${t.forestGiftCertificate(gift.certificate)}`}
+                              </GiftLine>
+                            </SpeciesRow>
+                          ))}
+                        </SpeciesDetailList>
+                      </>
+                    ) : forestSpecies.length > 0 ? (
                       <SpeciesDetailList data-testid="species-detail">
                         {forestSpecies.map((species, index) => (
                           <SpeciesRow key={species.label}>
@@ -1572,21 +1627,34 @@ const Forest: React.FC<ForestProps> = ({
                     )}
                   </ProjectFooter>
                 )}
+                {showMkussuCampaign && (
+                  <EarlierCampaign data-testid="previous-campaign">
+                    {t.forestPreviousCampaignLead}{" "}
+                    <EarlierCampaignLink
+                      href={MKUSSU_CAMPAIGN.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {MKUSSU_CAMPAIGN.name}
+                    </EarlierCampaignLink>
+                    {` · ${MKUSSU_CAMPAIGN.meta} · ${MKUSSU_CAMPAIGN.trees} ${resolvedTreesLabel} · ${formatCo2Tonnes(MKUSSU_CAMPAIGN.co2Kg, locale)} CO\u2082`}
+                  </EarlierCampaign>
+                )}
                 {showEarlierCampaign && (
-                  <EarlierCampaign data-testid="earlier-campaign">
+                  <EarlierCampaign
+                    $follows={showMkussuCampaign}
+                    data-testid="earlier-campaign"
+                  >
                     {t.forestEarlierCampaignLead}{" "}
                     <EarlierCampaignLink
-                      href={EARLIER_CAMPAIGN_PROJECT_URL}
+                      href={JAVA_CAMPAIGN.url}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
                       {earlierProject.name}
                     </EarlierCampaignLink>
                     {" · "}
-                    {t.forestEarlierCampaignTrees(
-                      EARLIER_CAMPAIGN_FEEDBACK_TREES,
-                    )}
-                    .
+                    {t.forestEarlierCampaignTrees(JAVA_CAMPAIGN.feedbackTrees)}.
                   </EarlierCampaign>
                 )}
               </ProjectPanel>

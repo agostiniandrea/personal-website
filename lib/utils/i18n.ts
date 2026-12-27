@@ -7,6 +7,8 @@ const strings = {
     christmasForestAria: "Christmas Forest 2026 progress",
     christmasForestBody:
       "This December the Forest grows in two ways: one tree I plant myself every day, and two trees for every meaningful contribution. Together they carry the forest towards the Christmas goal.",
+    christmasForestBodyDream:
+      "These past weeks the Forest grew in two ways: one tree I plant myself every day, and two trees for every meaningful contribution. Together, and thanks to everyone who took part, they carried the forest past the Dream Goal.",
     christmasForestBodyReached:
       "This December the Forest grows in two ways: one tree I plant myself every day, and two trees for every meaningful contribution. Together they carried the forest past the Christmas goal, and now they carry it towards the Christmas Dream.",
     christmasForestCelebrateTitle: (goal: number) =>
@@ -15,6 +17,10 @@ const strings = {
     christmasForestDreamLegend: (goal: number) => `${goal} trees: Dream Goal`,
     christmasForestDreamNote: (goal: number) => `Dream Goal: ${goal}`,
     christmasForestDreamReached: "Dream Goal reached. Thank you.",
+    christmasForestDreamSupport: (dream: number) =>
+      `Together, we’ve grown beyond our ${dream}-tree dream goal. And we’re just getting started.`,
+    christmasForestDreamTitle: (dream: number) =>
+      `${dream} Trees. One Growing Community.`,
     christmasForestFinalPush: (count: number) =>
       count === 1
         ? "Let’s make that final tree happen!"
@@ -30,7 +36,7 @@ const strings = {
       `Next stop: ${dream} – Christmas Dream.`,
     christmasForestNote:
       "Live count from Tree-Nation: only trees already planted are counted.",
-    christmasForestPeriod: "1–25 December",
+    christmasForestPeriod: "1 December – 6 January",
     christmasForestReachedShort: "Reached",
     christmasForestToGo: (count: number) =>
       `${count} ${count === 1 ? "tree" : "trees"} to go`,
@@ -67,6 +73,20 @@ const strings = {
        project list does. */
     forestEarlierCampaignLead: "Earlier campaign: supported through",
     forestEarlierCampaignTrees: (count: number) => `${count} feedback trees`,
+    /* The two plantings of the current campaign. The owner's is a gift made
+       for them, not something they paid for; the second is mine. */
+    forestGiftCertificate: (id: string) => `Tree-Nation certificate ${id}`,
+    forestGiftIntro:
+      "Your feedback grows a forest. For every contribution, I also plant trees myself to make the impact grow further.",
+    forestGiftMatchingLabel: "Personal matching gift",
+    forestGiftMatchingNote:
+      "My own additional planting, matching the feedback owner’s gift.",
+    forestGiftOwnerLabel: "Feedback owner gift",
+    forestGiftOwnerNote:
+      "Planted as a thank-you, dedicated to the person who sent the feedback.",
+    /* A closed campaign, named for what it was. Its name is fixed text, so it
+       reads the same as the day it ended. */
+    forestPreviousCampaignLead: "Earlier campaign:",
     forestHeading:
       "This portfolio grows through feedback, research and iteration.",
     forestWaysByMe: "Planted by me",
@@ -163,6 +183,8 @@ const strings = {
     christmasForestAria: "Avanzamento di Christmas Forest 2026",
     christmasForestBody:
       "A dicembre la Forest cresce in due modi: un albero che pianto io ogni giorno e due alberi per ogni contributo significativo. Insieme portano la foresta verso l’obiettivo di Natale.",
+    christmasForestBodyDream:
+      "In queste settimane la Forest è cresciuta in due modi: un albero che pianto io ogni giorno e due alberi per ogni contributo significativo. Insieme, e grazie a tutti quelli che hanno partecipato, hanno portato la foresta oltre l’obiettivo sogno.",
     christmasForestBodyReached:
       "A dicembre la Forest cresce in due modi: un albero che pianto io ogni giorno e due alberi per ogni contributo significativo. Insieme hanno portato la foresta oltre l’obiettivo di Natale, e ora la portano verso il Sogno di Natale.",
     christmasForestCelebrateTitle: (goal: number) =>
@@ -172,6 +194,10 @@ const strings = {
       `${goal} alberi: obiettivo sogno`,
     christmasForestDreamNote: (goal: number) => `Obiettivo sogno: ${goal}`,
     christmasForestDreamReached: "Obiettivo sogno raggiunto. Grazie.",
+    christmasForestDreamSupport: (dream: number) =>
+      `Insieme siamo andati oltre il nostro sogno di ${dream} alberi. E siamo solo all’inizio.`,
+    christmasForestDreamTitle: (dream: number) =>
+      `${dream} alberi. Una comunità che cresce.`,
     christmasForestFinalPush: (count: number) =>
       count === 1
         ? "Facciamo succedere quest’ultimo albero!"
@@ -187,7 +213,7 @@ const strings = {
       `Prossima tappa: ${dream} – Sogno di Natale.`,
     christmasForestNote:
       "Conteggio live da Tree-Nation: contano solo gli alberi già piantati.",
-    christmasForestPeriod: "1–25 dicembre",
+    christmasForestPeriod: "1 dicembre – 6 gennaio",
     christmasForestReachedShort: "Raggiunto",
     christmasForestToGo: (count: number) =>
       count === 1 ? "Manca 1 albero" : `Mancano ${count} alberi`,
@@ -222,6 +248,20 @@ const strings = {
     forestEarlierCampaignLead: "Campagna precedente: sostenuta attraverso",
     forestEarlierCampaignTrees: (count: number) =>
       `${count} alberi da feedback`,
+    /* The two plantings of the current campaign. The owner's is a gift made
+       for them, not something they paid for; the second is mine. */
+    forestGiftCertificate: (id: string) => `Certificato Tree-Nation ${id}`,
+    forestGiftIntro:
+      "Il tuo feedback fa crescere una foresta. Per ogni contributo pianto anch’io degli alberi, per far crescere ancora di più l’impatto.",
+    forestGiftMatchingLabel: "Il mio regalo di abbinamento",
+    forestGiftMatchingNote:
+      "Una mia piantumazione in più, che abbina il regalo per chi ha lasciato il feedback.",
+    forestGiftOwnerLabel: "Regalo per chi lascia il feedback",
+    forestGiftOwnerNote:
+      "Piantati come ringraziamento, dedicati a chi ha inviato il feedback.",
+    /* A closed campaign, named for what it was. Its name is fixed text, so it
+       reads the same as the day it ended. */
+    forestPreviousCampaignLead: "Campagna precedente:",
     forestHeading:
       "Questo portfolio cresce grazie a feedback, ricerca e iterazione.",
     forestWaysByMe: "Piantato da me",

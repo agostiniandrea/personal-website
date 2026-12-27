@@ -275,6 +275,9 @@ const ChristmasForest: React.FC<ChristmasForestProps> = ({
   );
 
   const goalReached = progress.status === "goal-reached";
+  /* Past 400 the campaign turns from a countdown into a thank-you: the same
+     celebration block, now about the community, with nothing left to chase. */
+  const dreamReached = progress.status === "dream-reached";
 
   return (
     <Card data-testid="christmas-forest">
@@ -287,9 +290,27 @@ const ChristmasForest: React.FC<ChristmasForestProps> = ({
       </Header>
 
       <Body>
-        {goalReached ? t.christmasForestBodyReached : t.christmasForestBody}
+        {dreamReached
+          ? t.christmasForestBodyDream
+          : goalReached
+            ? t.christmasForestBodyReached
+            : t.christmasForestBody}
       </Body>
-      {goalReached ? (
+      {dreamReached ? (
+        <Celebration data-testid="christmas-forest-dream-celebration">
+          <Badge aria-hidden="true">
+            <Check size={20} strokeWidth={3} />
+          </Badge>
+          <CelebrationText>
+            <CelebrationTitle>
+              {t.christmasForestDreamTitle(CHRISTMAS_FOREST.dreamGoal)}
+            </CelebrationTitle>
+            <NextStop>
+              {t.christmasForestDreamSupport(CHRISTMAS_FOREST.dreamGoal)}
+            </NextStop>
+          </CelebrationText>
+        </Celebration>
+      ) : goalReached ? (
         <Celebration data-testid="christmas-forest-celebration">
           <Badge aria-hidden="true">
             <Check size={20} strokeWidth={3} />

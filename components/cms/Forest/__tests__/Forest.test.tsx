@@ -1,6 +1,6 @@
 import { useRouter } from "next/router";
 
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import { blockBrowserStorage } from "@test-utils/blockBrowserStorage";
@@ -1013,6 +1013,177 @@ describe("Forest", () => {
 
       expect(submittedBody().prolific).toEqual(PROLIFIC_SESSION);
       expect(submittedBody().environment).toMatchObject({ os: "iOS" });
+    });
+  });
+
+  describe("the current campaign and the campaign history", () => {
+    const UPDATES_URL =
+      "https://tree-nation.com/projects/plant-to-stop-poverty/updates";
+    const current = {
+      ...defaultForest,
+      seasonProjectName: "Plant to Stop Poverty",
+      seasonProjectMeta: "Tanzania · Reforestation",
+      seasonProjectUrl: UPDATES_URL,
+      seasonProjectSpecies: ["Trichilia emetica", "Artocarpus heterophyllus"],
+    };
+    const indonesia = {
+      id: 692,
+      name: "Community Reforestation in Indonesia",
+      slug: "community-reforestation-in-java-1",
+      country: "ID",
+      trees: 19,
+    };
+
+    it("sends the campaign link to the Tree-Nation updates page, still clickable", () => {
+      renderWithTheme(<Forest {...current} />);
+      const link = within(screen.getByTestId("season-project")).getByRole(
+        "link",
+        { name: /View project/ },
+      );
+      expect(link).toHaveAttribute("href", UPDATES_URL);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+    });
+
+    it("connects feedback to the planting in one sentence", () => {
+      renderWithTheme(<Forest {...current} />);
+      expect(screen.getByTestId("campaign-gifts-intro")).toHaveTextContent(
+        "Your feedback grows a forest. For every contribution, I also plant trees myself to make the impact grow further.",
+      );
+    });
+
+    it("tells the two gifts apart by name and by purpose", () => {
+      renderWithTheme(<Forest {...current} />);
+      const owner = screen.getByTestId("gift-owner");
+      const matching = screen.getByTestId("gift-matching");
+
+      expect(owner).toHaveTextContent("Feedback owner gift");
+      expect(owner).toHaveTextContent(
+        "dedicated to the person who sent the feedback",
+      );
+      expect(matching).toHaveTextContent("Personal matching gift");
+      expect(matching).toHaveTextContent(
+        "My own additional planting, matching the feedback owner’s gift.",
+      );
+    });
+
+    it("keeps each species with its own certificate", () => {
+      renderWithTheme(<Forest {...current} />);
+      const owner = screen.getByTestId("gift-owner");
+      const matching = screen.getByTestId("gift-matching");
+
+      expect(owner).toHaveTextContent("5 × Trichilia emetica");
+      expect(owner).toHaveTextContent("Tanzania");
+      expect(owner).toHaveTextContent("500 kg CO₂");
+      expect(owner).toHaveTextContent("Tree-Nation certificate 10069506");
+      expect(owner).not.toHaveTextContent("10069510");
+      expect(owner).not.toHaveTextContent("Artocarpus");
+
+      expect(matching).toHaveTextContent("5 × Artocarpus heterophyllus");
+      expect(matching).toHaveTextContent("Tanzania");
+      expect(matching).toHaveTextContent("500 kg CO₂");
+      expect(matching).toHaveTextContent("Tree-Nation certificate 10069510");
+      expect(matching).not.toHaveTextContent("10069506");
+      expect(matching).not.toHaveTextContent("Trichilia");
+    });
+
+    it("never says the contributor paid for the trees", () => {
+      renderWithTheme(<Forest {...current} />);
+      expect(screen.getByTestId("campaign-gifts")).not.toHaveTextContent(
+        /\b(paid|pay|your money|you fund)\b/i,
+      );
+    });
+
+    it("labels the project as the current one", () => {
+      renderWithTheme(<Forest {...current} />);
+      expect(screen.getByText("Current feedback project")).toBeInTheDocument();
+    });
+
+    it("keeps campaigns 1 and 2 as history under the current one", () => {
+      renderWithTheme(<Forest {...current} forestProjects={[indonesia]} />);
+
+      const mkussu = screen.getByTestId("previous-campaign");
+      expect(mkussu).toHaveTextContent(
+        "Earlier campaign: Replanting the burnt Mkussu Forest · Tanzania · Mangrove restoration · 10 trees · 1 t CO₂",
+      );
+      expect(
+        within(mkussu).getByRole("link", {
+          name: "Replanting the burnt Mkussu Forest",
+        }),
+      ).toHaveAttribute(
+        "href",
+        "https://tree-nation.com/projects/replanting-the-burnt-mkussu-forest",
+      );
+
+      const java = screen.getByTestId("earlier-campaign");
+      expect(java).toHaveTextContent(
+        "Earlier campaign: supported through Community Reforestation in Indonesia · 18 feedback trees.",
+      );
+      expect(
+        within(java).getByRole("link", {
+          name: "Community Reforestation in Indonesia",
+        }),
+      ).toHaveAttribute(
+        "href",
+        "https://tree-nation.com/projects/community-reforestation-in-java-1",
+      );
+    });
+
+    it("keeps the history apart from the current campaign: the gifts are not in it", () => {
+      renderWithTheme(<Forest {...current} forestProjects={[indonesia]} />);
+      expect(screen.getByTestId("previous-campaign")).not.toHaveTextContent(
+        "certificate",
+      );
+      expect(screen.getByTestId("earlier-campaign")).not.toHaveTextContent(
+        "certificate",
+      );
+      expect(screen.getByTestId("season-project")).toContainElement(
+        screen.getByTestId("campaign-gifts"),
+      );
+    });
+
+    it("does not list Mkussu as history while the card is still on it", () => {
+      renderWithTheme(<Forest {...defaultForest} />);
+      expect(screen.queryByTestId("previous-campaign")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("campaign-gifts")).not.toBeInTheDocument();
+      expect(
+        screen.getByText("Replanting the burnt Mkussu Forest"),
+      ).toBeVisible();
+    });
+
+    it("shows no gifts for a project that has none", () => {
+      renderWithTheme(
+        <Forest
+          {...current}
+          seasonProjectName="Another project"
+          seasonProjectUrl="https://tree-nation.com/projects/another-project"
+        />,
+      );
+      expect(screen.queryByTestId("campaign-gifts")).not.toBeInTheDocument();
+    });
+
+    it("says it all in Italian too", () => {
+      mockUseRouter.mockReturnValue({ locale: "it" });
+      renderWithTheme(<Forest {...current} forestProjects={[indonesia]} />);
+
+      expect(screen.getByTestId("campaign-gifts-intro")).toHaveTextContent(
+        "Il tuo feedback fa crescere una foresta.",
+      );
+      expect(screen.getByTestId("gift-owner")).toHaveTextContent(
+        "Regalo per chi lascia il feedback",
+      );
+      expect(screen.getByTestId("gift-owner")).toHaveTextContent(
+        "Certificato Tree-Nation 10069506",
+      );
+      expect(screen.getByTestId("gift-matching")).toHaveTextContent(
+        "Il mio regalo di abbinamento",
+      );
+      expect(screen.getByTestId("gift-matching")).toHaveTextContent(
+        "Certificato Tree-Nation 10069510",
+      );
+      expect(screen.getByTestId("previous-campaign")).toHaveTextContent(
+        "Campagna precedente: Replanting the burnt Mkussu Forest",
+      );
     });
   });
 
