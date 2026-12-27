@@ -336,7 +336,7 @@ describe("Forest", () => {
       );
       const note = screen.getByTestId("earlier-campaign");
       expect(note).toHaveTextContent(
-        "Earlier campaign: supported through Community Reforestation in Indonesia · 18 feedback trees.",
+        "Earlier campaign: supported through Community Reforestation in Indonesia · 18 feedback trees · 6.75 t CO₂.",
       );
       // Tree-Nation's own count for the project (19) is not what is shown: it
       // includes a tree that was not planted for feedback.
@@ -381,7 +381,7 @@ describe("Forest", () => {
         <Forest {...defaultForest} forestProjects={[indonesia]} />,
       );
       expect(screen.getByTestId("earlier-campaign")).toHaveTextContent(
-        "Campagna precedente: sostenuta attraverso Community Reforestation in Indonesia · 18 alberi da feedback.",
+        "Campagna precedente: sostenuta attraverso Community Reforestation in Indonesia · 18 alberi da feedback · 6,75 t CO₂.",
       );
     });
   });
@@ -1117,7 +1117,7 @@ describe("Forest", () => {
 
       const java = screen.getByTestId("earlier-campaign");
       expect(java).toHaveTextContent(
-        "Earlier campaign: supported through Community Reforestation in Indonesia · 18 feedback trees.",
+        "Earlier campaign: supported through Community Reforestation in Indonesia · 18 feedback trees · 6.75 t CO₂.",
       );
       expect(
         within(java).getByRole("link", {

@@ -33,6 +33,9 @@ export const JAVA_CAMPAIGN = {
      that was not planted for feedback, and nothing in the data separates the
      two. */
   feedbackTrees: 18,
+  /* Lifetime CO₂ of those 18 trees (Sengon and Kadamba), as the card showed it
+     while the campaign was current: 6.75 t. */
+  co2Kg: 6750,
 } as const;
 
 /* Campaign 2: the project the card named until the third campaign began.
