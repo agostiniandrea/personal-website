@@ -39,7 +39,7 @@ const Panel = styled.section`
     `linear-gradient(
       112deg,
       ${theme.colors.surfaceRaised} 0%,
-      ${tint(theme.colors.highlight, 6, theme.colors.surfaceRaised)} 100%
+      ${tint(theme.colors.highlight, 3, theme.colors.surfaceRaised)} 100%
     )`};
   border: 1px solid ${({ theme }) => alpha(theme.colors.highlight, 34)};
   border-radius: ${({ theme }) => theme.radii.lg};
@@ -165,8 +165,14 @@ const DreamNote = styled.span`
   opacity: 0.8;
 `;
 
+/* A touch lighter than the body text: on the strip's green ground the plain
+   paragraph grey fell just under 4.5:1 in the dark theme. */
 const FigureLabel = styled.span`
-  color: ${({ theme }) => theme.colors.paragraph};
+  color: color-mix(
+    in srgb,
+    ${({ theme }) => theme.colors.paragraph} 85%,
+    ${({ theme }) => theme.colors.headline}
+  );
   font-size: ${({ theme }) => theme.fontSizes.sm};
 `;
 

@@ -67,6 +67,14 @@ export default function App({ Component, pageProps, router }: AppProps) {
      independent of the cookie-consent choice. See lib/utils/attribution.ts. */
   useAttributionCapture();
 
+  /* The server sets <html lang>; this keeps it right when the language
+     switch navigates on the client without a new document. */
+  useEffect(() => {
+    if (router.locale) {
+      document.documentElement.lang = router.locale;
+    }
+  }, [router.locale]);
+
   useEffect(() => {
     if (readConsent() === "accepted") {
       setGaConsent(true);
