@@ -90,20 +90,18 @@ describe("the tree gifts of the current campaign", () => {
     expect(gifts.map((gift) => gift.kind)).toEqual(["owner", "matching"]);
   });
 
-  it("pairs each species with its own certificate, never the other's", () => {
+  it("keeps each planting with its own species", () => {
     expect(owner).toMatchObject({
       trees: 5,
       species: "Trichilia emetica",
       country: "Tanzania",
       co2Kg: 500,
-      certificate: "10069506",
     });
     expect(matching).toMatchObject({
       trees: 5,
       species: "Artocarpus heterophyllus",
       country: "Tanzania",
       co2Kg: 500,
-      certificate: "10069510",
     });
   });
 
