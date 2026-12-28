@@ -68,15 +68,12 @@ export interface TreeGift {
   species: string;
   country: string;
   co2Kg: number;
-  /** The Tree-Nation certificate number of this planting, and only of it. */
-  certificate: string;
 }
 
 const STOP_POVERTY_SLUG = "plant-to-stop-poverty";
 
-/* Each certificate belongs to the species beside it. They are written next to
-   one another on purpose: swapping them is a one-line mistake, so a test pins
-   the pairs. */
+/* Each planting is its own species. They are written next to one another on
+   purpose: swapping them is a one-line mistake, so a test pins the pairs. */
 const STOP_POVERTY_GIFTS: readonly TreeGift[] = [
   {
     kind: "owner",
@@ -84,7 +81,6 @@ const STOP_POVERTY_GIFTS: readonly TreeGift[] = [
     species: "Trichilia emetica",
     country: "Tanzania",
     co2Kg: 500,
-    certificate: "10069506",
   },
   {
     kind: "matching",
@@ -92,7 +88,6 @@ const STOP_POVERTY_GIFTS: readonly TreeGift[] = [
     species: "Artocarpus heterophyllus",
     country: "Tanzania",
     co2Kg: 500,
-    certificate: "10069510",
   },
 ];
 

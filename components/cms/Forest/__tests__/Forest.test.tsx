@@ -1075,7 +1075,7 @@ describe("Forest", () => {
       );
     });
 
-    it("keeps each species with its own certificate", () => {
+    it("keeps each planting with its own species, without certificate numbers", () => {
       renderWithTheme(<Forest {...current} />);
       const owner = screen.getByTestId("gift-owner");
       const matching = screen.getByTestId("gift-matching");
@@ -1083,15 +1083,13 @@ describe("Forest", () => {
       expect(owner).toHaveTextContent("5 × Trichilia emetica");
       expect(owner).toHaveTextContent("Tanzania");
       expect(owner).toHaveTextContent("500 kg CO₂");
-      expect(owner).toHaveTextContent("Tree-Nation certificate 10069506");
-      expect(owner).not.toHaveTextContent("10069510");
+      expect(owner).not.toHaveTextContent(/certificate|10069506/i);
       expect(owner).not.toHaveTextContent("Artocarpus");
 
       expect(matching).toHaveTextContent("5 × Artocarpus heterophyllus");
       expect(matching).toHaveTextContent("Tanzania");
       expect(matching).toHaveTextContent("500 kg CO₂");
-      expect(matching).toHaveTextContent("Tree-Nation certificate 10069510");
-      expect(matching).not.toHaveTextContent("10069506");
+      expect(matching).not.toHaveTextContent(/certificate|10069510/i);
       expect(matching).not.toHaveTextContent("Trichilia");
     });
 
@@ -1187,13 +1185,13 @@ describe("Forest", () => {
         "Regalo per chi lascia il feedback",
       );
       expect(screen.getByTestId("gift-owner")).toHaveTextContent(
-        "Certificato Tree-Nation 10069506",
+        "5 × Trichilia emetica · Tanzania · 500 kg CO₂",
       );
       expect(screen.getByTestId("gift-matching")).toHaveTextContent(
         "Il mio regalo di abbinamento",
       );
       expect(screen.getByTestId("gift-matching")).toHaveTextContent(
-        "Certificato Tree-Nation 10069510",
+        "5 × Artocarpus heterophyllus · Tanzania · 500 kg CO₂",
       );
       expect(screen.getByTestId("earlier-campaigns")).toHaveTextContent(
         "Campagne precedenti",

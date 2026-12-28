@@ -72,7 +72,6 @@ const strings = {
     forestEarlierCampaignsLead: "Earlier campaigns",
     /* The two plantings of the current campaign. The owner's is a gift made
        for them, not something they paid for; the second is mine. */
-    forestGiftCertificate: (id: string) => `Tree-Nation certificate ${id}`,
     forestGiftIntro:
       "Your feedback grows a forest. For every contribution, I also plant trees myself to make the impact grow further.",
     forestGiftMatchingLabel: "Personal matching gift",
@@ -242,7 +241,6 @@ const strings = {
     forestEarlierCampaignsLead: "Campagne precedenti",
     /* The two plantings of the current campaign. The owner's is a gift made
        for them, not something they paid for; the second is mine. */
-    forestGiftCertificate: (id: string) => `Certificato Tree-Nation ${id}`,
     forestGiftIntro:
       "Il tuo feedback fa crescere una foresta. Per ogni contributo pianto anch’io degli alberi, per far crescere ancora di più l’impatto.",
     forestGiftMatchingLabel: "Il mio regalo di abbinamento",

@@ -1589,7 +1589,7 @@ const Forest: React.FC<ForestProps> = ({
                               <GiftLine>
                                 {`${gift.trees} × `}
                                 <SpeciesLatin>{gift.species}</SpeciesLatin>
-                                {` · ${gift.country} · ${gift.co2Kg} kg CO\u2082 ${t.co2LifetimeSuffix} · ${t.forestGiftCertificate(gift.certificate)}`}
+                                {` · ${gift.country} · ${gift.co2Kg} kg CO\u2082 ${t.co2LifetimeSuffix}`}
                               </GiftLine>
                             </SpeciesRow>
                           ))}
