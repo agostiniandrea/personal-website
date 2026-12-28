@@ -2,6 +2,7 @@ type Locale = "en" | "it";
 
 const strings = {
   en: {
+    accessibilityStatementLink: "Accessibility statement",
     businessKvkLabel: "KVK:",
     businessVatLabel: "VAT ID:",
     christmasForestAria: "Christmas Forest 2026 progress",
@@ -129,10 +130,12 @@ const strings = {
     forestTreesUnit: "trees",
     forestVerifiedLabel: "View the forest on Tree-Nation",
     footerSustainabilityBody:
-      "This website runs on renewable energy and supports global reforestation.",
-    footerSustainabilityLabel: "Sustainable by design",
+      "Powered by renewable energy, supporting reforestation, and designed to be accessible and inclusive.",
+    footerSustainabilityLabel: "Accessible & sustainable by design",
     goTo: (label: string) => `Go to ${label}`,
+    inclusionBadgeAlt: "Everyone is welcome here: inclusive website badge",
     journeyNow: "Now",
+    legalInformationLabel: "Legal information",
     mainNavigation: "Main navigation",
     mobileFeedbackNudgeBody: "One for you, one matched by me.",
     mobileFeedbackNudgeCta: "See how it grows",
@@ -171,6 +174,7 @@ const strings = {
     viewProject: (title: string) => `View project: ${title}`,
   },
   it: {
+    accessibilityStatementLink: "Accessibilità",
     businessKvkLabel: "KVK:",
     businessVatLabel: "Partita IVA:",
     christmasForestAria: "Avanzamento di Christmas Forest 2026",
@@ -307,10 +311,12 @@ const strings = {
     forestTreesUnit: "alberi",
     forestVerifiedLabel: "Vedi la foresta su Tree-Nation",
     footerSustainabilityBody:
-      "Questo sito funziona con energia rinnovabile e sostiene la riforestazione globale.",
-    footerSustainabilityLabel: "Sostenibile per scelta",
+      "Alimentato da energia rinnovabile, sostiene la riforestazione ed è progettato per essere accessibile e inclusivo.",
+    footerSustainabilityLabel: "Accessibile e sostenibile per scelta",
     goTo: (label: string) => `Vai a ${label}`,
+    inclusionBadgeAlt: "Qui tutti sono i benvenuti: badge per siti inclusivi",
     journeyNow: "Oggi",
+    legalInformationLabel: "Informazioni legali",
     mainNavigation: "Navigazione principale",
     mobileFeedbackNudgeBody: "Uno per te, uno lo aggiungo io.",
     mobileFeedbackNudgeCta: "Scopri come cresce",

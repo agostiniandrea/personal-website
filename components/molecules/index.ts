@@ -4,6 +4,7 @@ export { default as BusinessDetails } from "./BusinessDetails";
 export { default as CarbonBadge } from "./CarbonBadge";
 export { default as CookieBanner } from "./CookieBanner";
 export { Drawer, DrawerTopBar, Overlay } from "./Drawer";
+export { default as EveryoneIsWelcomeBadge } from "./EveryoneIsWelcomeBadge";
 export {
   ContextEyebrow,
   ContextSubtitle,

@@ -71,23 +71,30 @@ describe("SiteFooter", () => {
 
   it("renders no social links when socialLinks is empty", () => {
     renderWithTheme(<SiteFooter {...minimalSiteFooter} />);
-    // Only the Green Web badge, the business email and the privacy link remain.
+    // Only the two badges, the business email and the two legal links remain.
     const links = screen.queryAllByRole("link");
-    expect(links).toHaveLength(3);
-    expect(links[0]).toHaveAccessibleName(/green hosting/i);
-    expect(links[1]).toHaveAttribute("href", "mailto:a.agostini92@gmail.com");
-    expect(links[2]).toHaveAttribute("href", "/privacy");
+    expect(links).toHaveLength(5);
+    expect(links[0]).toHaveAccessibleName(/everyone is welcome/i);
+    expect(links[1]).toHaveAccessibleName(/green hosting/i);
+    expect(links[2]).toHaveAttribute("href", "mailto:a.agostini92@gmail.com");
+    expect(links[3]).toHaveAttribute("href", "/accessibility");
+    expect(links[4]).toHaveAttribute("href", "/privacy");
   });
 
-  it("shows the Climate Action label, then Green Web, in the badge row", () => {
+  it("shows Everyone Is Welcome, then Green Web, then the Climate Action label, in the badge row", () => {
     renderWithTheme(<SiteFooter {...defaultSiteFooter} />);
-    const climate = screen.getByTestId("tree-nation-offset-website");
+    const welcome = screen.getByRole("link", { name: /everyone is welcome/i });
     const green = screen.getByRole("link", { name: /green hosting/i });
+    const climate = screen.getByTestId("tree-nation-offset-website");
     const tagline = screen.getByText(/one component at a time/i);
 
     expect(climate.parentElement).toContainElement(green);
+    expect(climate.parentElement).toContainElement(welcome);
     expect(
-      climate.compareDocumentPosition(green) & Node.DOCUMENT_POSITION_FOLLOWING,
+      welcome.compareDocumentPosition(green) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      green.compareDocumentPosition(climate) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     // The tagline sits in the bottom row, not with the badges.
     expect(climate.parentElement).not.toContainElement(tagline);
@@ -161,16 +168,20 @@ describe("SiteFooter", () => {
 
     expect(screen.getByText(/sustainable by design/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/runs on renewable energy and supports global/i),
+      screen.getByText(
+        /powered by renewable energy, supporting reforestation/i,
+      ),
     ).toBeInTheDocument();
   });
 
   it("says the sustainability copy in English", () => {
     renderWithTheme(<SiteFooter {...defaultSiteFooter} />);
-    expect(screen.getByText("Sustainable by design")).toBeInTheDocument();
+    expect(
+      screen.getByText("Accessible & sustainable by design"),
+    ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "This website runs on renewable energy and supports global reforestation.",
+        "Powered by renewable energy, supporting reforestation, and designed to be accessible and inclusive.",
       ),
     ).toBeInTheDocument();
   });
@@ -178,12 +189,16 @@ describe("SiteFooter", () => {
   it("says the sustainability copy in Italian", () => {
     mockUseRouter.mockReturnValue({ locale: "it" });
     renderWithTheme(<SiteFooter {...defaultSiteFooter} />);
-    expect(screen.getByText("Sostenibile per scelta")).toBeInTheDocument();
+    expect(
+      screen.getByText("Accessibile e sostenibile per scelta"),
+    ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Questo sito funziona con energia rinnovabile e sostiene la riforestazione globale.",
+        "Alimentato da energia rinnovabile, sostiene la riforestazione ed è progettato per essere accessibile e inclusivo.",
       ),
     ).toBeInTheDocument();
-    expect(screen.queryByText("Sustainable by design")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Accessible & sustainable by design"),
+    ).not.toBeInTheDocument();
   });
 });
