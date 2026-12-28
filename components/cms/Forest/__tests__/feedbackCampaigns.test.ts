@@ -1,4 +1,5 @@
 import {
+  EARLIER_CAMPAIGNS,
   giftsForProject,
   JAVA_CAMPAIGN,
   MKUSSU_CAMPAIGN,
@@ -56,7 +57,11 @@ describe("the closed campaigns are kept exactly as they were", () => {
     expect(JAVA_CAMPAIGN).toEqual({
       slug: "community-reforestation-in-java-1",
       url: "https://tree-nation.com/projects/community-reforestation-in-java-1",
-      feedbackTrees: 18,
+      name: "Community Reforestation in Indonesia",
+      meta: "Indonesia · Tropical community reforestation",
+      metaIt: "Indonesia · Riforestazione tropicale di comunità",
+      month: "2026-08",
+      trees: 18,
       co2Kg: 3600,
     });
   });
@@ -67,6 +72,8 @@ describe("the closed campaigns are kept exactly as they were", () => {
       url: "https://tree-nation.com/projects/replanting-the-burnt-mkussu-forest",
       name: "Replanting the burnt Mkussu Forest",
       meta: "Tanzania · Mangrove restoration",
+      metaIt: "Tanzania · Ripristino delle mangrovie",
+      month: "2026-10",
       trees: 12,
       co2Kg: 1200,
       species: ["Mangrove Cannonball Tree", "Black Mangrove"],
@@ -83,20 +90,18 @@ describe("the tree gifts of the current campaign", () => {
     expect(gifts.map((gift) => gift.kind)).toEqual(["owner", "matching"]);
   });
 
-  it("pairs each species with its own certificate, never the other's", () => {
+  it("keeps each planting with its own species", () => {
     expect(owner).toMatchObject({
       trees: 5,
       species: "Trichilia emetica",
       country: "Tanzania",
       co2Kg: 500,
-      certificate: "10069506",
     });
     expect(matching).toMatchObject({
       trees: 5,
       species: "Artocarpus heterophyllus",
       country: "Tanzania",
       co2Kg: 500,
-      certificate: "10069510",
     });
   });
 
@@ -106,5 +111,16 @@ describe("the tree gifts of the current campaign", () => {
     expect(giftsForProject(MKUSSU_CAMPAIGN.slug)).toBeNull();
     expect(giftsForProject(JAVA_CAMPAIGN.slug)).toBeNull();
     expect(giftsForProject(undefined)).toBeNull();
+  });
+});
+
+describe("the earlier campaigns list", () => {
+  it("lists the closed campaigns newest first", () => {
+    expect(EARLIER_CAMPAIGNS.map((campaign) => campaign.slug)).toEqual([
+      MKUSSU_CAMPAIGN.slug,
+      JAVA_CAMPAIGN.slug,
+    ]);
+    const months = EARLIER_CAMPAIGNS.map((campaign) => campaign.month);
+    expect([...months].sort().reverse()).toEqual(months);
   });
 });

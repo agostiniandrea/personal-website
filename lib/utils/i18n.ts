@@ -68,14 +68,10 @@ const strings = {
     /* Describes what the card is, not which season it belongs to: the project
        feedback trees go to can change without the copy having to. */
     forestCurrentProjectLabel: "Current feedback project",
-    /* A past phase, named for what it was. The project name that follows comes
-       from Tree-Nation and is a link, so the line never says more than the
-       project list does. */
-    forestEarlierCampaignLead: "Earlier campaign: supported through",
-    forestEarlierCampaignTrees: (count: number) => `${count} feedback trees`,
+    /* The closed campaigns, listed under the current project. */
+    forestEarlierCampaignsLead: "Earlier campaigns",
     /* The two plantings of the current campaign. The owner's is a gift made
        for them, not something they paid for; the second is mine. */
-    forestGiftCertificate: (id: string) => `Tree-Nation certificate ${id}`,
     forestGiftIntro:
       "Your feedback grows a forest. For every contribution, I also plant trees myself to make the impact grow further.",
     forestGiftMatchingLabel: "Personal matching gift",
@@ -84,9 +80,6 @@ const strings = {
     forestGiftOwnerLabel: "Feedback owner gift",
     forestGiftOwnerNote:
       "Planted as a thank-you, dedicated to the person who sent the feedback.",
-    /* A closed campaign, named for what it was. Its name is fixed text, so it
-       reads the same as the day it ended. */
-    forestPreviousCampaignLead: "Earlier campaign:",
     forestHeading:
       "This portfolio grows through feedback, research and iteration.",
     forestWaysByMe: "Planted by me",
@@ -245,12 +238,9 @@ const strings = {
     forestCtaBody:
       "Ogni contributo significativo può dare forma al portfolio. I feedback della community fanno crescere due alberi veri — uno dedicato a te, uno che aggiungo io.",
     forestCurrentProjectLabel: "Progetto attuale dei feedback",
-    forestEarlierCampaignLead: "Campagna precedente: sostenuta attraverso",
-    forestEarlierCampaignTrees: (count: number) =>
-      `${count} alberi da feedback`,
+    forestEarlierCampaignsLead: "Campagne precedenti",
     /* The two plantings of the current campaign. The owner's is a gift made
        for them, not something they paid for; the second is mine. */
-    forestGiftCertificate: (id: string) => `Certificato Tree-Nation ${id}`,
     forestGiftIntro:
       "Il tuo feedback fa crescere una foresta. Per ogni contributo pianto anch’io degli alberi, per far crescere ancora di più l’impatto.",
     forestGiftMatchingLabel: "Il mio regalo di abbinamento",
@@ -259,9 +249,6 @@ const strings = {
     forestGiftOwnerLabel: "Regalo per chi lascia il feedback",
     forestGiftOwnerNote:
       "Piantati come ringraziamento, dedicati a chi ha inviato il feedback.",
-    /* A closed campaign, named for what it was. Its name is fixed text, so it
-       reads the same as the day it ended. */
-    forestPreviousCampaignLead: "Campagna precedente:",
     forestHeading:
       "Questo portfolio cresce grazie a feedback, ricerca e iterazione.",
     forestWaysByMe: "Piantato da me",
