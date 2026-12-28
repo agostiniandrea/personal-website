@@ -213,6 +213,52 @@ describe("MobileNav", () => {
       );
     });
 
+    it("opens another page from a link in the sheet at the top, not at the old scroll position", async () => {
+      const user = userEvent.setup();
+      Object.defineProperty(window, "scrollY", {
+        configurable: true,
+        value: 500,
+        writable: true,
+      });
+      renderWithTheme(<MobileNav />);
+      await user.click(screen.getByRole("button", { name: "More" }));
+      (window.scrollTo as jest.Mock).mockClear();
+      // What Next does for a link such as /privacy: the address changes
+      // first, then the sheet goes away with the old page.
+      window.history.pushState(null, "", "/privacy");
+      await user.keyboard("{Escape}");
+      expect(window.scrollTo).toHaveBeenCalledWith(
+        expect.objectContaining({ top: 0 }),
+      );
+      expect(window.scrollTo).not.toHaveBeenCalledWith(
+        expect.objectContaining({ top: 500 }),
+      );
+    });
+
+    it("closes the sheet and lands on the top when a link points at the page already open", async () => {
+      const user = userEvent.setup();
+      window.history.replaceState(null, "", "/privacy");
+      Object.defineProperty(window, "scrollY", {
+        configurable: true,
+        value: 500,
+        writable: true,
+      });
+      renderWithTheme(<MobileNav standalone />);
+      await user.click(screen.getByRole("button", { name: "More" }));
+      (window.scrollTo as jest.Mock).mockClear();
+      const stop = (event: MouseEvent) => event.preventDefault();
+      document.addEventListener("click", stop);
+      await user.click(screen.getByRole("link", { name: "Privacy policy" }));
+      document.removeEventListener("click", stop);
+      expect(screen.queryByTestId("more-sheet")).not.toBeInTheDocument();
+      expect(window.scrollTo).toHaveBeenCalledWith(
+        expect.objectContaining({ top: 0 }),
+      );
+      expect(window.scrollTo).not.toHaveBeenCalledWith(
+        expect.objectContaining({ top: 500 }),
+      );
+    });
+
     it("marks More as current while open and leaves Experience to Story", async () => {
       const user = userEvent.setup();
       renderWithTheme(<MobileNav />);
@@ -287,13 +333,27 @@ describe("MobileNav", () => {
         delete window.gtag;
       });
 
-      it("lists LinkedIn, GitHub and Email with their real hrefs", async () => {
+      const emailAddress = "a.agostini92@gmail.com";
+
+      it("lists LinkedIn and GitHub as buttons with their real hrefs", async () => {
         const { sheet } = await openSheet();
-        socialLinks.forEach(({ label, url }) => {
-          const link = within(sheet).getByRole("link", { name: label });
-          expect(link).toHaveAttribute("href", url);
-          expect(link).toBeVisible();
-        });
+        socialLinks
+          .filter(({ url }) => !url.startsWith("mailto:"))
+          .forEach(({ label, url }) => {
+            const link = within(sheet).getByRole("link", { name: label });
+            expect(link).toHaveAttribute("href", url);
+            expect(link).toBeVisible();
+          });
+      });
+
+      it("shows the email once, as the address link, not as a button too", async () => {
+        const { sheet } = await openSheet();
+        expect(
+          within(sheet).queryByRole("link", { name: "Email" }),
+        ).not.toBeInTheDocument();
+        expect(
+          within(sheet).getByRole("link", { name: emailAddress, hidden: true }),
+        ).toHaveAttribute("href", `mailto:${emailAddress}`);
       });
 
       it("opens web profiles in a new tab, but never mailto: links", async () => {
@@ -303,7 +363,10 @@ describe("MobileNav", () => {
           expect(link).toHaveAttribute("target", "_blank");
           expect(link).toHaveAttribute("rel", "noopener noreferrer");
         });
-        const email = within(sheet).getByRole("link", { name: "Email" });
+        const email = within(sheet).getByRole("link", {
+          name: emailAddress,
+          hidden: true,
+        });
         expect(email).not.toHaveAttribute("target");
         expect(email).not.toHaveAttribute("rel");
       });
@@ -330,8 +393,10 @@ describe("MobileNav", () => {
         };
         document.addEventListener("click", record);
 
-        for (const { label } of socialLinks) {
-          await user.click(within(sheet).getByRole("link", { name: label }));
+        for (const name of ["LinkedIn", "GitHub", emailAddress]) {
+          await user.click(
+            within(sheet).getByRole("link", { name, hidden: true }),
+          );
         }
         document.removeEventListener("click", record);
 
@@ -349,7 +414,9 @@ describe("MobileNav", () => {
         document.addEventListener("click", stop);
 
         await user.click(within(sheet).getByRole("link", { name: "GitHub" }));
-        await user.click(within(sheet).getByRole("link", { name: "Email" }));
+        await user.click(
+          within(sheet).getByRole("link", { name: emailAddress, hidden: true }),
+        );
         document.removeEventListener("click", stop);
 
         expect(window.gtag).toHaveBeenCalledWith(

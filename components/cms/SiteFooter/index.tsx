@@ -6,6 +6,7 @@ import BrandLogo from "@components/atoms/BrandLogo";
 import { Container, Flex, Link, Text } from "@components/ions";
 import {
   BusinessDetails,
+  EveryoneIsWelcomeBadge,
   GreenWebBadge,
   LeafIcon,
   TreeNationLabel,
@@ -133,15 +134,17 @@ const SustainabilityLabel = styled.p`
   text-transform: uppercase;
 `;
 
-/* The credentials sit in one row and wrap, never overflow. Each keeps its own
-   natural size and aspect ratio (the Tree-Nation label is drawn by their
-   script, Green Web is a fixed 200 × 95 image), so nothing is stretched or
+/* The credentials sit in one row and wrap, never overflow. They read as a
+   short story, people → technology → impact: Everyone Is Welcome, Green
+   Hosting, Climate Action. Each keeps its own natural size and aspect ratio
+   (the Tree-Nation label is drawn by their script, Green Web is a fixed
+   200 × 95 image, Everyone Is Welcome a square), so nothing is stretched or
    cropped; they are only centred in the row. */
 const BadgesRow = styled.div`
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: ${toSpacing("lg")} ${toSpacing("xl")};
+  gap: ${toSpacing("lg")};
   justify-content: center;
 
   @media (min-width: ${BREAKPOINTS.tablet}) {
@@ -251,8 +254,9 @@ const SiteFooter: React.FC<SiteFooterProps> = ({
           </SustainabilityIntro>
 
           <BadgesRow>
-            <ClimateActionCredential type="offset-website" />
+            <EveryoneIsWelcomeBadge />
             <GreenWebBadge />
+            <ClimateActionCredential type="offset-website" />
           </BadgesRow>
         </SustainabilityRow>
 

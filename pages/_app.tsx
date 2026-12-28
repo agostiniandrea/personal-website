@@ -18,6 +18,7 @@ import { useAttributionCapture } from "@lib/utils/attribution";
 import { readConsent } from "@lib/utils/consent";
 import { useI18n } from "@lib/utils/i18n";
 import { useProlificCapture } from "@lib/utils/prolific";
+import { useScrollToTopOnSamePageLink } from "@lib/utils/samePageLink";
 import { SeasonProvider } from "@lib/utils/season";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -66,6 +67,10 @@ export default function App({ Component, pageProps, router }: AppProps) {
   /* Same for the campaign (UTM) tags: first touch, sessionStorage only, and
      independent of the cookie-consent choice. See lib/utils/attribution.ts. */
   useAttributionCapture();
+
+  /* A link to the page you are already on goes to its top: the router does
+     nothing for it, so without this the click seems to do nothing. */
+  useScrollToTopOnSamePageLink();
 
   /* The server sets <html lang>; this keeps it right when the language
      switch navigates on the client without a new document. */

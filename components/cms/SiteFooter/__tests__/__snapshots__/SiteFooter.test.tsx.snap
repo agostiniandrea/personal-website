@@ -21,7 +21,7 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
   flex-wrap: wrap;
 }
 
-.c24 {
+.c26 {
   color: var(--color-highlight);
   font-size: 1rem;
   line-height: 1;
@@ -29,7 +29,7 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
   transition: color 0.2s ease-in-out;
 }
 
-.c24:focus-visible {
+.c26:focus-visible {
   outline: 2px solid var(--color-highlight);
   outline-offset: 2px;
 }
@@ -42,7 +42,7 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
   padding: 0;
 }
 
-.c19 {
+.c21 {
   align-items: center;
   color: var(--color-paragraph);
   display: flex;
@@ -59,44 +59,44 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
   text-align: center;
 }
 
-.c20 {
+.c22 {
   align-items: center;
   display: contents;
   flex-wrap: wrap;
   justify-content: center;
 }
 
-.c20:not(:last-child)>:last-child::after {
+.c22:not(:last-child)>:last-child::after {
   content: "·";
   content: "·"/"";
   margin: 0 0.75em;
   opacity: 0.6;
 }
 
-.c21:not(:last-child)::after {
+.c23:not(:last-child)::after {
   content: "·";
   content: "·"/"";
   margin: 0 0.75em;
   opacity: 0.6;
 }
 
-.c22 {
+.c24 {
   white-space: nowrap;
 }
 
-.c23 {
+.c25 {
   color: inherit;
   font-weight: inherit;
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
-.c23:focus-visible {
+.c25:focus-visible {
   outline: 2px solid var(--color-highlight);
   outline-offset: 2px;
 }
 
-.c25 {
+.c27 {
   color: inherit;
   font-size: inherit;
   font-weight: inherit;
@@ -105,21 +105,41 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
   text-underline-offset: 0.15em;
 }
 
-.c13 {
+.c27:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 2px;
+}
+
+.c28 {
+  font-weight: 500;
+}
+
+.c10 {
   display: inline-flex;
   line-height: 0;
 }
 
-.c14 {
+.c11 {
+  display: block;
+  height: 3.5625rem;
+  width: auto;
+}
+
+.c12 {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.c13 {
   height: auto;
   width: 120px;
 }
 
-.c10 {
+.c14 {
   min-height: 3.5rem;
 }
 
-.c12 {
+.c16 {
   align-items: center;
   display: flex;
 }
@@ -183,16 +203,16 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 1.5rem;
+  gap: 1rem;
   justify-content: center;
 }
 
-.c11 {
+.c15 {
   align-items: center;
   display: flex;
 }
 
-.c15 {
+.c17 {
   align-items: center;
   display: flex;
   flex-direction: column;
@@ -200,20 +220,20 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
   text-align: center;
 }
 
-.c18 {
+.c20 {
   border-top: 1px solid rgba(128, 128, 128, 0.12);
   margin-top: 1rem;
   padding-top: 1rem;
 }
 
-.c16 {
+.c18 {
   align-items: center;
   display: flex;
   flex-shrink: 0;
   gap: 0.5rem;
 }
 
-.c17 {
+.c19 {
   display: block;
   height: 2rem;
   width: auto;
@@ -266,25 +286,25 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
 }
 
 @media (hover: hover) {
-  .c24:hover {
+  .c26:hover {
     color: var(--color-tertiary);
   }
 }
 
 @media (max-width: 899.99px) {
-  .c19 {
+  .c21 {
     font-size: 0.75rem;
   }
 }
 
 @media (hover: hover) {
-  .c23:hover {
+  .c25:hover {
     color: var(--color-highlight);
   }
 }
 
 @media (hover: hover) {
-  .c25:hover {
+  .c27:hover {
     color: var(--color-highlight);
   }
 }
@@ -346,7 +366,7 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
 }
 
 @media (min-width: 900px) {
-  .c15 {
+  .c17 {
     flex-direction: row;
     justify-content: space-between;
     text-align: left;
@@ -402,24 +422,56 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
                 d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"
               />
             </svg>
-            Sustainable by design
+            Accessible & sustainable by design
           </p>
           <p
             class="c8"
             style="color: var(--color-paragraph);"
           >
-            This website runs on renewable energy and supports global reforestation.
+            Powered by renewable energy, supporting reforestation, and designed to be accessible and inclusive.
           </p>
         </div>
         <div
           class="c9"
         >
+          <a
+            class="c10"
+            href="https://everyoneiswelcome.club/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <img
+              alt="Everyone is welcome here: inclusive website badge"
+              class="c11"
+              decoding="async"
+              height="57"
+              loading="lazy"
+              src="/everyone-is-welcome.svg"
+              width="57"
+            />
+          </a>
+          <a
+            class="c12"
+            href="https://www.thegreenwebfoundation.org/green-web-check/?url=agostiniandrea.dev"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <img
+              alt="This website runs on green hosting – verified by thegreenwebfoundation.org"
+              class="c13"
+              decoding="async"
+              height="95"
+              loading="lazy"
+              src="/assets/green-hosting-badge.png"
+              width="200"
+            />
+          </a>
           <div
-            class="c10 c11"
+            class="c14 c15"
             data-testid="tree-nation-offset-website"
           >
             <div
-              class="c12"
+              class="c16"
             >
               <div
                 data-lang="en"
@@ -429,36 +481,20 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
               />
             </div>
           </div>
-          <a
-            class="c13"
-            href="https://www.thegreenwebfoundation.org/green-web-check/?url=agostiniandrea.dev"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <img
-              alt="This website runs on green hosting – verified by thegreenwebfoundation.org"
-              class="c14"
-              decoding="async"
-              height="95"
-              loading="lazy"
-              src="/assets/green-hosting-badge.png"
-              width="200"
-            />
-          </a>
         </div>
       </div>
       <div
-        class="c15"
+        class="c17"
       >
         <div
-          class="c16"
+          class="c18"
         >
           <span
             aria-hidden="true"
           >
             <svg
               aria-label="Andrea Agostini"
-              class="c17"
+              class="c19"
               focusable="false"
               role="img"
               viewBox="166.5 259.8 707 495.5"
@@ -517,21 +553,21 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
         </div>
       </div>
       <div
-        class="c18"
+        class="c20"
       >
         <address
-          class="c19"
+          class="c21"
         >
           <span
-            class="c20"
+            class="c22"
           >
             <span
-              class="c21 c22"
+              class="c23 c24"
             >
               Andrea Agostini
             </span>
             <span
-              class="c21"
+              class="c23"
             >
               Piet Heinstraat 12
               , 
@@ -543,13 +579,13 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
             </span>
           </span>
           <span
-            class="c20"
+            class="c22"
           >
             <span
-              class="c21 c22"
+              class="c23 c24"
             >
               <a
-                class="c23"
+                class="c25"
                 href="mailto:a.agostini92@gmail.com"
               >
                 a.agostini92@gmail.com
@@ -557,27 +593,37 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
             </span>
           </span>
           <span
-            class="c20"
+            class="c22"
           >
             <span
-              class="c21 c22"
+              class="c23 c24"
             >
               KVK:
                
               86233858
             </span>
             <span
-              class="c21 c22"
+              class="c23 c24"
             >
               VAT ID:
                
               NL004214781B58
             </span>
             <span
-              class="c21 c22"
+              class="c23 c24"
             >
               <a
-                class="c24 c25"
+                class="c26 c27 c28"
+                href="/accessibility"
+              >
+                Accessibility statement
+              </a>
+            </span>
+            <span
+              class="c23 c24"
+            >
+              <a
+                class="c26 c27"
                 href="/privacy"
               >
                 Privacy policy
@@ -633,7 +679,7 @@ exports[`SiteFooter renders correctly with social links 1`] = `
   padding: 0;
 }
 
-.c23 {
+.c25 {
   align-items: center;
   color: var(--color-paragraph);
   display: flex;
@@ -650,44 +696,44 @@ exports[`SiteFooter renders correctly with social links 1`] = `
   text-align: center;
 }
 
-.c24 {
+.c26 {
   align-items: center;
   display: contents;
   flex-wrap: wrap;
   justify-content: center;
 }
 
-.c24:not(:last-child)>:last-child::after {
+.c26:not(:last-child)>:last-child::after {
   content: "·";
   content: "·"/"";
   margin: 0 0.75em;
   opacity: 0.6;
 }
 
-.c25:not(:last-child)::after {
+.c27:not(:last-child)::after {
   content: "·";
   content: "·"/"";
   margin: 0 0.75em;
   opacity: 0.6;
 }
 
-.c26 {
+.c28 {
   white-space: nowrap;
 }
 
-.c27 {
+.c29 {
   color: inherit;
   font-weight: inherit;
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
-.c27:focus-visible {
+.c29:focus-visible {
   outline: 2px solid var(--color-highlight);
   outline-offset: 2px;
 }
 
-.c28 {
+.c30 {
   color: inherit;
   font-size: inherit;
   font-weight: inherit;
@@ -696,21 +742,41 @@ exports[`SiteFooter renders correctly with social links 1`] = `
   text-underline-offset: 0.15em;
 }
 
-.c15 {
+.c30:focus-visible {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 2px;
+}
+
+.c31 {
+  font-weight: 500;
+}
+
+.c12 {
   display: inline-flex;
   line-height: 0;
 }
 
-.c16 {
+.c13 {
+  display: block;
+  height: 3.5625rem;
+  width: auto;
+}
+
+.c14 {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.c15 {
   height: auto;
   width: 120px;
 }
 
-.c12 {
+.c16 {
   min-height: 3.5rem;
 }
 
-.c14 {
+.c18 {
   align-items: center;
   display: flex;
 }
@@ -779,16 +845,16 @@ exports[`SiteFooter renders correctly with social links 1`] = `
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 1.5rem;
+  gap: 1rem;
   justify-content: center;
 }
 
-.c13 {
+.c17 {
   align-items: center;
   display: flex;
 }
 
-.c17 {
+.c19 {
   align-items: center;
   display: flex;
   flex-direction: column;
@@ -796,28 +862,28 @@ exports[`SiteFooter renders correctly with social links 1`] = `
   text-align: center;
 }
 
-.c18 {
+.c20 {
   color: var(--color-paragraph);
 }
 
-.c19:not(:last-child)::after {
+.c21:not(:last-child)::after {
   content: " ";
 }
 
-.c22 {
+.c24 {
   border-top: 1px solid rgba(128, 128, 128, 0.12);
   margin-top: 1rem;
   padding-top: 1rem;
 }
 
-.c20 {
+.c22 {
   align-items: center;
   display: flex;
   flex-shrink: 0;
   gap: 0.5rem;
 }
 
-.c21 {
+.c23 {
   display: block;
   height: 2rem;
   width: auto;
@@ -876,19 +942,19 @@ exports[`SiteFooter renders correctly with social links 1`] = `
 }
 
 @media (max-width: 899.99px) {
-  .c23 {
+  .c25 {
     font-size: 0.75rem;
   }
 }
 
 @media (hover: hover) {
-  .c27:hover {
+  .c29:hover {
     color: var(--color-highlight);
   }
 }
 
 @media (hover: hover) {
-  .c28:hover {
+  .c30:hover {
     color: var(--color-highlight);
   }
 }
@@ -950,7 +1016,7 @@ exports[`SiteFooter renders correctly with social links 1`] = `
 }
 
 @media (min-width: 900px) {
-  .c17 {
+  .c19 {
     flex-direction: row;
     justify-content: space-between;
     text-align: left;
@@ -1032,24 +1098,56 @@ exports[`SiteFooter renders correctly with social links 1`] = `
                 d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"
               />
             </svg>
-            Sustainable by design
+            Accessible & sustainable by design
           </p>
           <p
             class="c10"
             style="color: var(--color-paragraph);"
           >
-            This website runs on renewable energy and supports global reforestation.
+            Powered by renewable energy, supporting reforestation, and designed to be accessible and inclusive.
           </p>
         </div>
         <div
           class="c11"
         >
+          <a
+            class="c12"
+            href="https://everyoneiswelcome.club/"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <img
+              alt="Everyone is welcome here: inclusive website badge"
+              class="c13"
+              decoding="async"
+              height="57"
+              loading="lazy"
+              src="/everyone-is-welcome.svg"
+              width="57"
+            />
+          </a>
+          <a
+            class="c14"
+            href="https://www.thegreenwebfoundation.org/green-web-check/?url=agostiniandrea.dev"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <img
+              alt="This website runs on green hosting – verified by thegreenwebfoundation.org"
+              class="c15"
+              decoding="async"
+              height="95"
+              loading="lazy"
+              src="/assets/green-hosting-badge.png"
+              width="200"
+            />
+          </a>
           <div
-            class="c12 c13"
+            class="c16 c17"
             data-testid="tree-nation-offset-website"
           >
             <div
-              class="c14"
+              class="c18"
             >
               <div
                 data-lang="en"
@@ -1059,50 +1157,34 @@ exports[`SiteFooter renders correctly with social links 1`] = `
               />
             </div>
           </div>
-          <a
-            class="c15"
-            href="https://www.thegreenwebfoundation.org/green-web-check/?url=agostiniandrea.dev"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <img
-              alt="This website runs on green hosting – verified by thegreenwebfoundation.org"
-              class="c16"
-              decoding="async"
-              height="95"
-              loading="lazy"
-              src="/assets/green-hosting-badge.png"
-              width="200"
-            />
-          </a>
         </div>
       </div>
       <div
-        class="c17"
+        class="c19"
       >
         <p
-          class="c10 c18"
+          class="c10 c20"
         >
           <span
-            class="c19"
+            class="c21"
           >
             I build for the web, one component at a time.
           </span>
           <span
-            class="c19"
+            class="c21"
           >
             Bangkok-based.
           </span>
         </p>
         <div
-          class="c20"
+          class="c22"
         >
           <span
             aria-hidden="true"
           >
             <svg
               aria-label="Andrea Agostini"
-              class="c21"
+              class="c23"
               focusable="false"
               role="img"
               viewBox="166.5 259.8 707 495.5"
@@ -1161,21 +1243,21 @@ exports[`SiteFooter renders correctly with social links 1`] = `
         </div>
       </div>
       <div
-        class="c22"
+        class="c24"
       >
         <address
-          class="c23"
+          class="c25"
         >
           <span
-            class="c24"
+            class="c26"
           >
             <span
-              class="c25 c26"
+              class="c27 c28"
             >
               Andrea Agostini
             </span>
             <span
-              class="c25"
+              class="c27"
             >
               Piet Heinstraat 12
               , 
@@ -1187,13 +1269,13 @@ exports[`SiteFooter renders correctly with social links 1`] = `
             </span>
           </span>
           <span
-            class="c24"
+            class="c26"
           >
             <span
-              class="c25 c26"
+              class="c27 c28"
             >
               <a
-                class="c27"
+                class="c29"
                 href="mailto:a.agostini92@gmail.com"
               >
                 a.agostini92@gmail.com
@@ -1201,27 +1283,37 @@ exports[`SiteFooter renders correctly with social links 1`] = `
             </span>
           </span>
           <span
-            class="c24"
+            class="c26"
           >
             <span
-              class="c25 c26"
+              class="c27 c28"
             >
               KVK:
                
               86233858
             </span>
             <span
-              class="c25 c26"
+              class="c27 c28"
             >
               VAT ID:
                
               NL004214781B58
             </span>
             <span
-              class="c25 c26"
+              class="c27 c28"
             >
               <a
-                class="c5 c28"
+                class="c5 c30 c31"
+                href="/accessibility"
+              >
+                Accessibility statement
+              </a>
+            </span>
+            <span
+              class="c27 c28"
+            >
+              <a
+                class="c5 c30"
                 href="/privacy"
               >
                 Privacy policy
