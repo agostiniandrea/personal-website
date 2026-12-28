@@ -20,18 +20,29 @@ export default class MyDocument extends Document<MyDocumentProps> {
     const sheet = new ServerStyleSheet();
     const originalRenderPage = ctx.renderPage;
 
+    /* vinext (the production runtime) does not hand `locale` to the document's
+       context, so `ctx.locale` is empty there and every page, /it included,
+       was served with lang="en". The App does get the router, so the locale is
+       read from it while the page renders. It lives in this call's own
+       variable, never in module state, so concurrent requests cannot mix up. */
+    let renderedLocale: string | undefined;
+
     try {
       ctx.renderPage = () =>
         originalRenderPage({
-          enhanceApp: (App) => (props) =>
-            sheet.collectStyles(<App {...props} />),
+          enhanceApp: (App) => (props) => {
+            renderedLocale =
+              props.router?.locale ??
+              (props.pageProps as { locale?: string } | undefined)?.locale;
+            return sheet.collectStyles(<App {...props} />);
+          },
         });
 
       const initialProps = await Document.getInitialProps(ctx);
       return {
         ...initialProps,
         styles: [initialProps.styles, sheet.getStyleElement()],
-        locale: ctx.locale || "en",
+        locale: ctx.locale || renderedLocale || "en",
       };
     } finally {
       sheet.seal();

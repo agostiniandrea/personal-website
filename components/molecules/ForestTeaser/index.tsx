@@ -32,7 +32,7 @@ const Panel = styled.div`
     `linear-gradient(
       112deg,
       ${theme.colors.surfaceRaised} 0%,
-      ${tint(theme.colors.highlight, 6, theme.colors.surfaceRaised)} 100%
+      ${tint(theme.colors.highlight, 3, theme.colors.surfaceRaised)} 100%
     )`};
   border: 1px solid ${({ theme }) => alpha(theme.colors.highlight, 34)};
   border-radius: ${({ theme }) => theme.radii.lg};
@@ -79,7 +79,11 @@ const Heading = styled.h2`
 `;
 
 const Metric = styled.p`
-  color: ${({ theme }) => theme.colors.paragraph};
+  color: color-mix(
+    in srgb,
+    ${({ theme }) => theme.colors.paragraph} 85%,
+    ${({ theme }) => theme.colors.headline}
+  );
   font-size: ${({ theme }) => theme.fontSizes.md};
   margin-bottom: ${({ theme }) => theme.space.xl};
 `;
