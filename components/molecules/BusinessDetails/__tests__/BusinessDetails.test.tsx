@@ -42,6 +42,21 @@ describe("BusinessDetails", () => {
     ).toHaveAttribute("href", `mailto:${BUSINESS_DETAILS.email}`);
   });
 
+  it("gives the privacy policy its own line in the three-row layout only", () => {
+    const { unmount } = renderWithTheme(<BusinessDetails />);
+    const inlineVat = screen.getByText(/VAT ID: NL004214781B58/).parentElement;
+    expect(inlineVat).toContainElement(
+      screen.getByRole("link", { name: "Privacy policy" }),
+    );
+    unmount();
+
+    renderWithTheme(<BusinessDetails layout="rows" />);
+    const rowsVat = screen.getByText(/VAT ID: NL004214781B58/).parentElement;
+    expect(rowsVat).not.toContainElement(
+      screen.getByRole("link", { name: "Privacy policy" }),
+    );
+  });
+
   it("links to the privacy policy in both layouts", () => {
     const { unmount } = renderWithTheme(<BusinessDetails />);
     expect(
