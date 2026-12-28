@@ -5331,21 +5331,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@supabase/auth-js@npm:2.120.1":
-  version: 2.120.1
-  resolution: "@supabase/auth-js@npm:2.120.1"
+"@supabase/auth-js@npm:2.121.0":
+  version: 2.121.0
+  resolution: "@supabase/auth-js@npm:2.121.0"
   dependencies:
     tslib: "npm:2.8.1"
-  checksum: 10c0/940e3fc3ab0cf7f3f2b8fa594e1c94d3696561d22fcddaa38ddd19313b148d4713f06718e68cb78468555e932651cf2e4475f00c27042c80afca7b9b46b318b7
+  checksum: 10c0/f12368521b173f0cc0d8b1dc1b75c72b2111ae4641194678cb7ae74ba453b1070ad3c3038fcefa7eaa8007b9f3506902cd32db136890707ad36cb7b14590e303
   languageName: node
   linkType: hard
 
-"@supabase/functions-js@npm:2.120.1":
-  version: 2.120.1
-  resolution: "@supabase/functions-js@npm:2.120.1"
+"@supabase/functions-js@npm:2.121.0":
+  version: 2.121.0
+  resolution: "@supabase/functions-js@npm:2.121.0"
   dependencies:
     tslib: "npm:2.8.1"
-  checksum: 10c0/6f71db904179e520cb4aa039c148c78f03b349bbe36a37513a8ffb7d234bf24f99badaac9d3471036d1dbd49d3a60c3281e659327e5b23d4e9a4b77a95120705
+  checksum: 10c0/b51c838cae9336d23a1872caf39076a2a98e1438dc719159c20534c9b81684494b76099ada246790e465418fbfc6706e5cd98d56a289dfe5509043f4da89cc98
   languageName: node
   linkType: hard
 
@@ -5356,50 +5356,50 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@supabase/postgrest-js@npm:2.120.1":
-  version: 2.120.1
-  resolution: "@supabase/postgrest-js@npm:2.120.1"
+"@supabase/postgrest-js@npm:2.121.0":
+  version: 2.121.0
+  resolution: "@supabase/postgrest-js@npm:2.121.0"
   dependencies:
     tslib: "npm:2.8.1"
-  checksum: 10c0/7b68acc669141194dc52bbc70b5bed741c186ad0c543ac5c01ab67b88c7cdf47f593953138ce12c4dcef434ca6713c890d635b3b38eaa61daea77704824e9970
+  checksum: 10c0/0d0dd44ccf0354b9b2840e54755652fef110650b92b907cfb1c2c7e0331335e7be07c755d6332f03dd8bd9539a061a6e4cbba46796e85c68ccac910665b6366f
   languageName: node
   linkType: hard
 
-"@supabase/realtime-js@npm:2.120.1":
-  version: 2.120.1
-  resolution: "@supabase/realtime-js@npm:2.120.1"
+"@supabase/realtime-js@npm:2.121.0":
+  version: 2.121.0
+  resolution: "@supabase/realtime-js@npm:2.121.0"
   dependencies:
     "@supabase/phoenix": "npm:0.4.5"
     tslib: "npm:2.8.1"
-  checksum: 10c0/2c41d06430f915b55b4e85ecd92653a30d2e3f497fe26411d7af3cfbad7e350add92355e2cd4f161cea96e886d955bc5b8798397fa0f52e19299ca7e85154db9
+  checksum: 10c0/ced399cf56fb906171768bdd401ad19b50799404f46719b9780b3c301a977b2d05707ca8aa4971b1e050e5d3de269d976b7cbd669c43cbe5d4e8e66fc0e8dc84
   languageName: node
   linkType: hard
 
-"@supabase/storage-js@npm:2.120.1":
-  version: 2.120.1
-  resolution: "@supabase/storage-js@npm:2.120.1"
+"@supabase/storage-js@npm:2.121.0":
+  version: 2.121.0
+  resolution: "@supabase/storage-js@npm:2.121.0"
   dependencies:
     iceberg-js: "npm:^0.8.1"
     tslib: "npm:2.8.1"
-  checksum: 10c0/f2ccea2fdfa309de4dd3038a575fd6e40e5d96114ce59fc79c01fa8cb8e30255a5d0d4b63b55b1663b25191a1ae85fcf4ed2b7bf58860e9fe58171a22162c581
+  checksum: 10c0/d5b76f3994cfaf53de01f6a82becb10190f4a17e1d0d2004b05b7b7c38e1f9d2d3e44b731b701254e119b46d55d1dc51ec9c9a3676449c8cf69c203142308695
   languageName: node
   linkType: hard
 
-"@supabase/supabase-js@npm:^2.120.1":
-  version: 2.120.1
-  resolution: "@supabase/supabase-js@npm:2.120.1"
+"@supabase/supabase-js@npm:^2.121.0":
+  version: 2.121.0
+  resolution: "@supabase/supabase-js@npm:2.121.0"
   dependencies:
-    "@supabase/auth-js": "npm:2.120.1"
-    "@supabase/functions-js": "npm:2.120.1"
-    "@supabase/postgrest-js": "npm:2.120.1"
-    "@supabase/realtime-js": "npm:2.120.1"
-    "@supabase/storage-js": "npm:2.120.1"
+    "@supabase/auth-js": "npm:2.121.0"
+    "@supabase/functions-js": "npm:2.121.0"
+    "@supabase/postgrest-js": "npm:2.121.0"
+    "@supabase/realtime-js": "npm:2.121.0"
+    "@supabase/storage-js": "npm:2.121.0"
   peerDependencies:
     "@opentelemetry/api": ">=1.0.0"
   peerDependenciesMeta:
     "@opentelemetry/api":
       optional: true
-  checksum: 10c0/df0596fcdbb42718760c4995b5599914e6527914dc3c63d35b512e0657878d9c3a120d119fa7a30f2258a2f2902f367c85a88627a86f33c5d25b2da853aab4fe
+  checksum: 10c0/054f5973db7d1c7a3f2a256227f88a9d6e1a6f023ce8613bf1f9e558b905828c5fb0cdded08a242583b2c5b39a16409e95de459a85269eaed195b73582c1aaf4
   languageName: node
   linkType: hard
 
@@ -6989,7 +6989,7 @@ __metadata:
     "@storybook/addon-links": "npm:11.1.0"
     "@storybook/addon-onboarding": "npm:11.1.0"
     "@storybook/nextjs": "npm:11.1.0"
-    "@supabase/supabase-js": "npm:^2.120.1"
+    "@supabase/supabase-js": "npm:^2.121.0"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@testing-library/react": "npm:16.3.3"
@@ -7029,7 +7029,7 @@ __metadata:
     jest-environment-jsdom: "npm:^30.5.2"
     jest-styled-components: "npm:7.4.1"
     lint-staged: "npm:17.7.1"
-    lucide-react: "npm:^1.94.0"
+    lucide-react: "npm:^1.96.0"
     next: "npm:16.5.3"
     next-seo: "npm:6.8.0"
     next-sitemap: "npm:^4.2.3"
@@ -12525,16 +12525,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lucide-react@npm:^1.94.0":
-  version: 1.94.0
-  resolution: "lucide-react@npm:1.94.0"
+"lucide-react@npm:^1.96.0":
+  version: 1.96.0
+  resolution: "lucide-react@npm:1.96.0"
   peerDependencies:
     "@types/react": "*"
     react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/bc2b318c95e38ecde654872135d0b8826a343162134e2c65e3d799d9f9c364cff994484d232ceb9189bbab7514541fa081833c318f57cf83f17908e503166b10
+  checksum: 10c0/91c6a502faab2f5c74516feab32cbc6caecb6bafb2b9a53d0366dfb0b8ed02170d9c237c8270f136eaf7ccfe56754c6354c115b7ede9a22e6b0e76d0ebb30374
   languageName: node
   linkType: hard
 
