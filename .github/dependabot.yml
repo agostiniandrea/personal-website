@@ -29,17 +29,11 @@ updates:
         update-types:
           - "version-update:semver-major"
     groups:
-      # @playwright/test is excluded here because its version is paired
-      # with the Docker image tag the E2E (Dependabot) job runs in
-      # (mcr.microsoft.com/playwright:vX.Y.Z-noble): bumping it inside this
-      # group silently broke every E2E test with "browserType.launch:
-      # Executable doesn't exist" (see #712), since the image wasn't bumped
-      # in lockstep. Left ungrouped, it gets its own PR instead, so a human
-      # notices and bumps the image tag alongside it.
+      # @playwright/test is paired with the Docker image the E2E jobs run in,
+      # but the workflow reads the image tag from yarn.lock, so a Playwright
+      # bump needs no hand-made change anymore and can ride in this group.
       dev-and-tooling:
         dependency-type: development
-        exclude-patterns:
-          - "@playwright/test"
       production:
         dependency-type: production
 
