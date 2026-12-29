@@ -110,10 +110,6 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
   outline-offset: 2px;
 }
 
-.c28 {
-  font-weight: 500;
-}
-
 .c10 {
   display: inline-flex;
   line-height: 0;
@@ -613,7 +609,7 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
               class="c23 c24"
             >
               <a
-                class="c26 c27 c28"
+                class="c26 c27"
                 href="/accessibility"
               >
                 Accessibility statement
@@ -745,10 +741,6 @@ exports[`SiteFooter renders correctly with social links 1`] = `
 .c30:focus-visible {
   outline: 2px solid var(--color-highlight);
   outline-offset: 2px;
-}
-
-.c31 {
-  font-weight: 500;
 }
 
 .c12 {
@@ -1303,7 +1295,7 @@ exports[`SiteFooter renders correctly with social links 1`] = `
               class="c27 c28"
             >
               <a
-                class="c5 c30 c31"
+                class="c5 c30"
                 href="/accessibility"
               >
                 Accessibility statement
