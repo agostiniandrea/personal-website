@@ -54,11 +54,12 @@ const CtaArea = styled.div`
     padding-bottom: ${toSpacing("lg")};
   }
 
-  /* With no rule between the two halves, the old 2rem + 2rem read as one big
-     hole: the links and the badges below are one footer, so they sit closer. */
+  /* The rule below belongs to the badges row, which keeps 1rem on both sides
+     of it; the links sit the same 1rem above it, like the rule under the
+     badges. */
   @media (min-width: ${BREAKPOINTS.xTablet}) {
     border-bottom: none;
-    margin-bottom: ${toSpacing("xl")};
+    margin-bottom: ${toSpacing("lg")};
     padding-bottom: 0;
   }
 `;
@@ -179,6 +180,7 @@ const BottomRow = styled.div`
 
 const Tagline = styled(Text)`
   color: ${({ theme }) => theme.colors.paragraph};
+  min-width: 0;
 `;
 
 /* The CMS lines run on as one sentence, with no width cap: they take the room
@@ -189,12 +191,11 @@ const TaglineLine = styled.span`
   }
 `;
 
-/* Legal identity line: its own hairline so it reads as small print under the
-   tagline and copyright row. */
+/* Legal identity line: small print under the tagline and copyright row. No
+   hairline of its own: the two rules around the badges row are the only ones,
+   so the closing rows read as one quiet block. */
 const LegalRow = styled.div`
-  border-top: ${SEPARATOR};
   margin-top: ${toSpacing("lg")};
-  padding-top: ${toSpacing("lg")};
 `;
 
 const MetaCol = styled.div`
@@ -207,7 +208,7 @@ const MetaCol = styled.div`
 /* Decorative here: the copyright line already names the owner. */
 const FooterLogo = styled(BrandLogo)`
   display: block;
-  height: 2rem;
+  height: 2.25rem;
   width: auto;
 `;
 

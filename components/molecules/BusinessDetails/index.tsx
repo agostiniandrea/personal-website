@@ -4,7 +4,7 @@ import styled, { css } from "styled-components";
 
 import { Link } from "@components/ions";
 import { toSpacing } from "@config/tokens";
-import { BREAKPOINTS_BELOW, BUSINESS_DETAILS } from "@constants";
+import { BREAKPOINTS, BREAKPOINTS_BELOW, BUSINESS_DETAILS } from "@constants";
 import { useI18n } from "@lib/utils/i18n";
 
 export interface BusinessDetailsProps {
@@ -32,18 +32,18 @@ const separator = css`
   opacity: 0.6;
 `;
 
-/* Small print. Inline (footer): centred, 11px on desktop (the footer shows from
-   the tablet breakpoint up), 12px below it. Rows (More sheet): left-aligned on
-   the same edge as the items above it, 12px with tight leading and a 6px gap,
-   so the lines read as one quiet signature. */
+/* Small print, 12px everywhere. Inline (footer): centred, one wrapping line;
+   between the two breakpoints (900-1199px) it is two set lines instead, so a
+   wrap never leaves a lone link on the second one. Rows (More sheet):
+   left-aligned on the same edge as the items above it, with tight leading and
+   a 6px gap, so the lines read as one quiet signature. */
 const Address = styled.address<{ $rows: boolean }>`
   align-items: ${({ $rows }) => ($rows ? "flex-start" : "center")};
   color: ${({ theme }) => theme.colors.paragraph};
   display: flex;
   flex-direction: ${({ $rows }) => ($rows ? "column" : "row")};
   flex-wrap: wrap;
-  font-size: ${({ $rows, theme }) =>
-    $rows ? theme.fontSizes.xs : "0.6875rem"};
+  font-size: ${({ theme }) => theme.fontSizes.xs};
   font-style: normal;
   font-weight: ${({ theme }) => theme.fontWeights.regular};
   justify-content: center;
@@ -54,11 +54,11 @@ const Address = styled.address<{ $rows: boolean }>`
   row-gap: ${({ $rows }) => ($rows ? "0.375rem" : toSpacing("xs"))};
   text-align: ${({ $rows }) => ($rows ? "left" : "center")};
 
-  ${({ $rows, theme }) =>
+  ${({ $rows }) =>
     !$rows &&
     css`
-      @media (max-width: ${BREAKPOINTS_BELOW.xTablet}) {
-        font-size: ${theme.fontSizes.xs};
+      @media (min-width: ${BREAKPOINTS.xTablet}) and (max-width: ${BREAKPOINTS_BELOW.tablet}) {
+        flex-direction: column;
       }
     `}
 `;
@@ -77,6 +77,18 @@ const Row = styled.span<{ $rows: boolean }>`
     css`
       &:not(:last-child) > :last-child::after {
         ${separator}
+      }
+
+      /* The two lines of the 900-1199px layout: each group is a line of its
+         own, so the last item of the first one needs no trailing dot. */
+      @media (min-width: ${BREAKPOINTS.xTablet}) and (max-width: ${BREAKPOINTS_BELOW.tablet}) {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        &:not(:last-child) > :last-child::after {
+          content: none;
+        }
       }
     `}
 `;
@@ -290,8 +302,8 @@ const BusinessDetails: React.FC<BusinessDetailsProps> = ({
         <Item>
           {street}, {postalCode} {city}, {country[localeKey]}
         </Item>
+        {emailItem}
       </Row>
-      <Row $rows={false}>{emailItem}</Row>
       <Row $rows={false}>
         <NoWrapItem>
           {t.businessKvkLabel} {kvk}

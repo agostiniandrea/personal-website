@@ -48,7 +48,7 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-style: normal;
   font-weight: 400;
   justify-content: center;
@@ -217,9 +217,7 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
 }
 
 .c20 {
-  border-top: 1px solid rgba(128, 128, 128, 0.12);
   margin-top: 1rem;
-  padding-top: 1rem;
 }
 
 .c18 {
@@ -231,7 +229,7 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
 
 .c19 {
   display: block;
-  height: 2rem;
+  height: 2.25rem;
   width: auto;
 }
 
@@ -287,9 +285,21 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
   }
 }
 
-@media (max-width: 899.99px) {
+@media (min-width: 900px) and (max-width: 1199.99px) {
   .c21 {
-    font-size: 0.75rem;
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199.99px) {
+  .c22 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .c22:not(:last-child)>:last-child::after {
+    content: none;
   }
 }
 
@@ -321,7 +331,7 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
 @media (min-width: 900px) {
   .c2 {
     border-bottom: none;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
     padding-bottom: 0;
   }
 }
@@ -573,10 +583,6 @@ exports[`SiteFooter renders correctly with no social links 1`] = `
               , 
               The Netherlands
             </span>
-          </span>
-          <span
-            class="c22"
-          >
             <span
               class="c23 c24"
             >
@@ -681,7 +687,7 @@ exports[`SiteFooter renders correctly with social links 1`] = `
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-style: normal;
   font-weight: 400;
   justify-content: center;
@@ -856,6 +862,7 @@ exports[`SiteFooter renders correctly with social links 1`] = `
 
 .c20 {
   color: var(--color-paragraph);
+  min-width: 0;
 }
 
 .c21:not(:last-child)::after {
@@ -863,9 +870,7 @@ exports[`SiteFooter renders correctly with social links 1`] = `
 }
 
 .c24 {
-  border-top: 1px solid rgba(128, 128, 128, 0.12);
   margin-top: 1rem;
-  padding-top: 1rem;
 }
 
 .c22 {
@@ -877,7 +882,7 @@ exports[`SiteFooter renders correctly with social links 1`] = `
 
 .c23 {
   display: block;
-  height: 2rem;
+  height: 2.25rem;
   width: auto;
 }
 
@@ -933,9 +938,21 @@ exports[`SiteFooter renders correctly with social links 1`] = `
   }
 }
 
-@media (max-width: 899.99px) {
+@media (min-width: 900px) and (max-width: 1199.99px) {
   .c25 {
-    font-size: 0.75rem;
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199.99px) {
+  .c26 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .c26:not(:last-child)>:last-child::after {
+    content: none;
   }
 }
 
@@ -967,7 +984,7 @@ exports[`SiteFooter renders correctly with social links 1`] = `
 @media (min-width: 900px) {
   .c2 {
     border-bottom: none;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
     padding-bottom: 0;
   }
 }
@@ -1259,10 +1276,6 @@ exports[`SiteFooter renders correctly with social links 1`] = `
               , 
               The Netherlands
             </span>
-          </span>
-          <span
-            class="c26"
-          >
             <span
               class="c27 c28"
             >
