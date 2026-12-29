@@ -33,7 +33,7 @@ describe("Christmas decoration", () => {
   it("draws the tree as a named image", () => {
     renderWithTheme(<ChristmasTree />);
     expect(
-      screen.getByRole("img", { name: "Decorated Christmas tree" }),
+      screen.getByRole("img", { name: "Decorated tree" }),
     ).toBeInTheDocument();
   });
 

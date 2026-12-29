@@ -2,7 +2,7 @@ import { useId } from "react";
 
 import { useChristmasSeason } from "@lib/utils/season";
 
-import SantaHat from "../Season/SantaHat";
+import PartyHat from "../Season/PartyHat";
 import {
   DISC_FROM,
   DISC_TO,
@@ -47,8 +47,8 @@ const BrandLogo: React.FC<BrandLogoProps> = ({
   const inkId = `logo-shine-${uid}`;
   const discId = `logo-disc-${uid}`;
   const ink = `url(#${inkId})`;
-  /* In December the disc wears a Santa hat; the mark itself is unchanged. The
-     symbol alone (no disc) has nothing to wear it on. */
+  /* Through the year-end season the disc wears a party hat; the mark itself is
+     unchanged. The symbol alone (no disc) has nothing to wear it on. */
   const hat = useChristmasSeason() && variant !== "symbol";
 
   return (
@@ -79,7 +79,7 @@ const BrandLogo: React.FC<BrandLogoProps> = ({
           <path fill="#FFFFFF" d={MARK_PATH} />
         </>
       )}
-      {hat && <SantaHat />}
+      {hat && <PartyHat />}
       {variant === "inline" && (
         <path
           data-testid="brand-logo-lettering"
