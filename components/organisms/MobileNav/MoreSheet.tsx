@@ -176,6 +176,11 @@ const Sheet = styled.div<{ $closing: boolean }>`
     );
   position: fixed;
   right: 0;
+  /* scrollIntoView stops short of the tab bar the sheet slides behind, the
+     same clearance the bottom padding gives the content. */
+  scroll-padding-bottom: calc(
+    var(--mobile-nav-height) + env(safe-area-inset-bottom) + 0.75rem
+  );
   z-index: 301;
 
   @media (prefers-reduced-motion: reduce) {

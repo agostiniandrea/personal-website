@@ -220,10 +220,14 @@ const LegalBody = styled.span`
 `;
 
 /* Opening the disclosure at the bottom of a scrolling sheet pushes the new
-   lines below the fold: scroll just enough to bring them into view. */
+   lines below the fold: scroll just enough to bring the last line of the block
+   (the legal links, which sit under the disclosure) into view. The sheet's
+   `scroll-padding-bottom` keeps that line clear of the tab bar. */
 const revealWhenOpened = (event: React.SyntheticEvent<HTMLDetailsElement>) => {
   if (event.currentTarget.open) {
-    event.currentTarget.scrollIntoView({ block: "nearest" });
+    event.currentTarget.parentElement?.lastElementChild?.scrollIntoView?.({
+      block: "nearest",
+    });
   }
 };
 
@@ -267,7 +271,7 @@ const BusinessDetails: React.FC<BusinessDetailsProps> = ({
             <span>
               {street}, {postalCode} {city}, {country[localeKey]}
             </span>
-            {emailItem}
+            <Row $rows>{emailItem}</Row>
             <Row $rows>
               <NoWrapItem>
                 {t.businessKvkLabel} {kvk}
