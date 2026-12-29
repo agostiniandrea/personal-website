@@ -144,13 +144,6 @@ const PolicyLink = styled(Link)`
   }
 `;
 
-/* The statement is the one legal link that backs a claim the site makes, so it
-   is a step heavier than the privacy policy: easier to spot, same size and
-   colour, never louder than the rest of the small print. */
-const AccessibilityLink = styled(PolicyLink)`
-  font-weight: ${({ theme }) => theme.fontWeights.medium};
-`;
-
 /* More sheet: the postal address, email, KVK and VAT number sit in a native
    disclosure, so the sheet shows only the two legal links and the rest is one
    tap (or Enter / Space) away. Nothing is removed: the
@@ -244,9 +237,9 @@ const BusinessDetails: React.FC<BusinessDetailsProps> = ({
   /* The privacy policy stays last: it is the final tab stop of the More sheet. */
   const accessibility = (
     <NoWrapItem>
-      <AccessibilityLink href="/accessibility">
+      <PolicyLink href="/accessibility">
         {t.accessibilityStatementLink}
-      </AccessibilityLink>
+      </PolicyLink>
     </NoWrapItem>
   );
   const policy = (
