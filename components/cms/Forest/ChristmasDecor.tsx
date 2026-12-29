@@ -24,7 +24,7 @@ const BAUBLES: ReadonlyArray<readonly [number, number]> = [
 
 export const ChristmasTree: React.FC = () => (
   <svg
-    aria-label="Decorated Christmas tree"
+    aria-label="Decorated tree"
     data-testid="christmas-tree"
     height="1840"
     role="img"

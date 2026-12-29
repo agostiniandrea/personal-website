@@ -3,11 +3,11 @@ import { createContext, useContext } from "react";
 import { isChristmasForestActive } from "./christmasForest";
 
 /**
- * The Christmas edition of the site, in one place.
+ * The year-end edition of the site, in one place (it began as the Christmas
+ * edition, and the names still say so).
  *
- * Every seasonal detail (the Santa hat on the logo, the pine bough, the stars,
- * the baubles, the footer lights) reads the same flag, `useChristmasSeason()`,
- * and renders nothing outside the season. The flag follows the same window as
+ * Every seasonal detail (the party hat on the logo) reads the same flag,
+ * `useChristmasSeason()`, and renders nothing outside the season. The flag follows the same window as
  * the Christmas Forest campaign (see `christmasForest.ts`), so there is a
  * single set of dates to change. To retire the edition for good, delete the
  * `<Seasonal…/>` lines (they are all in `components/atoms/Season`) and the

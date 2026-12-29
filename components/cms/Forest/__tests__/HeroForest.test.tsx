@@ -90,11 +90,11 @@ describe("HeroForest", () => {
     it("adds the seasonal label and the Christmas goal", () => {
       renderWithTheme(<HeroForest christmasForest treeCount={314} />);
       expect(screen.getByTestId("hero-forest-season")).toHaveTextContent(
-        "Christmas Forest 2026",
+        "New Year Forest 2027",
       );
       expect(screen.getByTestId("hero-forest-goal")).toHaveTextContent("350");
       expect(screen.getByTestId("hero-forest-status")).toHaveTextContent(
-        "36 trees to the Christmas goal",
+        "36 trees to the year-end goal",
       );
     });
 
@@ -119,8 +119,8 @@ describe("HeroForest", () => {
     it("celebrates the goal and points at the next stop once 350 is reached", () => {
       renderWithTheme(<HeroForest christmasForest treeCount={352} />);
       const status = screen.getByTestId("hero-forest-status");
-      expect(status).toHaveTextContent("350 trees. Christmas goal achieved!");
-      expect(status).toHaveTextContent("Next stop: 400 – Christmas Dream.");
+      expect(status).toHaveTextContent("350 trees. Year-end goal achieved!");
+      expect(status).toHaveTextContent("Next stop: 400 – New Year Dream.");
       expect(status).toHaveTextContent("48 trees to go");
       expect(screen.queryByTestId("hero-forest-dream")).not.toBeInTheDocument();
     });
@@ -142,7 +142,7 @@ describe("HeroForest", () => {
       expect(bar).toHaveAttribute("aria-valuenow", "352");
       expect(bar).toHaveAttribute(
         "aria-valuetext",
-        "Christmas goal reached · 48 trees to the Dream Goal",
+        "Year-end goal reached · 48 trees to the Dream Goal",
       );
     });
 
@@ -151,10 +151,10 @@ describe("HeroForest", () => {
       renderWithTheme(<HeroForest christmasForest treeCount={352} />);
       const status = screen.getByTestId("hero-forest-status");
       expect(status).toHaveTextContent(
-        "350 alberi. Obiettivo di Natale raggiunto!",
+        "350 alberi. Obiettivo di fine anno raggiunto!",
       );
       expect(status).toHaveTextContent(
-        "Prossima tappa: 400 – Sogno di Natale.",
+        "Prossima tappa: 400 – Sogno di Capodanno.",
       );
     });
 
@@ -258,7 +258,7 @@ describe("HeroForest", () => {
       ),
     ).toBeInTheDocument();
     expect(screen.getByTestId("hero-forest-status")).toHaveTextContent(
-      "36 alberi all’obiettivo di Natale",
+      "36 alberi all’obiettivo di fine anno",
     );
     expect(
       screen.getByRole("button", { name: "Lascia un feedback" }),
