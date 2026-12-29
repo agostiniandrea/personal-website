@@ -25,7 +25,6 @@ Live at **[agostiniandrea.dev](https://agostiniandrea.dev)**
 | CI                 | GitHub Actions — type-check → lint → Jest → Lighthouse → Playwright → auto-merge                      |
 | Deployment         | Cloudflare Workers — production on `main`, staging on `dev`                                           |
 | Analytics          | Google Analytics 4 + Microsoft Clarity, both gated behind cookie consent                              |
-| Observability      | Sentry (server + edge)                                                                                |
 | Open Graph         | Edge runtime at `/api/og` — the shared OG card, rendered with `ImageResponse`                         |
 
 ## Getting Started
