@@ -14,12 +14,14 @@ import {
 } from "lucide-react";
 import styled, { keyframes } from "styled-components";
 
-import { Link } from "@components/ions";
+import BrandLogo from "@components/atoms/BrandLogo";
+import { Link, Text } from "@components/ions";
 import { BusinessDetails } from "@components/molecules";
-import { BREAKPOINTS } from "@constants";
+import { BREAKPOINTS, BUSINESS_DETAILS } from "@constants";
 import { trackContactInteraction, trackEvent } from "@lib/utils/analytics";
 import { useI18n } from "@lib/utils/i18n";
 import { MobileView, MoreDestination } from "@lib/utils/mobileNav";
+import { findSamePageLink } from "@lib/utils/samePageLink";
 
 export interface MoreSheetSocialLink {
   label: string;
@@ -174,6 +176,11 @@ const Sheet = styled.div<{ $closing: boolean }>`
     );
   position: fixed;
   right: 0;
+  /* scrollIntoView stops short of the tab bar the sheet slides behind, the
+     same clearance the bottom padding gives the content. */
+  scroll-padding-bottom: calc(
+    var(--mobile-nav-height) + env(safe-area-inset-bottom) + 0.75rem
+  );
   z-index: 301;
 
   @media (prefers-reduced-motion: reduce) {
@@ -329,15 +336,32 @@ const CvLink = styled.a`
   }
 `;
 
+/* Stretched, not centred: the social row fills the width and centres its own
+   buttons, and the legal block sits on the left edge of the sheet content,
+   the same edge as the Explore items and the CV button. */
 const FooterInfo = styled.div`
+  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.space.md};
+`;
+
+/* The desktop footer's brand signature (monogram, then "© year name"), scaled
+   down: the logo is 24px against the footer's 32px. Left-aligned on the sheet
+   content edge, with a hairline above it to start the legal part of the sheet.
+   The logo is decorative: the copyright line already names the owner. */
+const Signature = styled.div`
   align-items: center;
   border-top: 1px solid rgba(128, 128, 128, 0.16);
   display: flex;
-  flex-direction: column;
   gap: ${({ theme }) => theme.space.sm};
-  /* Equal breathing room above (from the element before) and below the divider. */
-  padding-top: ${({ theme }) => theme.space.lg};
-  text-align: center;
+  padding-top: ${({ theme }) => theme.space.md};
+`;
+
+const SignatureLogo = styled(BrandLogo)`
+  display: block;
+  height: 1.5rem;
+  width: auto;
 `;
 
 /* Legal signature: no extra padding of its own, the gap of FooterInfo is the
@@ -382,11 +406,17 @@ export const MoreSheet: React.FC<MoreSheetProps> = ({
   const router = useRouter();
   const t = useI18n(router.locale);
   const localeKey = router.locale === "it" ? "it" : "en";
+  /* The email address is shown, as a link, in the contact details below, so
+     the sheet keeps only the web profiles as buttons: two equal columns. */
+  const profileLinks = (socialLinks ?? []).filter(
+    (link) => !link.url.startsWith("mailto:"),
+  );
   const sheetRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
   /* True when the sheet is closing because the user picked a destination (not a
      plain dismiss). The scroll-lock cleanup then lands on the top of the new
-     view instead of restoring the scroll position the sheet was opened at. */
+     view instead of restoring the scroll position the sheet was opened at. The
+     same goes when a link in the sheet opens another page (see the cleanup). */
   const navigatingRef = useRef(false);
   /* Stays true while the exit animation plays, so the sheet can slide down
      before unmounting; onAnimationEnd flips it off. */
@@ -422,6 +452,7 @@ export const MoreSheet: React.FC<MoreSheetProps> = ({
       width: bodyStyle.width,
     };
     const scrollPosition = window.scrollY;
+    const openedAtPath = window.location.pathname;
     bodyStyle.left = "0";
     bodyStyle.overflow = "hidden";
     bodyStyle.position = "fixed";
@@ -437,7 +468,7 @@ export const MoreSheet: React.FC<MoreSheetProps> = ({
       }
       if (e.key !== "Tab" || !sheet) return;
       const focusables = Array.from(
-        sheet.querySelectorAll<HTMLElement>("button, a[href]"),
+        sheet.querySelectorAll<HTMLElement>("button, a[href], summary"),
       );
       if (focusables.length === 0) return;
       const first = focusables[0];
@@ -459,10 +490,14 @@ export const MoreSheet: React.FC<MoreSheetProps> = ({
       bodyStyle.right = previousBodyStyles.right;
       bodyStyle.top = previousBodyStyles.top;
       bodyStyle.width = previousBodyStyles.width;
+      /* A link in the sheet that opens another page (privacy, accessibility)
+         changes the path before the sheet unmounts: the new page starts at the
+         top, like any page change, instead of at the old page's offset. */
+      const openedAnotherPage = window.location.pathname !== openedAtPath;
       window.scrollTo({
         behavior: "auto",
         left: 0,
-        top: navigatingRef.current ? 0 : scrollPosition,
+        top: navigatingRef.current || openedAnotherPage ? 0 : scrollPosition,
       });
       navigatingRef.current = false;
       restoreInert();
@@ -491,6 +526,15 @@ export const MoreSheet: React.FC<MoreSheetProps> = ({
         aria-modal="true"
         aria-label={t.moreTitle}
         data-testid="more-sheet"
+        onClickCapture={(event) => {
+          /* A link to the page that is already open goes nowhere, so the sheet
+             would stay put and the tap would seem dead: close it and land on
+             the top of the page. */
+          if (findSamePageLink(event.nativeEvent)) {
+            navigatingRef.current = true;
+            onClose();
+          }
+        }}
       >
         <SheetHeader>
           <SheetTitle>{t.moreTitle}</SheetTitle>
@@ -539,13 +583,13 @@ export const MoreSheet: React.FC<MoreSheetProps> = ({
           </CvLink>
         )}
         <FooterInfo>
-          {socialLinks && socialLinks.length > 0 && (
+          {profileLinks.length > 0 && (
             <SocialRow>
-              {socialLinks.map((link) => (
+              {profileLinks.map((link) => (
                 <SocialLink
                   key={link.url}
                   href={link.url}
-                  isExternal={!link.url.startsWith("mailto:")}
+                  isExternal
                   ariaLabel={link.label}
                   onClick={() => trackContactInteraction(link.url, "more")}
                 >
@@ -554,8 +598,24 @@ export const MoreSheet: React.FC<MoreSheetProps> = ({
               ))}
             </SocialRow>
           )}
+          <Signature>
+            <span aria-hidden="true">
+              <SignatureLogo label={BUSINESS_DETAILS.name} variant="symbol" />
+            </span>
+            <Text variant="small">
+              © {new Date().getFullYear()} {BUSINESS_DETAILS.name}
+            </Text>
+          </Signature>
           <LegalInfo>
-            <BusinessDetails layout="rows" />
+            <BusinessDetails
+              layout="rows"
+              onEmailClick={() =>
+                trackContactInteraction(
+                  `mailto:${BUSINESS_DETAILS.email}`,
+                  "more",
+                )
+              }
+            />
           </LegalInfo>
         </FooterInfo>
       </Sheet>

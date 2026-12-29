@@ -16,6 +16,36 @@ permissions:
   actions: write
 
 jobs:
+  # The E2E jobs run inside the official Playwright image, and Playwright
+  # refuses to launch in an image of a different version. So the image tag is
+  # not written by hand: it is read from yarn.lock, which always holds the
+  # version that `yarn install` will put in the container. A Playwright bump
+  # (Dependabot's or a manual one) then moves the image with it, in one commit.
+  # `container:` cannot read a step output, hence a job of its own.
+  playwright-version:
+    name: Playwright version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+
+      - name: Read the Playwright version from yarn.lock
+        id: read
+        run: |
+          version=$(awk '/^"@playwright\/test@npm:/ {found=1; next} found && /^  version:/ {print $2; exit}' yarn.lock)
+          if ! echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Could not read the @playwright/test version from yarn.lock (got: '$version')."
+            exit 1
+          fi
+          echo "Playwright $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
   test-and-lint:
     name: Tests & Lint
     runs-on: ubuntu-latest
@@ -74,8 +104,9 @@ jobs:
     # do that here, and its apt phase is where the runs went to die: when the
     # Azure Ubuntu mirror is unreachable, apt retries each index on a long
     # timeout before falling back to the public archive. One run spent 36
-    # minutes in that loop. Keep this tag in step with @playwright/test.
-    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    # minutes in that loop. The tag follows yarn.lock (see `playwright-version`).
+    needs: playwright-version
+    container: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
 
     steps:
       - name: Checkout PR branch
@@ -247,7 +278,8 @@ jobs:
       issues: read
       actions: write
     if: ${{ startsWith(github.actor, 'dependabot') }}
-    container: mcr.microsoft.com/playwright:v1.66.0-noble
+    needs: playwright-version
+    container: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
 
     steps:
       - name: Checkout PR branch

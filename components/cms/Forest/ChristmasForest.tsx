@@ -151,8 +151,14 @@ const CelebrationTitle = styled.h4`
   margin: 0;
 `;
 
+/* The season green is mixed a little toward the headline colour so the small
+   bold text keeps 4.5:1 on the card's gold and green ground in both themes. */
 const NextStop = styled.p`
-  color: ${({ theme }) => theme.colors.seasonGreen};
+  color: color-mix(
+    in srgb,
+    ${({ theme }) => theme.colors.seasonGreen} 85%,
+    ${({ theme }) => theme.colors.headline}
+  );
   font-size: ${({ theme }) => theme.fontSizes.md};
   font-weight: ${({ theme }) => theme.fontWeights.bold};
   margin: 0;

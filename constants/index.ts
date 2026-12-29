@@ -1,3 +1,4 @@
+export { getAccessibilityStatement } from "./accessibilityStatement";
 export {
   default as BREAKPOINTS,
   breakpointsBelow as BREAKPOINTS_BELOW,

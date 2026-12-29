@@ -915,6 +915,7 @@ export const ForestModal: React.FC<ForestModalProps> = ({
                   }
                   onBlur={() => touch("name")}
                   aria-label={t.nameAriaLabel}
+                  autoComplete="name"
                 />
                 {touched.name && fieldErrors.name && (
                   <FieldError role="alert">
@@ -933,6 +934,7 @@ export const ForestModal: React.FC<ForestModalProps> = ({
                   }
                   onBlur={() => touch("email")}
                   aria-label={t.emailAriaLabel}
+                  autoComplete="email"
                 />
                 {touched.email && fieldErrors.email && (
                   <FieldError role="alert">
