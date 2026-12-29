@@ -66,7 +66,7 @@ describe("HeroPortfolio Forest panel", () => {
       />,
     );
     expect(screen.getByTestId("hero-forest-season")).toHaveTextContent(
-      "Christmas Forest 2026",
+      "New Year Forest 2027",
     );
   });
 

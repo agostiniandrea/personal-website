@@ -11,10 +11,10 @@ const renderLogo = (season: boolean, variant?: "inline" | "mark" | "symbol") =>
     </SeasonProvider>,
   );
 
-describe("BrandLogo in the Christmas season", () => {
-  it("wears a Santa hat on the disc during the season", () => {
+describe("BrandLogo in the year-end season", () => {
+  it("wears a party hat on the disc during the season", () => {
     renderLogo(true);
-    expect(screen.getByTestId("santa-hat")).toBeInTheDocument();
+    expect(screen.getByTestId("party-hat")).toBeInTheDocument();
     expect(
       screen.getByRole("img", { name: "Andrea Agostini" }),
     ).toBeInTheDocument();
@@ -22,7 +22,7 @@ describe("BrandLogo in the Christmas season", () => {
 
   it("keeps the original logo outside the season", () => {
     renderLogo(false);
-    expect(screen.queryByTestId("santa-hat")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("party-hat")).not.toBeInTheDocument();
   });
 
   it("keeps the lettering and the mark whether or not the hat is on", () => {
@@ -32,9 +32,9 @@ describe("BrandLogo in the Christmas season", () => {
 
   it("puts the hat on the mark too, but not on the bare symbol", () => {
     const { unmount } = renderLogo(true, "mark");
-    expect(screen.getByTestId("santa-hat")).toBeInTheDocument();
+    expect(screen.getByTestId("party-hat")).toBeInTheDocument();
     unmount();
     renderLogo(true, "symbol");
-    expect(screen.queryByTestId("santa-hat")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("party-hat")).not.toBeInTheDocument();
   });
 });

@@ -1,1 +1,1 @@
-export { default as SantaHat } from "./SantaHat";
+export { default as PartyHat } from "./PartyHat";

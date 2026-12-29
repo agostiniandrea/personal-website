@@ -23,7 +23,7 @@ describe("ChristmasForest", () => {
   it("names the campaign and its period", () => {
     renderWithTheme(<ChristmasForest locale="en" treeCount={314} />);
     expect(
-      screen.getByRole("heading", { name: "Christmas Forest 2026" }),
+      screen.getByRole("heading", { name: "New Year Forest 2027" }),
     ).toBeInTheDocument();
     expect(screen.getByText("1 December – 6 January")).toBeInTheDocument();
   });
@@ -41,7 +41,7 @@ describe("ChristmasForest", () => {
   it("explains both goals before and after the first is reached", () => {
     renderWithTheme(<ChristmasForest locale="en" treeCount={314} />);
     expect(screen.getByTestId("christmas-forest-goals")).toHaveTextContent(
-      "The goal is 350 trees by Christmas. Once it is reached, the forest keeps growing towards the 400 Dream Goal.",
+      "The goal is 350 trees by the turn of the year. Once it is reached, the forest keeps growing towards the 400 Dream Goal.",
     );
   });
 
@@ -50,26 +50,26 @@ describe("ChristmasForest", () => {
       <ChristmasForest locale="en" treeCount={314} />,
     );
     expect(screen.getByTestId("christmas-forest-status")).toHaveTextContent(
-      "36 trees to the Christmas goal",
+      "36 trees to the year-end goal",
     );
 
     rerender(<ChristmasForest locale="en" treeCount={340} />);
     expect(screen.getByTestId("christmas-forest-status")).toHaveTextContent(
-      "10 trees to the Christmas goal",
+      "10 trees to the year-end goal",
     );
   });
 
   it("uses the singular for the last tree", () => {
     renderWithTheme(<ChristmasForest locale="en" treeCount={349} />);
     expect(screen.getByTestId("christmas-forest-status")).toHaveTextContent(
-      "1 tree to the Christmas goal",
+      "1 tree to the year-end goal",
     );
   });
 
   it("celebrates the Christmas goal before moving on to the Dream Goal", () => {
     renderWithTheme(<ChristmasForest locale="en" treeCount={352} />);
     expect(screen.getByTestId("christmas-forest-status")).toHaveTextContent(
-      "Christmas goal reached · 48 trees to the Dream Goal",
+      "Year-end goal reached · 48 trees to the Dream Goal",
     );
   });
 
@@ -78,14 +78,12 @@ describe("ChristmasForest", () => {
       renderWithTheme(<ChristmasForest locale="en" treeCount={352} />);
       const celebration = screen.getByTestId("christmas-forest-celebration");
       expect(celebration).toHaveTextContent(
-        "350 trees. Christmas goal achieved!",
+        "350 trees. Year-end goal achieved!",
       );
-      expect(celebration).toHaveTextContent(
-        "Next stop: 400 – Christmas Dream.",
-      );
+      expect(celebration).toHaveTextContent("Next stop: 400 – New Year Dream.");
       expect(
         screen.getByRole("heading", {
-          name: "350 trees. Christmas goal achieved!",
+          name: "350 trees. Year-end goal achieved!",
         }),
       ).toBeInTheDocument();
     });
@@ -110,7 +108,7 @@ describe("ChristmasForest", () => {
         screen.queryByTestId("christmas-forest-goals"),
       ).not.toBeInTheDocument();
       expect(
-        screen.getByText(/carried the forest past the Christmas goal/),
+        screen.getByText(/carried the forest past the year-end goal/),
       ).toBeInTheDocument();
     });
 
@@ -134,7 +132,7 @@ describe("ChristmasForest", () => {
       expect(bar).toHaveAttribute("aria-valuenow", "352");
       expect(bar).toHaveAttribute(
         "aria-valuetext",
-        "Christmas goal reached · 48 trees to the Dream Goal",
+        "Year-end goal reached · 48 trees to the Dream Goal",
       );
     });
 
@@ -142,10 +140,10 @@ describe("ChristmasForest", () => {
       renderWithTheme(<ChristmasForest locale="it" treeCount={352} />);
       const celebration = screen.getByTestId("christmas-forest-celebration");
       expect(celebration).toHaveTextContent(
-        "350 alberi. Obiettivo di Natale raggiunto!",
+        "350 alberi. Obiettivo di fine anno raggiunto!",
       );
       expect(celebration).toHaveTextContent(
-        "Prossima tappa: 400 – Sogno di Natale.",
+        "Prossima tappa: 400 – Sogno di Capodanno.",
       );
       expect(screen.getByTestId("christmas-forest-push")).toHaveTextContent(
         "Facciamo succedere questi ultimi 48 alberi!",
@@ -184,7 +182,7 @@ describe("ChristmasForest", () => {
         screen.queryByTestId("christmas-forest-celebration"),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByText(/towards the Christmas Dream/),
+        screen.queryByText(/towards the New Year Dream/),
       ).not.toBeInTheDocument();
     });
 
@@ -239,14 +237,14 @@ describe("ChristmasForest", () => {
   it("exposes an accessible progress bar on the Dream Goal scale", () => {
     renderWithTheme(<ChristmasForest locale="en" treeCount={314} />);
     const bar = screen.getByRole("progressbar", {
-      name: "Christmas Forest 2026 progress",
+      name: "New Year Forest 2027 progress",
     });
     expect(bar).toHaveAttribute("aria-valuemin", "0");
     expect(bar).toHaveAttribute("aria-valuemax", "400");
     expect(bar).toHaveAttribute("aria-valuenow", "314");
     expect(bar).toHaveAttribute(
       "aria-valuetext",
-      "36 trees to the Christmas goal",
+      "36 trees to the year-end goal",
     );
   });
 
@@ -260,7 +258,7 @@ describe("ChristmasForest", () => {
 
   it("lists both goals in a legend", () => {
     renderWithTheme(<ChristmasForest locale="en" treeCount={314} />);
-    expect(screen.getByText("350 trees: Christmas goal")).toBeInTheDocument();
+    expect(screen.getByText("350 trees: year-end goal")).toBeInTheDocument();
     expect(screen.getByText("400 trees: Dream Goal")).toBeInTheDocument();
   });
 
@@ -275,10 +273,10 @@ describe("ChristmasForest", () => {
     renderWithTheme(<ChristmasForest locale="it" treeCount={314} />);
     expect(screen.getByText("1 dicembre – 6 gennaio")).toBeInTheDocument();
     expect(screen.getByTestId("christmas-forest-status")).toHaveTextContent(
-      "36 alberi all’obiettivo di Natale",
+      "36 alberi all’obiettivo di fine anno",
     );
     expect(
-      screen.getByText("350 alberi: obiettivo di Natale"),
+      screen.getByText("350 alberi: obiettivo di fine anno"),
     ).toBeInTheDocument();
     expect(screen.getByText("400 alberi: obiettivo sogno")).toBeInTheDocument();
   });
@@ -287,7 +285,7 @@ describe("ChristmasForest", () => {
     renderWithTheme(<ChristmasForest inView locale="en" treeCount={314} />);
     expect(screen.getAllByTestId("christmas-tree")).toHaveLength(1);
     expect(
-      screen.getByRole("img", { name: "Decorated Christmas tree" }),
+      screen.getByRole("img", { name: "Decorated tree" }),
     ).toBeInTheDocument();
   });
 
@@ -318,12 +316,12 @@ describe("ChristmasForest marker tooltips", () => {
 
   it("names the 350 marker and how many trees are missing", async () => {
     renderWithTheme(<ChristmasForest locale="en" treeCount={314} />);
-    const goal = screen.getByRole("button", { name: /350 · Christmas goal/ });
+    const goal = screen.getByRole("button", { name: /350 · Year-end goal/ });
     expect(tooltipFor(/350/)).toHaveStyle({ visibility: "hidden" });
 
     await userEvent.hover(goal);
     expect(tooltipFor(/350/)).toHaveStyle({ visibility: "visible" });
-    expect(tooltipFor(/350/)).toHaveTextContent("350 · Christmas goal");
+    expect(tooltipFor(/350/)).toHaveTextContent("350 · Year-end goal");
     expect(tooltipFor(/350/)).toHaveTextContent("36 trees to go");
 
     await userEvent.unhover(goal);
@@ -384,7 +382,7 @@ describe("Forest with the Christmas campaign", () => {
       <Forest {...defaultForest} christmasForest treeCount={340} />,
     );
     expect(screen.getByTestId("christmas-forest-status")).toHaveTextContent(
-      "10 trees to the Christmas goal",
+      "10 trees to the year-end goal",
     );
   });
 
